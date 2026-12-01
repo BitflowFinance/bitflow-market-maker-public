@@ -1,0 +1,377 @@
+
+ RUN  v4.1.12 /workspace/bounty/bitflow-pr14-old
+
+stdout | test/rbfDeadlineSim.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 replace-by-fee resubmit failed error=\"broadcast failed: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089725000,"pid":32,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.075 rbf_bumps=1 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] sim swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] sim swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] sim swap replace-by-fee resubmit failed error=\"broadcast failed: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795090080000,"pid":32,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1"}
+{"level":40,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[primitive] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 tx=0x0000000000000000000000000000000000000000000000000000000000000003 fee=0.1 rbf_bumps=2 status=\"timeout_max_fee\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":40,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[primitive] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05 status=\"timeout_max_fee\""}
+{"level":30,"time":1795089600000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":32,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":32,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+ ❯ test/rbfDeadlineSim.test.ts (14 tests | 13 failed) 1018ms
+     × signs the original plus all three fee bumps, each with a full deadline window 105ms
+     × signs the original plus all three fee bumps, each with a full deadline window 88ms
+     × signs the original plus all three fee bumps, each with a full deadline window 90ms
+     × signs the original plus all three fee bumps, each with a full deadline window 86ms
+     × re-stamps the deadline at every size: the bumped withdrawal is 7.9x bigger but carries the same fresh deadline 88ms
+     × reports the original as the terminal outcome and does not double-count the replacement 35ms
+     × counts the failed replacement in `bumps` (submitWithConfirmation, direct) 30ms
+     × neither re-signs early nor invents a terminal outcome 88ms
+     × a total outage makes the kit give up on a replacement that can still land 113ms
+     × keeps re-stamping under a mild skew, and shows where a large skew still bites 89ms
+     × never signs above MAX_TX_FEE_USTX and stops as soon as a rung would not raise the fee 85ms
+     ✓ with the cap at the base fee, not even one bump is signed 30ms
+     × does not recur as a deadline failure at any size — and does recur as fee-rate starvation 87ms
+     × no scenario produced two terminal outcomes for one nonce 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > add-liquidity > signs the original plus all three fee bumps, each with a full deadline window
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:229:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > add-liquidity, shaped (curve) > signs the original plus all three fee bumps, each with a full deadline window
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:256:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > swap > signs the original plus all three fee bumps, each with a full deadline window
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:273:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > withdrawal, small (one bin, 100%) > signs the original plus all three fee bumps, each with a full deadline window
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:293:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > withdrawal, large (every bin the wallet owns, 100%) > re-stamps the deadline at every size: the bumped withdrawal is 7.9x bigger but carries the same fresh deadline
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:328:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > the original confirms while a bump is in flight > reports the original as the terminal outcome and does not double-count the replacement
+AssertionError: expected { index: 2, deadline: 1795089900 } to deeply equal { index: 2, deadline: 1795090020 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795090020,
++   "deadline": 1795089900,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:352:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > the original confirms while a bump is in flight > counts the failed replacement in `bumps` (submitWithConfirmation, direct)
+AssertionError: expected { index: 2, deadline: 1795089900 } to deeply equal { index: 2, deadline: 1795090020 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795090020,
++   "deadline": 1795089900,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:396:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > status lookup failures > neither re-signs early nor invents a terminal outcome
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:408:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > status lookup failures > a total outage makes the kit give up on a replacement that can still land
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:422:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > clock skew between wall time and chain time > keeps re-stamping under a mild skew, and shows where a large skew still bites
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:444:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > fee cap exhaustion > never signs above MAX_TX_FEE_USTX and stops as soon as a rung would not raise the fee
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:486:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > the larger withdrawal after the fix (the reliability-note claim) > does not recur as a deadline failure at any size — and does recur as fee-rate starvation
+AssertionError: expected { index: 2, deadline: 1795089720 } to deeply equal { index: 2, deadline: 1795089840 }
+
+- Expected
++ Received
+
+  {
+-   "deadline": 1795089840,
++   "deadline": 1795089720,
+    "index": 2,
+  }
+
+ ❯ expectFreshDeadlines test/rbfDeadlineSim.test.ts:161:63
+    159|   expect(sim.signs.length).toBeGreaterThan(1);
+    160|   for (const sign of sim.signs) {
+    161|     expect({ index: sign.index, deadline: sign.deadlineSec }).toEqual({
+       |                                                               ^
+    162|       index: sign.index,
+    163|       deadline: Math.floor(sign.wallMs / 1000) + ttl,
+ ❯ test/rbfDeadlineSim.test.ts:521:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  test/rbfDeadlineSim.test.ts > terminal outcomes > no scenario produced two terminal outcomes for one nonce
+AssertionError: expected 1 to be greater than 8
+ ❯ test/rbfDeadlineSim.test.ts:552:25
+    550| describe('terminal outcomes', () => {
+    551|   it('no scenario produced two terminal outcomes for one nonce', () =>…
+    552|     expect(runs.length).toBeGreaterThan(8);
+       |                         ^
+    553|     for (const run of runs) {
+    554|       const terminal = run.sim.signs.filter((s) => s.status !== 'pendi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 1 passed (14)
+   Start at  04:23:40
+   Duration  2.42s (transform 389ms, setup 0ms, import 1.06s, tests 1.02s, environment 0ms)
+
+
