@@ -1,9 +1,11 @@
+import { existsSync } from 'fs';
 import { Server } from 'http';
 import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
 import { CONFIG, hydrateTokenMetadata } from './config';
+import { missingEnvFileError } from './envCheck';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
@@ -199,6 +201,13 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  const envError = missingEnvFileError(CONFIG.ENV_FILE, existsSync(CONFIG.ENV_FILE), CONFIG.POOL_ID, CONFIG.POOL_PROFILE);
+  if (envError) {
+    logError(`[index] ${envError}`);
+    process.exitCode = 1;
+    return;
+  }
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {

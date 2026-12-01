@@ -6,7 +6,8 @@
 npm run build      # Compile TypeScript to dist/
 npm run typecheck  # Type-check without emitting (fast feedback)
 npm test           # Run the vitest suite once
-npm run tick -- --pool sbtc   # Single tick (dry-run friendly)
+cp .env.sbtc.example .env.sbtc   # once per pool before the CLI (stx: .env.stx.example -> .env.stx)
+npm run tick -- --pool sbtc   # Single tick (dry-run friendly); exits 1 if .env.sbtc is missing
 npm run dev -- --pool sbtc    # Loop with auto-reload
 npm start -- --pool sbtc      # Compiled loop (prefer `node dist/index.js`)
 npm run ui         # Local app at http://127.0.0.1:5191. See "Setting up the app" below.
