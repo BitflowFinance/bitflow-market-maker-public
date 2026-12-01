@@ -281,7 +281,7 @@ export const CONFIG: AppConfig = {
     1000,
     Number(process.env.REFERENCE_FEED_REFRESH_MS || (process.env.COINGECKO_API_KEY ? 30000 : 60000)),
   ),
-  REFERENCE_FEED_TIMEOUT_MS: Math.max(1000, Number(process.env.REFERENCE_FEED_TIMEOUT_MS || 10000)),
+  REFERENCE_FEED_TIMEOUT_MS: Math.max(1000, Number(process.env.REFERENCE_FEED_TIMEOUT_MS || 30000)),
   REFERENCE_FEED_MAX_AGE_MS: Math.max(1000, Number(process.env.REFERENCE_FEED_MAX_AGE_MS || 90000)),
   REFERENCE_VOL_SAMPLES: Math.max(2, Number(process.env.REFERENCE_VOL_SAMPLES || 20)),
   PEG_BREAK_BPS: Math.max(0, Number(process.env.PEG_BREAK_BPS || 100)),
