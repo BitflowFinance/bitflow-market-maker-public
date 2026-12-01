@@ -1,0 +1,512 @@
+ea8e6895fa8d88f4e21ea78dc51cdebbc79e66ee
+
+ RUN  v4.1.12 /tmp/opencode/aibtc_fee_bump/repo
+
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901021,"hostname":"nixos-server","msg":"[primitive] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901021,"hostname":"nixos-server","msg":"[primitive] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901021,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901021,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] in-flight original confirm broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] in-flight original confirm still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] confirm-in-gap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] confirm-in-gap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] confirm-in-gap replace-by-fee resubmit failed error=\"broadcast failed: ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] status-lookup-transient-failure broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089750000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] status-lookup-transient-failure still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] status-lookup-outage-recheck broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] status-lookup-outage-recheck still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] status-lookup-outage-recheck replace-by-fee resubmit failed error=\"broadcast failed: ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901021,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout_max_fee\""}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089725000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089975000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090350000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 nonce=27 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 nonce=27 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 tx=0x0000000000000000000000000000000000000000000000000000000000000002 fee=0.075 rbf_bumps=1 status=\"success\""}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[plan] step 1/1 withdraw_liquidity tx=0x0000000000000000000000000000000000000000000000000000000000000002 ok=true status=\"success\""}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 nonce=28 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000003 fee=0.05"}
+{"level":40,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 tx=0x0000000000000000000000000000000000000000000000000000000000000003 fee=0.05 status=\"abort_by_response\""}
+{"level":30,"time":1795089722000,"pid":901021,"hostname":"nixos-server","msg":"[plan] step 1/2 withdraw_liquidity tx=0x0000000000000000000000000000000000000000000000000000000000000003 ok=false status=\"abort_by_response\""}
+stdout | test/rbfVerification.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ❯ test/rbfVerification.test.ts (12 tests | 7 failed) 163ms
+     × add-liquidity via primitives.addLiquidity drives original + 3 bumps with fresh deadlines and invariant call fields 45ms
+     × swap via primitives.swap drives original + 3 bumps through submitWithConfirmation with fresh v6 deadlines and invariant bounds 13ms
+     × small withdrawal (1 bin) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines and preserves nonce/amount/slippage/PCs 12ms
+     × large withdrawal (multi-bin, large reserves/DLP) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines across all 3 bumps and preserves all bin amounts/slippage/PCs 14ms
+     × survives transient status-lookup failures and confirms once lookup recovers 8ms
+     × hits timeout_max_fee at the 4th bump attempt when fee cap (150_000) is exhausted before TX_MAX_FEE_BUMPS 16ms
+     × pins residual wall-clock vs chain-clock skew: positive chain-clock lead (>120s) causes signed deadlines to already be expired at sign time 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > add-liquidity via primitives.addLiquidity drives original + 3 bumps with fresh deadlines and invariant call fields
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:301:35
+    299|       expect(s.path).toBe('v7');
+    300|       const idx = s.functionArgs.length - 1;
+    301|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    302|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    303|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > swap via primitives.swap drives original + 3 bumps through submitWithConfirmation with fresh v6 deadlines and invariant bounds
+AssertionError: expected { type: 10, …(1) } to deeply equal { type: 10, …(1) }
+
+- Expected
++ Received
+
+  {
+    "type": 10,
+    "value": {
+      "type": 1,
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:319:35
+    317|       expect(s.path).toBe('v6');
+    318|       const idx = s.functionArgs.length - 1;
+    319|       expect(s.functionArgs[idx]).toEqual(v6.someCV(v6.uintCV(deadline…
+       |                                   ^
+    320|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    321|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > small withdrawal (1 bin) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines and preserves nonce/amount/slippage/PCs
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:347:35
+    345|       expect(s.functionName).toBe('withdraw-liquidity-same-multi');
+    346|       const idx = s.functionArgs.length - 1;
+    347|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    348|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    349|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > large withdrawal (multi-bin, large reserves/DLP) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines across all 3 bumps and preserves all bin amounts/slippage/PCs
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:374:35
+    372|       expect(s.functionName).toBe('withdraw-liquidity-same-multi');
+    373|       const idx = s.functionArgs.length - 1;
+    374|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    375|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    376|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF edge cases, failure modes, and residual behaviors > survives transient status-lookup failures and confirms once lookup recovers
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1795089870n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/rbfVerification.test.ts:491:40
+    489|     expect(signs).toHaveLength(2);
+    490|     const idx = prepared.call.deadlineArgIndex as number;
+    491|     expect(signs[1].functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(dea…
+       |                                        ^
+    492|   });
+    493|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF edge cases, failure modes, and residual behaviors > hits timeout_max_fee at the 4th bump attempt when fee cap (150_000) is exhausted before TX_MAX_FEE_BUMPS
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:536:35
+    534|     for (const s of signs) {
+    535|       const idx = s.functionArgs.length - 1;
+    536|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    537|     }
+    538|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF edge cases, failure modes, and residual behaviors > pins residual wall-clock vs chain-clock skew: positive chain-clock lead (>120s) causes signed deadlines to already be expired at sign time
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1795089720n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/rbfVerification.test.ts:560:35
+    558|       // Code re-stamps using Date.now() + 120s, which is still <= cha…
+    559|       const stamped = deadlineAt(s.atMs);
+    560|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(stamped)…
+       |                                   ^
+    561|       expect(stamped).toBeLessThan(chainBlockTimeAt(s.atMs));
+    562|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 5 passed (12)
+   Start at  22:12:08
+   Duration  871ms (transform 329ms, setup 0ms, import 502ms, tests 163ms, environment 0ms)
+
+VITEST_EXIT=1
+
+> bitflow-market-maker-public@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /tmp/opencode/aibtc_fee_bump/repo
+
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 nonce=11 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901069,"hostname":"nixos-server","msg":"[primitive] add_liquidity add bin=500 offset=0 x=50 y=5000 min_dlp=990000000 max_x_fee=0 max_y_fee=0 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=50 avail_quote=5000 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny nonce=12 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901069,"hostname":"nixos-server","msg":"[primitive] swap swap sell=base amount=0.001 x_for_y=true max_steps=5 est_out_quote=10 min_received=9.9 est_bins=1 pc_mode=deny tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 nonce=13 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901069,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.002475 min_y=24.75 pc_mode=deny pcs=4 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 nonce=14 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901069,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[495,496,497,498,499,500,501,502,503,504,505] min_x=27.225 min_y=272250 pc_mode=deny pcs=14 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] in-flight original confirm broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] in-flight original confirm still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] confirm-in-gap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] confirm-in-gap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] confirm-in-gap replace-by-fee resubmit failed error=\"broadcast failed: ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] status-lookup-transient-failure broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089750000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] status-lookup-transient-failure still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] status-lookup-outage-recheck broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] status-lookup-outage-recheck still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] status-lookup-outage-recheck replace-by-fee resubmit failed error=\"broadcast failed: ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 nonce=24 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1795090271000,"pid":901069,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[496,497,498,499,500,501,502,503,504] min_x=22.275 min_y=222750 pc_mode=deny pcs=12 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.15 rbf_bumps=3 status=\"timeout_max_fee\""}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] chain-clock-skew still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089725000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089975000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090350000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] wall-clock-jump still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 nonce=27 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 nonce=27 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 tx=0x0000000000000000000000000000000000000000000000000000000000000002 fee=0.075 rbf_bumps=1 status=\"success\""}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[plan] step 1/1 withdraw_liquidity tx=0x0000000000000000000000000000000000000000000000000000000000000002 ok=true status=\"success\""}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 nonce=28 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000003 fee=0.05"}
+{"level":40,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[499,500,501] min_x=0.007425 min_y=74.25 pc_mode=deny pcs=6 tx=0x0000000000000000000000000000000000000000000000000000000000000003 fee=0.05 status=\"abort_by_response\""}
+{"level":30,"time":1795089722000,"pid":901069,"hostname":"nixos-server","msg":"[plan] step 1/2 withdraw_liquidity tx=0x0000000000000000000000000000000000000000000000000000000000000003 ok=false status=\"abort_by_response\""}
+stdout | test/rbfVerification.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ❯ test/rbfVerification.test.ts (12 tests | 7 failed) 169ms
+     × add-liquidity via primitives.addLiquidity drives original + 3 bumps with fresh deadlines and invariant call fields 47ms
+     × swap via primitives.swap drives original + 3 bumps through submitWithConfirmation with fresh v6 deadlines and invariant bounds 17ms
+     × small withdrawal (1 bin) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines and preserves nonce/amount/slippage/PCs 14ms
+     × large withdrawal (multi-bin, large reserves/DLP) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines across all 3 bumps and preserves all bin amounts/slippage/PCs 17ms
+     × survives transient status-lookup failures and confirms once lookup recovers 9ms
+     × hits timeout_max_fee at the 4th bump attempt when fee cap (150_000) is exhausted before TX_MAX_FEE_BUMPS 13ms
+     × pins residual wall-clock vs chain-clock skew: positive chain-clock lead (>120s) causes signed deadlines to already be expired at sign time 10ms
+{"level":40,"time":1796155933298,"pid":901143,"hostname":"nixos-server","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796155933300,"pid":901143,"hostname":"nixos-server","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796155933821,"pid":901173,"hostname":"nixos-server","msg":"[liquidity] ladder liquidity missing for 1 bin(s); read shares on-chain bins=\"664\""}
+{"level":40,"time":1796155933824,"pid":901173,"hostname":"nixos-server","msg":"[liquidity] ladder liquidity missing for 2 bin(s); read shares on-chain bins=\"665,666\""}
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > add-liquidity via primitives.addLiquidity drives original + 3 bumps with fresh deadlines and invariant call fields
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:301:35
+    299|       expect(s.path).toBe('v7');
+    300|       const idx = s.functionArgs.length - 1;
+    301|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    302|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    303|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > swap via primitives.swap drives original + 3 bumps through submitWithConfirmation with fresh v6 deadlines and invariant bounds
+AssertionError: expected { type: 10, …(1) } to deeply equal { type: 10, …(1) }
+
+- Expected
++ Received
+
+  {
+    "type": 10,
+    "value": {
+      "type": 1,
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:319:35
+    317|       expect(s.path).toBe('v6');
+    318|       const idx = s.functionArgs.length - 1;
+    319|       expect(s.functionArgs[idx]).toEqual(v6.someCV(v6.uintCV(deadline…
+       |                                   ^
+    320|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    321|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > small withdrawal (1 bin) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines and preserves nonce/amount/slippage/PCs
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:347:35
+    345|       expect(s.functionName).toBe('withdraw-liquidity-same-multi');
+    346|       const idx = s.functionArgs.length - 1;
+    347|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    348|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    349|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF verification matrix across all operation paths > large withdrawal (multi-bin, large reserves/DLP) via liquidity.ts -> primitives.withdrawLiquidity re-stamps deadlines across all 3 bumps and preserves all bin amounts/slippage/PCs
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:374:35
+    372|       expect(s.functionName).toBe('withdraw-liquidity-same-multi');
+    373|       const idx = s.functionArgs.length - 1;
+    374|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    375|       expect(deadlineAt(s.atMs)).toBeGreaterThan(Math.floor(s.atMs / 1…
+    376|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF edge cases, failure modes, and residual behaviors > survives transient status-lookup failures and confirms once lookup recovers
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1795089870n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/rbfVerification.test.ts:491:40
+    489|     expect(signs).toHaveLength(2);
+    490|     const idx = prepared.call.deadlineArgIndex as number;
+    491|     expect(signs[1].functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(dea…
+       |                                        ^
+    492|   });
+    493|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF edge cases, failure modes, and residual behaviors > hits timeout_max_fee at the 4th bump attempt when fee cap (150_000) is exhausted before TX_MAX_FEE_BUMPS
+AssertionError: expected { type: 'some', value: { …(2) } } to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "type": "some",
+    "value": {
+      "type": "uint",
+-     "value": 1795089842n,
++     "value": 1795089720n,
+    },
+  }
+
+ ❯ test/rbfVerification.test.ts:536:35
+    534|     for (const s of signs) {
+    535|       const idx = s.functionArgs.length - 1;
+    536|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(deadline…
+       |                                   ^
+    537|     }
+    538|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/rbfVerification.test.ts > RBF edge cases, failure modes, and residual behaviors > pins residual wall-clock vs chain-clock skew: positive chain-clock lead (>120s) causes signed deadlines to already be expired at sign time
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1795089720n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/rbfVerification.test.ts:560:35
+    558|       // Code re-stamps using Date.now() + 120s, which is still <= cha…
+    559|       const stamped = deadlineAt(s.atMs);
+    560|       expect(s.functionArgs[idx]).toEqual(v7.someCV(v7.uintCV(stamped)…
+       |                                   ^
+    561|       expect(stamped).toBeLessThan(chainBlockTimeAt(s.atMs));
+    562|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  7 failed | 229 passed (236)
+   Start at  22:12:10
+   Duration  4.03s (transform 1.65s, setup 0ms, import 5.14s, tests 2.47s, environment 4ms)
+
+NPM_TEST_EXIT=1
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+TYPECHECK_EXIT=0
