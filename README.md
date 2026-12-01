@@ -254,6 +254,8 @@ Tick every box. Any `no` means do not go live yet.
     transactions in an explorer before starting the loop
 ```
 
+**A first tick that ends `frozen` with `snapshot_fetch_failed: 503 ... code="NODE_POSITION_SELECTION_MOVED"` (or `POSITION_DATA_DEGRADED`) means the BFF's position data was briefly degraded, not that your setup is wrong.** The bot deliberately refuses to read degraded position data as "no position" — guessing wrong would redeploy on top of liquidity you already own. The frozen tick's log names the BFF code, so you can tell this apart from a wallet the engine never registered (`NODE_POSITION_NOT_REGISTERED`, read as empty when the wallet never added liquidity). Just re-run the tick; the loop retries automatically on its next interval.
+
 Then start the loop with `node dist/index.js --pool sbtc` and watch the log. If anything looks wrong, `touch` the kill-switch file first, then read [docs/RECOVERY.md](./docs/RECOVERY.md).
 
 ## Key config

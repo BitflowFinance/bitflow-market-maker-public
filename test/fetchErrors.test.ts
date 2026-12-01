@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CONFIG } from '../src/config';
-import { probeBff } from '../src/bitflow';
-import { describeFetchError, fetchJson } from '../src/stacks';
+import { fetchUserBins, probeBff } from '../src/bitflow';
+import { bffErrorCode, describeFetchError, fetchJson, fetchJsonAllowMissing } from '../src/stacks';
 
 // Shape of what Node's undici fetch rejects with when TLS is answered by
 // something that is not TLS (a proxy or web filter on port 443).
@@ -73,6 +73,87 @@ describe('fetchJson transport failures', () => {
       vi.fn(async () => ({ ok: false, status: 503, statusText: 'Service Unavailable', json: async () => ({}) })),
     );
     await expect(fetchJson('https://bff.example.test/api/x')).rejects.toThrow(/^503 Service Unavailable/);
+  });
+});
+
+describe('fetchJson BFF error codes', () => {
+  const bff503 = (body: unknown) =>
+    vi.fn(async () => ({ ok: false, status: 503, statusText: 'Service Unavailable', json: async () => body }));
+
+  it('attaches a top-level errorCode to the thrown error', async () => {
+    vi.stubGlobal('fetch', bff503({ errorCode: 'NODE_POSITION_SELECTION_MOVED' }));
+    const err = await fetchJson('https://bff.example.test/api/x').catch((e: Error) => e);
+    expect(err.message).toBe('503 Service Unavailable (https://bff.example.test/api/x) code="NODE_POSITION_SELECTION_MOVED"');
+    expect(bffErrorCode(err)).toBe('NODE_POSITION_SELECTION_MOVED');
+  });
+
+  it('falls back to detail.error_code for degraded-position answers', async () => {
+    vi.stubGlobal('fetch', bff503({ detail: { error_code: 'POSITION_DATA_DEGRADED' } }));
+    const err = await fetchJson('https://bff.example.test/api/x').catch((e: Error) => e);
+    expect(err.message).toContain('code="POSITION_DATA_DEGRADED"');
+    expect(bffErrorCode(err)).toBe('POSITION_DATA_DEGRADED');
+  });
+
+  it('still throws the plain status when the body has no code or is not JSON', async () => {
+    vi.stubGlobal('fetch', bff503({}));
+    await expect(fetchJson('https://bff.example.test/api/x')).rejects.toThrow(
+      '503 Service Unavailable (https://bff.example.test/api/x)',
+    );
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: false, status: 503, statusText: 'Service Unavailable', json: async () => { throw new Error('not json'); } })),
+    );
+    const err = await fetchJson('https://bff.example.test/api/x').catch((e: Error) => e);
+    expect(err.message).toBe('503 Service Unavailable (https://bff.example.test/api/x)');
+    expect(bffErrorCode(err)).toBe('');
+  });
+
+  it('fetchJsonAllowMissing attaches the code on non-404 errors too', async () => {
+    vi.stubGlobal('fetch', bff503({ errorCode: 'TIP_LAG' }));
+    const err = await fetchJsonAllowMissing('https://bff.example.test/api/x').catch((e: Error) => e);
+    expect(err.message).toContain('code="TIP_LAG"');
+    expect(bffErrorCode(err)).toBe('TIP_LAG');
+  });
+});
+
+describe('fetchUserBins uses the attached code without a second fetch', () => {
+  const POOL = 'SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10';
+  const ADDR = 'SP1GN6QSYDTT9SZG96CBK90GXV09AWXKW9QCQXS2J';
+
+  const routeFetch = (binsBody: unknown) => {
+    const calls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        if (url.includes('/current-bins')) {
+          return { ok: false, status: 503, statusText: 'Service Unavailable', json: async () => binsBody };
+        }
+        if (url.includes('/nonces')) {
+          return {
+            ok: true,
+            json: async () => ({ possible_next_nonce: 0, last_executed_tx_nonce: -1, last_mempool_tx_nonce: null, detected_missing_nonces: [] }),
+          };
+        }
+        if (url.includes('/transactions')) {
+          return { ok: true, json: async () => ({ total: 0, results: [] }) };
+        }
+        return { ok: false, status: 404, statusText: 'Not Found', json: async () => ({}) };
+      }),
+    );
+    return calls;
+  };
+
+  it('a degraded-position 503 names the code and fetches current-bins once', async () => {
+    const calls = routeFetch({ detail: { error_code: 'POSITION_DATA_DEGRADED' }, errorCode: 'NODE_POSITION_SELECTION_MOVED' });
+    const err = await fetchUserBins(POOL, ADDR).catch((e: Error) => e);
+    expect(err.message).toContain('code="NODE_POSITION_SELECTION_MOVED"');
+    expect(calls.filter((u) => u.includes('/current-bins'))).toHaveLength(1);
+  });
+
+  it('a never-registered wallet still reads as an empty book', async () => {
+    routeFetch({ errorCode: 'NODE_POSITION_NOT_REGISTERED' });
+    await expect(fetchUserBins(POOL, ADDR)).resolves.toEqual([]);
   });
 });
 
