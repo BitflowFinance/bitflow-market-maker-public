@@ -29,7 +29,10 @@ const resolveEnvFile = (): string => {
 };
 
 const ENV_FILE = resolveEnvFile();
-dotenvConfig({ path: ENV_FILE });
+// dotenv 17 prints a rotating promo line ("injected env (30) from .env.sbtc //
+// tip: ...") on every load. It lands in every tick's output and, via
+// data/bot.<profile>.log, in the page's Log panel on every start or restart.
+dotenvConfig({ path: ENV_FILE, quiet: true });
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
