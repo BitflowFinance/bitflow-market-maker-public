@@ -1,5 +1,7 @@
+import fs from 'fs';
 import path from 'path';
 import { config as dotenvConfig } from 'dotenv';
+import { logWarn } from './logger';
 
 // One process per pool, each with its own wallet/env file. The env file is
 // chosen BEFORE dotenv loads, so the selector must come from the real process
@@ -30,6 +32,26 @@ const resolveEnvFile = (): string => {
 
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
+
+// A missing env file is the most common first-run failure: dotenv loads
+// nothing, every value falls back to a default, and the first tick ends as a
+// quiet decision="no_data" with POOL_ID unset and exit code 0. Name the file
+// and the remedy at startup instead. Not fatal: process-env-only deployments
+// (Docker, systemd) are legitimate, so this warns and continues.
+// Exported for tests.
+export const missingEnvFileWarning = (envFile: string, profile: string): string | null => {
+  if (fs.existsSync(envFile)) return null;
+  const remedy = profile
+    ? `copy the example first: cp .env.${profile}.example .env.${profile}, then fill in the wallet`
+    : 'create it, or pass --env <path> to point at another file';
+  return (
+    `[config] env file not found path="${envFile}"; continuing with the process environment only. ` +
+    `To use a file: ${remedy}`
+  );
+};
+
+const envFileWarning = missingEnvFileWarning(ENV_FILE, POOL_PROFILE);
+if (envFileWarning) logWarn(envFileWarning);
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
