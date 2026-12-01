@@ -28,7 +28,18 @@ const resolveEnvFile = (): string => {
   return path.join(process.cwd(), file);
 };
 
+// What picked the env file, for startup errors. Empty means the default `.env`,
+// which may legitimately be absent when the variables come from the environment.
+const envFileSource = (): string => {
+  if (readArg('--env')) return `--env ${readArg('--env')}`;
+  if (process.env.ENV_FILE) return `ENV_FILE=${process.env.ENV_FILE}`;
+  if (readArg('--pool')) return `--pool ${readArg('--pool')}`;
+  if (process.env.POOL_PROFILE) return `POOL_PROFILE=${process.env.POOL_PROFILE}`;
+  return '';
+};
+
 const ENV_FILE = resolveEnvFile();
+export const ENV_FILE_SOURCE = envFileSource();
 dotenvConfig({ path: ENV_FILE });
 
 export type ExecutionMode = 'dry_run' | 'live';

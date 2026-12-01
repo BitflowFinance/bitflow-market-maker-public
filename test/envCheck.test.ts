@@ -1,0 +1,100 @@
+import { spawnSync } from 'child_process';
+import { join } from 'path';
+import { describe, expect, it } from 'vitest';
+import { EnvSetup, envSetupProblem, listEnvProfiles } from '../src/envCheck';
+
+const REPO_FILES = ['.env.example', '.env.sbtc.example', '.env.stx.example', 'package.json'];
+
+const setup = (over: Partial<EnvSetup>): EnvSetup => ({
+  envFile: '/repo/.env.sbtc',
+  source: '--pool sbtc',
+  profile: 'sbtc',
+  envFileExists: true,
+  poolId: 'SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10',
+  cwd: '/repo',
+  ...listEnvProfiles(REPO_FILES),
+  ...over,
+});
+
+describe('listEnvProfiles', () => {
+  it('splits copied profiles from examples and skips .env and .env.example', () => {
+    expect(listEnvProfiles(['.env', '.env.example', '.env.stx', '.env.sbtc.example', '.env.stx.example', 'x'])).toEqual({
+      profiles: ['stx'],
+      exampleProfiles: ['sbtc', 'stx'],
+    });
+  });
+});
+
+describe('envSetupProblem', () => {
+  it('passes a copied pair file', () => {
+    expect(envSetupProblem(setup({}))).toBeNull();
+  });
+
+  it('names the cp command when the example was never copied', () => {
+    const msg = envSetupProblem(setup({ envFileExists: false, poolId: '' }));
+    expect(msg).toBe(
+      'env file not found: /repo/.env.sbtc (from --pool sbtc); create it from the example: cp .env.sbtc.example .env.sbtc',
+    );
+  });
+
+  it('points a wrong-case profile at the existing file', () => {
+    const msg = envSetupProblem(
+      setup({ envFile: '/repo/.env.STX', source: '--pool STX', profile: 'STX', envFileExists: false, poolId: '', ...listEnvProfiles([...REPO_FILES, '.env.stx']) }),
+    );
+    expect(msg).toContain('profile names are case-sensitive: use --pool stx');
+  });
+
+  it('points a wrong-case profile at the example when nothing was copied', () => {
+    const msg = envSetupProblem(setup({ envFile: '/repo/.env.SBTC', source: '--pool SBTC', profile: 'SBTC', envFileExists: false, poolId: '' }));
+    expect(msg).toContain('cp .env.sbtc.example .env.sbtc, then use --pool sbtc');
+  });
+
+  it('lists the known profiles for an unknown one', () => {
+    const msg = envSetupProblem(setup({ envFile: '/repo/.env.btc', source: '--pool btc', profile: 'btc', envFileExists: false, poolId: '' }));
+    expect(msg).toContain('profiles here: sbtc, stx; create one with: cp .env.sbtc.example .env.sbtc');
+  });
+
+  it('says to run from the repo root when no examples are in the working directory', () => {
+    const msg = envSetupProblem(setup({ cwd: '/home/me', envFile: '/home/me/.env.sbtc', envFileExists: false, poolId: '', profiles: [], exampleProfiles: [] }));
+    expect(msg).toContain('no .env.<name>.example files in /home/me; run from the repo root');
+  });
+
+  it('reports a missing --env path as a path problem', () => {
+    const msg = envSetupProblem(setup({ envFile: '/repo/bots/a.env', source: '--env bots/a.env', envFileExists: false }));
+    expect(msg).toBe('env file not found: /repo/bots/a.env (from --env bots/a.env); check the path (relative paths resolve from /repo)');
+  });
+
+  it('asks for --pool when nothing was selected and there is no .env', () => {
+    const msg = envSetupProblem(setup({ envFile: '/repo/.env', source: '', profile: '', envFileExists: false, poolId: '' }));
+    expect(msg).toBe(
+      'no pool selected: no --pool flag and no /repo/.env; run with --pool sbtc or --pool stx (first: cp .env.sbtc.example .env.sbtc)',
+    );
+  });
+
+  it('accepts no env file when POOL_ID comes from the environment', () => {
+    expect(envSetupProblem(setup({ envFile: '/repo/.env', source: '', profile: '', envFileExists: false }))).toBeNull();
+  });
+
+  it('flags an env file that exists but has no POOL_ID', () => {
+    expect(envSetupProblem(setup({ poolId: '' }))).toContain('POOL_ID is not set in /repo/.env.sbtc');
+  });
+});
+
+describe('bot startup with a missing env file', () => {
+  // Real process, no mocks: this is the run that used to log "POOL_ID unset;
+  // nothing to do" and exit 0. The check runs before any network call.
+  it('exits 1 with the cp command instead of a silent no-op tick', () => {
+    const tsx = join(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs');
+    const run = spawnSync(process.execPath, [tsx, 'src/index.ts', '--once', '--pool', 'no-such-profile'], {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+      env: { ...process.env, ENV_FILE: '', POOL_PROFILE: '', POOL_ID: '', LOG_PRETTY: 'false' },
+      timeout: 30_000,
+    });
+    const out = run.stdout + run.stderr;
+    expect(run.status).toBe(1);
+    expect(out).toContain('env file not found');
+    expect(out).toContain('profiles here:');
+    expect(out).not.toContain('tick_start');
+  }, 30_000);
+});

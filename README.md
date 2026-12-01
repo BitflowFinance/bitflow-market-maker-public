@@ -161,10 +161,14 @@ At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and t
 ```bash
 npm install
 cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
-# Fill SIGNER_ADDRESS. For live, also SIGNER_KEY (must match).
+# Dry run needs no wallet: with SIGNER_ADDRESS blank the tick plans against
+# empty balances. Fill SIGNER_ADDRESS to plan against a real wallet's balances.
+# For live, also SIGNER_KEY (must match).
 # STACKS_NODE_URL and BFF_API_KEY are optional (see Prerequisites).
 # Token asset names + decimals are resolved from the BFF at startup.
 ```
+
+`--pool sbtc` loads `.env.sbtc` from the directory you run in, so run from the repo root. If that file is missing, the bot exits with an error naming the `cp` command instead of ticking with no pool.
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
