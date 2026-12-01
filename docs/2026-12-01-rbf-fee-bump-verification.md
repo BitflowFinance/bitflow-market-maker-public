@@ -39,3 +39,7 @@ Driven through real `submitWithConfirmation` + call builders/primitives with fak
 - **Pre-fix RED (`ea8e689`):** `git checkout ea8e689 && git checkout verify/rbf-deadline-matrix -- test/rbfVerification.test.ts && npx vitest run test/rbfVerification.test.ts && npm test && npm run typecheck` (see `run_red.log`: `7 failed | 5 passed` in `rbfVerification.test.ts`, `typecheck` exit 0).
 - **Fix GREEN (`49d5276`):** `git checkout 49d5276 && git checkout verify/rbf-deadline-matrix -- test/rbfVerification.test.ts && npm test && npm run typecheck && npm run build` (see `run_green.log`: `19 files / 242 passed`, `typecheck` exit 0, `build` exit 0).
 - **Branch GREEN (`verify/rbf-deadline-matrix`, `dffffb3`):** `npm test && npm run typecheck && npm run build`.
+
+## Raw evidence in this branch
+- Green run (`49d5276`, 19 files / 242 tests, typecheck+build exit 0): `docs/verification/2026-12-01-rbf-run-green.log`
+- Red run (`ea8e689`, 7 failed / 5 passed in `test/rbfVerification.test.ts`, typecheck exit 0): `docs/verification/2026-12-01-rbf-run-red.log`
