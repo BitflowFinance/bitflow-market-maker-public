@@ -166,6 +166,8 @@ cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
 # Token asset names + decimals are resolved from the BFF at startup.
 ```
 
+A dry-run tick needs only `SIGNER_ADDRESS`: no `SIGNER_KEY`, no STX and no pool tokens. The key, gas and inventory in Prerequisites are for going live. If the env file is missing or `SIGNER_ADDRESS` is empty, startup now fails with the exact fix instead of logging a no-op tick.
+
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
 ## Running

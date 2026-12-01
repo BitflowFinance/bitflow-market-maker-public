@@ -304,6 +304,35 @@ export const CONFIG: AppConfig = {
   LOG_LEVEL: process.env.LOG_LEVEL || 'info',
 };
 
+// Setup gaps that make a tick meaningless rather than merely held: without a
+// pool there is nothing to evaluate, and without a signer address the wallet
+// reads silently evaluate an unset wallet. Both used to surface as a
+// successful no-op tick (exit 0), so a fresh clone with a missing env file
+// looked set up when it was not. Returns one actionable message per gap.
+export interface SetupCheckInput {
+  POOL_ID: string;
+  SIGNER_ADDRESS: string;
+  POOL_PROFILE: string;
+  ENV_FILE: string;
+}
+
+export const setupProblems = (cfg: SetupCheckInput): string[] => {
+  const problems: string[] = [];
+  if (!cfg.POOL_ID) {
+    problems.push(
+      cfg.POOL_PROFILE
+        ? `POOL_ID is unset. The env file ${cfg.ENV_FILE} is missing or incomplete: run "cp .env.${cfg.POOL_PROFILE}.example .env.${cfg.POOL_PROFILE}" and fill SIGNER_ADDRESS.`
+        : `POOL_ID is unset. Set POOL_ID in ${cfg.ENV_FILE} (see .env.example), or pass --pool sbtc / --pool stx with the matching pair env file.`,
+    );
+  }
+  if (!cfg.SIGNER_ADDRESS) {
+    problems.push(
+      `SIGNER_ADDRESS is unset in ${cfg.ENV_FILE}. Fill it with the bot wallet's SP... address; a dry-run tick needs only the address, no SIGNER_KEY and no funds.`,
+    );
+  }
+  return problems;
+};
+
 export interface BffTokenMeta {
   contract_address: string;
   asset_name: string;
