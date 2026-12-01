@@ -12,6 +12,10 @@ npm start -- --pool sbtc      # Compiled loop (prefer `node dist/index.js`)
 npm run ui         # Local app at http://127.0.0.1:5191. See "Setting up the app" below.
 ```
 
+`npm run tick -- --pool <name>` reads `.env.<name>` from the repo root. If that file is
+missing the tick exits 1 before any network call and prints the `cp` command that creates
+it, so a mistyped `--pool` cannot look like a clean run.
+
 Before changing this repo or opening a PR, read [CONTRIBUTING.md](./CONTRIBUTING.md): dry run only, security issues reported privately, and the checks a PR must pass.
 
 ## Setting up the app

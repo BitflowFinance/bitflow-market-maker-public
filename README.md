@@ -168,6 +168,8 @@ cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
+A tick that cannot find its env file stops before its first network call and prints the `cp` command that creates it. The same goes for `--pool` given a name that has no `.env.<name>`: it names the profiles that ship a template instead of running with no pool. A dry-run tick with `SIGNER_ADDRESS` empty also warns that it reads an empty wallet, so a plan built on 0/0 balances is not mistaken for a clean run.
+
 ## Running
 
 ```bash
@@ -240,8 +242,10 @@ Tick every box. Any `no` means do not go live yet.
 ```
 [ ] npm test and npm run build pass
 [ ] Dry-run tick clean: npm run tick -- --pool sbtc ends with decision="hold" or
-    "rebalance" plus "dry_run: plan logged", not "frozen" or an error
-[ ] The tick's `wallet` line shows both tokens and the `active_bin` line shows a price
+    "rebalance" plus "dry_run: plan logged", not "frozen", "no_data" or an error
+[ ] The tick's `wallet` line shows both tokens (with SIGNER_ADDRESS set; an empty
+    address reads an empty wallet and the tick warns about it) and the `active_bin`
+    line shows a price
 [ ] The tick's `ref price` line shows d_bps below DIVERGENCE_WARN_BPS
 [ ] Wallet STX covers STX_GAS_RESERVE_USTX plus a few transactions
 [ ] MAX_POSITION_USTX set to a small amount for the first run (0 means no cap)

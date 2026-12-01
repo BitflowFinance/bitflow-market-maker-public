@@ -1,3 +1,4 @@
+import { existsSync } from 'fs';
 import { Server } from 'http';
 import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
@@ -9,6 +10,7 @@ import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
 import { runTick } from './mm';
 import { runSbtcWithdraw } from './sbtcWithdraw';
+import { checkStartup, shippedProfiles } from './startup';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
 import {
@@ -199,6 +201,24 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  // A run with no pool does nothing and still exits 0, so say what is missing (and
+  // how to create it) before the first network call instead of logging no_data.
+  const startup = checkStartup({
+    envFile: CONFIG.ENV_FILE,
+    envFileExists: existsSync(CONFIG.ENV_FILE),
+    poolProfile: CONFIG.POOL_PROFILE,
+    poolId: CONFIG.POOL_ID,
+    signerAddress: CONFIG.SIGNER_ADDRESS,
+    executionMode: CONFIG.EXECUTION_MODE,
+    shippedProfiles: shippedProfiles(process.cwd()),
+  });
+  startup.warnings.forEach((warning) => logWarn(`[index] ${warning}`));
+  if (startup.errors.length > 0) {
+    startup.errors.forEach((error) => logError(`[index] ${error}`));
+    process.exitCode = 1;
+    return;
+  }
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
