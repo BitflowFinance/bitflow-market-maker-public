@@ -8,6 +8,7 @@ import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } fro
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
 import { runTick } from './mm';
+import { describeMissingPool } from './setupHint';
 import { runSbtcWithdraw } from './sbtcWithdraw';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
@@ -199,6 +200,13 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  // Without a pool every tick is a silent no-op that still exits 0, so a skipped
+  // `cp .env.sbtc.example .env.sbtc` looked like a working dry run.
+  if (!CONFIG.POOL_ID) {
+    logError(`[index] ${describeMissingPool(CONFIG.ENV_FILE, CONFIG.POOL_PROFILE)}`);
+    process.exit(1);
+  }
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
