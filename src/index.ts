@@ -9,7 +9,8 @@ import { envSetupProblem, listEnvProfiles } from './envCheck';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
-import { runTick } from './mm';
+import { TickResult, runTick } from './mm';
+import { onceExitCode } from './onceExit';
 import { runSbtcWithdraw } from './sbtcWithdraw';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
@@ -179,17 +180,19 @@ const resolvePool = async (): Promise<void> => {
   }
 };
 
-const safeTick = async (): Promise<void> => {
+const safeTick = async (): Promise<TickResult | null> => {
   if (running) {
     logInfo('[index] previous tick still running, skipping');
-    return;
+    return null;
   }
   running = true;
   try {
     const result = await runTick();
     recordTick(result);
+    return result;
   } catch (err) {
     logError(`[index] tick failed error="${(err as Error).message}"`);
+    return null;
   } finally {
     running = false;
   }
@@ -271,7 +274,13 @@ const main = async (): Promise<void> => {
   initMetrics();
 
   if (once) {
-    await safeTick();
+    const result = await safeTick();
+    process.exitCode = onceExitCode(result ? result.decision : null);
+    if (process.exitCode !== 0) {
+      logWarn(
+        `[index] --once tick did not complete decision="${result ? result.decision : 'error'}" reason="${result?.reason || ''}" exit=${process.exitCode}`,
+      );
+    }
     return;
   }
 

@@ -188,6 +188,8 @@ node dist/index.js --pool stx
 
 `EXECUTION_MODE=dry_run` (default) logs the plan and does not sign. Set `live` in the pair env file to broadcast.
 
+`--once` (and so `npm run tick`) exits `0` only when the tick ends in `hold` or `rebalance`. It exits `2` when the tick froze (a guardrail, the BFF or CoinGecko answering errors), had no data, or threw; the last log line says why, and a transient cause often clears on a retry. It exits `1` when startup fails, for example a missing env file.
+
 **Stopping:** `Ctrl+C` shuts down cleanly. `Ctrl+Z` is converted to a clean shutdown (a suspended bot would freeze mid-tick and keep the metrics port bound). A parent-death watchdog also exits if the process is orphaned.
 
 ### Manual CLI (live only)
