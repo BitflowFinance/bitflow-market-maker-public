@@ -29,7 +29,9 @@ const resolveEnvFile = (): string => {
 };
 
 const ENV_FILE = resolveEnvFile();
-dotenvConfig({ path: ENV_FILE });
+// dotenv 17 prints a rotating promo tip ("injected env (N) ... tip: ...") to stdout on
+// every start, ahead of the bot's own logs. Keep the output to the bot's lines.
+dotenvConfig({ path: ENV_FILE, quiet: true });
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
