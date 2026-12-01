@@ -137,6 +137,39 @@ const fetchOrDescribe = async (url: string, init: RequestInit): Promise<Response
   }
 };
 
+// The BFF names the cause of an HTTP error in the response body
+// (`errorCode`, or `detail.error_code` on degraded-position answers). The
+// body is only readable once and fetchJson throws it away, so the operator
+// used to see a bare "503 Service Unavailable" with no way to tell a wallet
+// the engine never registered from a briefly degraded position endpoint.
+// Attach the code to the thrown error (message + property) so callers that
+// decide on it -- readCurrentBins -- can use it without a second fetch,
+// whose answer may already differ from the failed one.
+export const bffErrorCode = (err: unknown): string => {
+  const withCode = err as Error & { bffErrorCode?: unknown };
+  return typeof withCode?.bffErrorCode === 'string' ? withCode.bffErrorCode : '';
+};
+
+const readErrorCode = async (res: { json?: () => Promise<unknown> }): Promise<string> => {
+  try {
+    const body = (await res.json?.()) as { errorCode?: unknown; detail?: { error_code?: unknown } } | null;
+    if (!body || typeof body !== 'object') return '';
+    if (typeof body.errorCode === 'string') return body.errorCode;
+    if (body.detail && typeof body.detail === 'object' && typeof body.detail.error_code === 'string') {
+      return body.detail.error_code;
+    }
+    return '';
+  } catch {
+    return '';
+  }
+};
+
+const httpError = async (res: { status: number; statusText: string; json?: () => Promise<unknown> }, url: string): Promise<Error> => {
+  const code = await readErrorCode(res);
+  const err = new Error(`${res.status} ${res.statusText} (${url})${code ? ` code="${code}"` : ''}`);
+  return Object.assign(err, code ? { bffErrorCode: code } : {});
+};
+
 export const fetchJson = async <T = unknown>(
   url: string,
   apiKey = '',
@@ -145,7 +178,7 @@ export const fetchJson = async <T = unknown>(
   if (apiKey) headers['X-API-Key'] = apiKey;
   return retry(async () => {
     const res = await fetchOrDescribe(url, { headers });
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText} (${url})`);
+    if (!res.ok) throw await httpError(res, url);
     return (await res.json()) as T;
   }, CONFIG.STACKS_CALL_MAX_RETRIES);
 };
@@ -173,7 +206,7 @@ export const fetchJsonAllowMissing = async <T = unknown>(
   return retry(async () => {
     const res = await fetchOrDescribe(url, { headers });
     if (res.status === 404) return null;
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText} (${url})`);
+    if (!res.ok) throw await httpError(res, url);
     return (await res.json()) as T;
   }, CONFIG.STACKS_CALL_MAX_RETRIES);
 };

@@ -1,5 +1,5 @@
 import { CONFIG } from './config';
-import { describeFetchError, fetchJson, fetchJsonAllowMissing, getFtBalance } from './stacks';
+import { bffErrorCode, describeFetchError, fetchJson, fetchJsonAllowMissing, getFtBalance } from './stacks';
 import { logDebug, logWarn } from './logger';
 import { getNonceInfo } from './wallet';
 
@@ -319,13 +319,23 @@ const readCurrentBins = async (url: string, address: string): Promise<CurrentBin
     return await fetchJson<CurrentBinsResponse>(url, CONFIG.BFF_API_KEY);
   } catch (err) {
     if (!(err as Error).message.startsWith('503')) throw err;
+    // fetchJson already attaches the BFF's error code to the error (message +
+    // bffErrorCode), so the usual case needs no second fetch: the code that
+    // failed is the code we decide on. A second fetch is only a fallback for
+    // an error that carries none, and its answer may already differ.
+    let code = bffErrorCode(err);
+    if (!code) {
+      const res = await fetch(url, { headers: CONFIG.BFF_API_KEY ? { 'X-API-Key': CONFIG.BFF_API_KEY } : {} });
+      const body = (await res.json().catch(() => ({}))) as CurrentBinsResponse;
+      code = body.errorCode || '';
+    }
     // v2 answers 503 NODE_POSITION_NOT_REGISTERED, not an empty list, for a
-    // wallet the engine has never seen in this pool. fetchJson drops the body,
-    // so read the code once more before deciding.
-    const res = await fetch(url, { headers: CONFIG.BFF_API_KEY ? { 'X-API-Key': CONFIG.BFF_API_KEY } : {} });
-    const body = (await res.json().catch(() => ({}))) as CurrentBinsResponse;
-    if (body.errorCode === 'NODE_POSITION_NOT_REGISTERED' && (await walletNeverAddedLiquidity(address))) return null;
-    throw new Error(`${(err as Error).message} code="${body.errorCode || ''}"`);
+    // wallet the engine has never seen in this pool.
+    if (code === 'NODE_POSITION_NOT_REGISTERED' && (await walletNeverAddedLiquidity(address))) return null;
+    // The message already carries the code when it came from fetchJson; only
+    // the fallback path (a code read from a second fetch) appends it.
+    const message = (err as Error).message;
+    throw new Error(message.includes(' code="') ? message : `${message} code="${code}"`);
   }
 };
 
