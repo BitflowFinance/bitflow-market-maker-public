@@ -2,7 +2,7 @@
 # Runs the fee-bump tests (test/feeBump.test.ts + test/helpers/sim*.ts) against
 # the kit's source at several commits and saves the output here.
 #
-#   test-evidence/run.sh [ref ...]     default: ea8e689 49d5276 HEAD
+#   test-evidence/run.sh [ref ...]     default: ea8e689 49d5276 a447820
 #
 # For each ref it checks out that commit's src/ into a temporary git worktree,
 # copies in this branch's test files, links this checkout's node_modules
@@ -14,7 +14,7 @@ set -uo pipefail
 root="$(git rev-parse --show-toplevel)"
 out="$root/test-evidence"
 refs=("$@")
-[ ${#refs[@]} -eq 0 ] && refs=(ea8e689 49d5276 HEAD)
+[ ${#refs[@]} -eq 0 ] && refs=(ea8e689 49d5276 a447820)
 tests=(test/feeBump.test.ts test/helpers/simChain.ts test/helpers/simLogger.ts)
 
 for ref in "${refs[@]}"; do
