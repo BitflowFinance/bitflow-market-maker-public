@@ -289,3 +289,44 @@ describe('curve strategy M2 volatility scaling', () => {
     expect(shaped.sizeFraction).toBeCloseTo(0.6);
   });
 });
+
+describe('curve strategy empty inventory', () => {
+  it('keeps bidFraction neutral (1) and skips M6 cash-heavy lean when total inventory is empty', () => {
+    const d = curve.decide(
+      input({
+        walletBase: BigInt(0),
+        walletQuote: BigInt(0),
+        ownedBase: BigInt(0),
+        ownedQuote: BigInt(0),
+        ownedBinIds: [],
+      }),
+    );
+    expect(d.decision).toBe('rebalance');
+    expect(d.plan).toBeDefined();
+    expect(d.signals?.f).toBe(0);
+    expect(d.signals?.bidFraction).toBe(1);
+    const shaped = d.plan!.steps.find((s) => s.kind === 'add_shaped_liquidity')!;
+    if (shaped.kind === 'add_shaped_liquidity') expect(shaped.bidFraction).toBe(1);
+    expect(d.logs.some((l) => /cash-heavy/.test(l.msg))).toBe(false);
+    expect(d.logs.some((l) => /inventory empty/.test(l.msg))).toBe(true);
+  });
+
+  it('still leans into extra bids (M6) when holding quote-only cash (base=0, quote>0)', () => {
+    const d = curve.decide(
+      input({
+        walletBase: BigInt(0),
+        walletQuote: BigInt(1_000_000_000),
+        ownedBase: BigInt(0),
+        ownedQuote: BigInt(0),
+        ownedBinIds: [],
+      }),
+    );
+    expect(d.decision).toBe('rebalance');
+    expect(d.signals?.f).toBe(0);
+    const shaped = d.plan!.steps.find((s) => s.kind === 'add_shaped_liquidity')!;
+    if (shaped.kind === 'add_shaped_liquidity') {
+      expect(shaped.bidFraction).toBeCloseTo(CONFIG.CURVE_BID_LEAN_MAX, 2);
+    }
+    expect(d.logs.some((l) => /cash-heavy/.test(l.msg))).toBe(true);
+  });
+});

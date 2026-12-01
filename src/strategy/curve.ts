@@ -89,11 +89,14 @@ export const curve: Strategy = {
 
     const vValue = Number(baseTot) * priceMicro;
     const cValue = Number(quoteTot);
-    const f = vValue + cValue > 0 ? vValue / (vValue + cValue) : 0;
+    const hasInventory = vValue + cValue > 0;
+    const f = hasInventory ? vValue / (vValue + cValue) : 0;
     // Cash deployment multiplier: M4 pulls bids to 0 as f rises to the soft cap;
-    // M6 leans into extra bids (>1) as f falls below f*. Applied to every shaped
-    // add so de-risking / re-accumulation is passive (no market-buys of V).
-    const bidFraction = bidFractionFromF(f, CONFIG.F_STAR, CONFIG.F_SOFT, CONFIG.CURVE_BID_LEAN_MAX);
+    // M6 leans into extra bids (>1) as f falls below f*. When total inventory is
+    // empty (e.g., unfunded dry-run), stay neutral (1) instead of logging cash-heavy.
+    const bidFraction = hasInventory
+      ? bidFractionFromF(f, CONFIG.F_STAR, CONFIG.F_SOFT, CONFIG.CURVE_BID_LEAN_MAX)
+      : 1;
     // M2 vol scaling: widen + shrink size as realized vol rises above SIGMA_REF
     // (baseline at SIGMA_REF). Both fall back to the base config when sigma is 0
     // (cold feed) or scaling is disabled. Used for every shaped add this tick.
@@ -200,7 +203,12 @@ export const curve: Strategy = {
     // that gap IS the spec's re-arm hysteresis, so no extra cross-tick state is
     // needed. Between the caps, M4 bid-pull (bidFraction, applied on repositions)
     // is the passive de-risk; the swap only backstops it.
-    if (f >= CONFIG.F_SOFT && f < CONFIG.F_HARD) {
+    if (!hasInventory) {
+      logs.push({
+        level: 'info',
+        msg: `inventory empty (${CONFIG.BASE_ASSET_NAME}=0 ${CONFIG.QUOTE_ASSET_NAME}=0); using neutral bid_frac=1.00 (M4/M6 skew skipped)`,
+      });
+    } else if (f >= CONFIG.F_SOFT && f < CONFIG.F_HARD) {
       logs.push({
         level: 'info',
         msg: `inventory f=${f.toFixed(3)} >= f_soft=${CONFIG.F_SOFT}; bids pulled (bid_frac=${bidFraction.toFixed(2)}); passive de-risk via asks`,
