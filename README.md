@@ -116,9 +116,33 @@ Continuous knobs on every shaped add:
 
 Safety halts: `broken_market` (peg break or divergence past `DIVERGENCE_HALT_BPS`) and `operational` (stale reference feed). Both freeze the loop and clear on their own when the reading recovers. Existing bins are withdrawn on a halt only when `BREAKER_WITHDRAW_ALL=true`; otherwise they stay deployed. See [docs/RECOVERY.md](./docs/RECOVERY.md).
 
-## Prerequisites
+## First dry run without a wallet
 
-What you need before `npm install`. Facts only; how much to fund is your decision.
+With Node.js 20 or newer, run these commands from a fresh checkout:
+
+```bash
+npm ci
+cp .env.sbtc.example .env.sbtc
+cp .env.stx.example .env.stx
+EXECUTION_MODE=dry_run SIGNER_ADDRESS= SIGNER_KEY= npm run tick -- --pool sbtc
+EXECUTION_MODE=dry_run SIGNER_ADDRESS= SIGNER_KEY= npm run tick -- --pool stx
+```
+
+The starter profiles keep prices and pool state live while your inventory is
+empty. No wallet, deposit, or API key is required. Each command runs one tick.
+Look for `tick_start` with `mode="dry_run"` and a `tick_end` with
+`decision="hold"` or `decision="rebalance"`. A `decision="frozen"` means a
+guardrail stopped the run. Check the preceding `GUARDRAIL` line for the reason.
+
+If `peg_unavailable` reports a CoinGecko timeout and your terminal uses an HTTP
+proxy, Node may need to opt in to those settings. On Node 22.21.0+, 24.5.0+, and
+newer supported release lines, add `NODE_USE_ENV_PROXY=1` before each tick command
+with your proxy variables already configured. See the
+[Node.js proxy option](https://nodejs.org/api/cli.html#node_use_env_proxy1).
+
+## Prerequisites for live trading
+
+What you need before taking the bot live.
 
 1. **Node.js 20 or newer.**
 2. **A dedicated Stacks account.** Create a fresh account in a Stacks wallet (Leather, Xverse or similar) and use it only for this bot. Never point the bot at a wallet that holds anything else. Its `SP...` address is `SIGNER_ADDRESS`.
