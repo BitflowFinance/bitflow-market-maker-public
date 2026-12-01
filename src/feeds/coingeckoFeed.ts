@@ -44,7 +44,12 @@ export interface CoingeckoFeedOptions {
   fetchQuote?: () => Promise<ReferenceQuote>;
 }
 
-const httpFetchQuote = async (referenceId: string, pegId?: string): Promise<ReferenceQuote> => {
+// Exported for tests; the feed below wires it with the configured timeout.
+export const httpFetchQuote = async (
+  referenceId: string,
+  pegId?: string,
+  timeoutMs: number = CONFIG.REFERENCE_FEED_TIMEOUT_MS,
+): Promise<ReferenceQuote> => {
   if (!referenceId) throw new Error('COINGECKO_REFERENCE_ID not set');
   const vs = CONFIG.COINGECKO_VS_CURRENCY;
   const ids = pegId ? `${referenceId},${pegId}` : referenceId;
@@ -61,10 +66,25 @@ const httpFetchQuote = async (referenceId: string, pegId?: string): Promise<Refe
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), CONFIG.REFERENCE_FEED_TIMEOUT_MS);
+  let timedOut = false;
+  const timeoutId = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
   let res: Response;
   try {
     res = await fetch(url, { headers, signal: controller.signal });
+  } catch (err) {
+    // A raw AbortError ("This operation was aborted") tells the operator
+    // nothing: name the timeout and the knob that raises it. Through a proxy
+    // or on the free tier this request routinely takes longer than the old
+    // 10s default while the BFF/Hiro reads around it are still in flight.
+    if (timedOut) {
+      throw new Error(
+        `coingecko request timed out after ${timeoutMs}ms (raise REFERENCE_FEED_TIMEOUT_MS if your network or proxy is slow)`,
+      );
+    }
+    throw err;
   } finally {
     clearTimeout(timeoutId);
   }

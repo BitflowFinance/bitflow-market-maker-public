@@ -1,5 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { createCoingeckoFeed, realizedVolatility, ReferenceQuote } from '../src/feeds/coingeckoFeed';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  createCoingeckoFeed,
+  httpFetchQuote,
+  realizedVolatility,
+  ReferenceQuote,
+} from '../src/feeds/coingeckoFeed';
 
 describe('realizedVolatility', () => {
   it('is 0 with too few samples', () => {
@@ -102,5 +107,38 @@ describe('coingeckoFeed caching + reading', () => {
     const h = makeFeed([{ reference: 60000 }]);
     const r = await h.feed.read();
     expect(r.peg).toBeUndefined();
+  });
+});
+
+describe('httpFetchQuote timeout', () => {
+  it('names the timeout and the env var that raises it when the request is aborted by the timer', async () => {
+    // A fetch that never answers and rejects the way undici does on abort.
+    vi.stubGlobal(
+      'fetch',
+      (_url: string, init: { signal: AbortSignal }) =>
+        new Promise((_resolve, reject) => {
+          init.signal.addEventListener('abort', () =>
+            reject(new DOMException('This operation was aborted', 'AbortError')),
+          );
+        }),
+    );
+    try {
+      await expect(httpFetchQuote('bitcoin', undefined, 10)).rejects.toThrow(
+        /timed out after 10ms \(raise REFERENCE_FEED_TIMEOUT_MS/,
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('passes through non-timeout fetch failures unchanged', async () => {
+    vi.stubGlobal('fetch', async () => {
+      throw new Error('socket hang up');
+    });
+    try {
+      await expect(httpFetchQuote('bitcoin', undefined, 60000)).rejects.toThrow('socket hang up');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
