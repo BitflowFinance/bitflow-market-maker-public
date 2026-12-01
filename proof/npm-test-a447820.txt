@@ -1,0 +1,157 @@
+
+> bitflow-market-maker-public@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /workspace/bounty/bitflow-pr14
+
+stdout | test/rbfDeadlineSim.test.ts
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] add_shaped_liquidity add_shaped active_bin=500 bins=[500,501,502,499,498] x=0.006 y=600 positions=5 base_is_x=true tolerance=1 pc_mode=deny pcs=7 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] swap swap sell=base amount=0.001 x_for_y=true max_steps=50 est_out_quote=9000 min_received=8910 est_bins=1 pc_mode=deny tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 replace-by-fee resubmit failed error=\"broadcast failed: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089725000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.075 rbf_bumps=1 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] sim swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] sim swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] sim swap replace-by-fee resubmit failed error=\"broadcast failed: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795090080000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"timeout\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":40,"time":1795089645000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":40,"time":1795089615000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05 status=\"abort_by_response\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1"}
+{"level":40,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[primitive] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 tx=0x0000000000000000000000000000000000000000000000000000000000000003 fee=0.1 rbf_bumps=2 status=\"timeout_max_fee\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":40,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[primitive] add_liquidity add bin=500 offset=0 x=0.011111 y=1000 min_dlp=397732 max_x_fee=0 max_y_fee=4118570 tolerance=1 pc_mode=deny pcs=3 side=both base_is_x=true avail_base=1 avail_quote=1000 tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05 status=\"timeout_max_fee\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":30,"time":1795089975000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[500] min_x=0.02484899 min_y=22274.995545 pc_mode=deny pcs=4 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"success\""}
+{"level":30,"time":1795089600000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":120,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795090080000,"pid":120,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"timeout\""}
+ ✓ test/rbfDeadlineSim.test.ts (14 tests) 1137ms
+ ✓ test/console.test.ts (53 tests) 844ms
+ ✓ test/pools.test.ts (7 tests) 146ms
+stdout | test/withdrawTxSize.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ ✓ test/withdrawTxSize.test.ts (3 tests) 46ms
+stdout | test/txDeadline.test.ts
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+{"level":30,"time":1795089600000,"pid":162,"hostname":"workspace","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":162,"hostname":"workspace","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":162,"hostname":"workspace","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":162,"hostname":"workspace","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ ✓ test/txDeadline.test.ts (6 tests) 25ms
+ ✓ test/insights.test.ts (13 tests) 28ms
+stdout | test/bff.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/bff.test.ts (24 tests) 24ms
+stdout | test/curve.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ ✓ test/curve.test.ts (21 tests) 10ms
+stdout | test/coingeckoFeed.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/coingeckoFeed.test.ts (8 tests) 8ms
+stdout | test/metrics.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+{"level":40,"time":1796156641498,"pid":204,"hostname":"workspace","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796156641499,"pid":204,"hostname":"workspace","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+ ✓ test/metrics.test.ts (8 tests) 8ms
+stdout | test/liquidity.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/liquidity.test.ts (16 tests) 7ms
+stdout | test/fetchErrors.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ ✓ test/fetchErrors.test.ts (9 tests) 8ms
+ ✓ test/curveShape.test.ts (21 tests) 8ms
+stdout | test/binShares.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+{"level":40,"time":1796156644362,"pid":239,"hostname":"workspace","msg":"[liquidity] ladder liquidity missing for 1 bin(s); read shares on-chain bins=\"664\""}
+{"level":40,"time":1796156644365,"pid":239,"hostname":"workspace","msg":"[liquidity] ladder liquidity missing for 2 bin(s); read shares on-chain bins=\"665,666\""}
+ ✓ test/binShares.test.ts (5 tests) 8ms
+stdout | test/tokenMeta.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ test/tokenMeta.test.ts (4 tests) 5ms
+stdout | test/mm.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ test/mm.test.ts (16 tests) 6ms
+stdout | test/pid.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ test/pid.test.ts (3 tests) 5ms
+stdout | test/swap.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ test/swap.test.ts (5 tests) 6ms
+stdout | test/fee.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ ✓ test/fee.test.ts (6 tests) 4ms
+stdout | test/bitflow.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ ✓ test/bitflow.test.ts (5 tests) 4ms
+
+ Test Files  20 passed (20)
+      Tests  247 passed (247)
+   Start at  04:23:49
+   Duration  18.30s (transform 1.12s, setup 0ms, import 9.58s, tests 2.34s, environment 2ms)
+
+

@@ -1,0 +1,27 @@
+pre-fix reproduction on ea8e689 (commit of the test file copied verbatim from
+test/rbfDeadlineSim.test.ts, minus the fresh-deadline assertion that fires first).
+The scenario is the 21-bin 100% withdrawal with the mempool clearing after 3 windows.
+
+$ git checkout ea8e689 && npx vitest run test/oldAbort.test.ts
+
+ RUN  v4.1.12 /workspace/bounty/bitflow-pr14-old
+
+stdout | test/oldAbort.test.ts
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+{"level":30,"time":1795089600000,"pid":29,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":29,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":29,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":29,"hostname":"workspace","msg":"[wallet] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 nonce=7 still pending; replace-by-fee attempt 3 new_fee=0.16875"}
+{"level":40,"time":1795089975000,"pid":29,"hostname":"workspace","msg":"[primitive] withdraw_liquidity withdraw pct=100 bins=[490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510] min_x=0.52182879 min_y=467774.906437 pc_mode=deny pcs=24 tx=0x0000000000000000000000000000000000000000000000000000000000000004 fee=0.16875 rbf_bumps=3 status=\"abort_by_response\""}
+stdout | test/oldAbort.test.ts > pre-fix behaviour > ea8e689: the bumped withdrawal is mined with an expired deadline and aborts
+OLD-CODE {"signatures":4,"deadlines":[1795089720,1795089720,1795089720,1795089720],"signTimesSec":[1795089600,1795089720,1795089840,1795089960],"minedIndex":4,"minedAtChainSec":1795089975,"minedStatus":"abort_by_response","kitStatus":"abort_by_response","ok":false,"feePaid":"168750"}
+
+ ✓ test/oldAbort.test.ts (1 test) 105ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:23:25
+   Duration  1.47s (transform 390ms, setup 0ms, import 1.03s, tests 105ms, environment 0ms)
+
+
