@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from 'fs';
 import { Server } from 'http';
 import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
@@ -9,6 +10,7 @@ import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
 import { runTick } from './mm';
 import { runSbtcWithdraw } from './sbtcWithdraw';
+import { StartupProblem, startupProblems } from './startup';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
 import {
@@ -193,12 +195,47 @@ const safeTick = async (): Promise<void> => {
   }
 };
 
+const envFilesHere = (): string[] => {
+  try {
+    return readdirSync(process.cwd())
+      .filter((name) => /^\.env\.[^.]+$/.test(name) && name !== '.env.example')
+      .sort();
+  } catch {
+    return [];
+  }
+};
+
+// A misconfigured env file used to run to completion: the tick logged "POOL_ID
+// unset; nothing to do" or planned against a zero wallet, both with exit 0, so
+// an agent or a person reading the log saw a clean run. Refuse before the first
+// chain read and name the line to fix.
+const refuseStartup = (problems: StartupProblem[]): boolean => {
+  if (problems.length === 0) return false;
+  problems.forEach((p) => logError(`[index] config error="${p.code}" ${p.message}`));
+  logError('[index] nothing was read from the chain; fix the env file and run again');
+  process.exitCode = 1;
+  return true;
+};
+
 const main = async (): Promise<void> => {
   const once = process.argv.includes('--once');
 
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  const startup = startupProblems({
+    envFile: CONFIG.ENV_FILE,
+    envFileExists: existsSync(CONFIG.ENV_FILE),
+    envFileExplicit: CONFIG.ENV_FILE_EXPLICIT,
+    poolProfile: CONFIG.POOL_PROFILE,
+    poolId: CONFIG.POOL_ID,
+    signerAddress: CONFIG.SIGNER_ADDRESS,
+    executionMode: CONFIG.EXECUTION_MODE,
+    signerKeySet: Boolean(CONFIG.SIGNER_KEY),
+    availableEnvFiles: envFilesHere(),
+  });
+  if (refuseStartup(startup)) return;
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
