@@ -2,6 +2,7 @@ import { existsSync } from 'fs';
 import { CONFIG } from './config';
 import { logInfo, logWarn } from './logger';
 import { checkEngineTip, getPoolSnapshot, PoolSnapshot, TipCheck } from './bitflow';
+import { explainStaleTip, firstRunHint } from './diagnostics';
 import { RebalancePlan, executePlan, logPlan } from './plan';
 import { withdrawLiquidity } from './primitives';
 import { microToString } from './stacks';
@@ -342,8 +343,15 @@ export const runTick = async (): Promise<TickResult> => {
     logWarn(
       holdReason === 'pool_inactive'
         ? `[${TAG}] GUARDRAIL pool_inactive pool="${snapshot.poolId}" -> hold (not trading)`
-        : `[${TAG}] GUARDRAIL stale_tip ${tip.reason} -> hold (quotes trail the chain)`,
+        : `[${TAG}] GUARDRAIL stale_tip ${tip.reason} -> hold (quotes trail the chain). ${explainStaleTip(tip)}`,
     );
+    const hint = firstRunHint({
+      tickId,
+      decision: 'hold',
+      reason: holdReason,
+      tipLagMax: CONFIG.BFF_MAX_TIP_LAG,
+    });
+    if (hint) logInfo(`[${TAG}] ${hint}`);
     const durationSeconds = Number(((Date.now() - startMs) / 1000).toFixed(2));
     logInfo(`[${TAG}] tick_end id=${tickId} decision="hold" duration="${durationSeconds}s"`);
     return {
