@@ -3,7 +3,7 @@ import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
-import { CONFIG, hydrateTokenMetadata } from './config';
+import { CONFIG, checkEnvFile, hydrateTokenMetadata } from './config';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
@@ -195,6 +195,13 @@ const safeTick = async (): Promise<void> => {
 
 const main = async (): Promise<void> => {
   const once = process.argv.includes('--once');
+
+  // Bail before any network call: without the env file every pool, token and
+  // strategy value is a default, and the run ends as no_data with exit 0.
+  const envProblem = checkEnvFile(CONFIG.ENV_FILE, process.cwd());
+  if (envProblem) {
+    throw new Error(envProblem);
+  }
 
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,

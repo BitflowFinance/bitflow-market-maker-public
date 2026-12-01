@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import { config as dotenvConfig } from 'dotenv';
 
@@ -30,6 +31,30 @@ const resolveEnvFile = (): string => {
 
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
+
+// dotenv treats a missing file as "nothing to inject", so a typo'd `--pool` used
+// to start the CLI with every default unset, reach the BFF, and finish the tick
+// as decision="no_data" with exit code 0 -- indistinguishable from a clean dry
+// run. The CLI calls this first so a missing profile fails with the name of the
+// file and the profiles that do exist. Kept out of the module top level because
+// the console and scripts import CONFIG without needing a bot env file.
+export const checkEnvFile = (envFile: string, cwd: string): string | null => {
+  if (fs.existsSync(envFile)) return null;
+  let known = '';
+  try {
+    const profiles = fs
+      .readdirSync(cwd)
+      .map((name) => /^\.env\.([a-z0-9][a-z0-9-]{0,40})$/.exec(name)?.[1])
+      // `.env.example` matches the pattern but is the template, not a profile.
+      .filter((profile): profile is string => Boolean(profile) && profile !== 'example');
+    known = profiles.length
+      ? `known profiles: ${profiles.join(', ')} (start one: cp .env.<name>.example .env.<name>)`
+      : 'create one: cp .env.sbtc.example .env.sbtc (or .env.stx / .env.example)';
+  } catch {
+    known = 'create one: cp .env.sbtc.example .env.sbtc (or .env.stx / .env.example)';
+  }
+  return `env file not found: ${envFile}; ${known}`;
+};
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';

@@ -118,7 +118,11 @@ Safety halts: `broken_market` (peg break or divergence past `DIVERGENCE_HALT_BPS
 
 ## Prerequisites
 
-What you need before `npm install`. Facts only; how much to fund is your decision.
+A dry run needs only Node.js 20 or newer. Everything else here is for going
+live: the tick reads the pool, the reference price and the wallet address, and
+logs the plan without signing.
+
+For a live bot, what you need before `npm install`. Facts only; how much to fund is your decision.
 
 1. **Node.js 20 or newer.**
 2. **A dedicated Stacks account.** Create a fresh account in a Stacks wallet (Leather, Xverse or similar) and use it only for this bot. Never point the bot at a wallet that holds anything else. Its `SP...` address is `SIGNER_ADDRESS`.
@@ -161,10 +165,17 @@ At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and t
 ```bash
 npm install
 cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
-# Fill SIGNER_ADDRESS. For live, also SIGNER_KEY (must match).
-# STACKS_NODE_URL and BFF_API_KEY are optional (see Prerequisites).
-# Token asset names + decimals are resolved from the BFF at startup.
+npm run tick -- --pool sbtc      # dry run: plan logged, nothing signed
 ```
+
+`EXECUTION_MODE=dry_run` is the default, so `SIGNER_ADDRESS` and `SIGNER_KEY`
+can stay blank for that tick; the startup line logs `signer="unset"`. Fill them
+only to go live (`SIGNER_KEY` must derive to `SIGNER_ADDRESS`). A missing
+`.env.<pool>` file stops the run with `env file not found` and names the
+profiles that exist, instead of ticking with empty defaults.
+
+`STACKS_NODE_URL` and `BFF_API_KEY` are optional (see Prerequisites).
+Token asset names + decimals are resolved from the BFF at startup.
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
