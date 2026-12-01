@@ -258,7 +258,13 @@ export const runTick = async (): Promise<TickResult> => {
   logInfo(`[${TAG}] tick_start id=${tickId} mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID}"`);
 
   if (!CONFIG.POOL_ID) {
-    logWarn(`[${TAG}] POOL_ID unset; nothing to do`);
+    // A fresh clone has no .env.<profile> yet, so the tick used to end here
+    // with no hint. Name the file it read and the one-step fix.
+    const example = CONFIG.POOL_PROFILE ? `.env.${CONFIG.POOL_PROFILE}.example` : '.env.example';
+    logWarn(
+      `[${TAG}] POOL_ID unset in ${CONFIG.ENV_FILE}; nothing to do. ` +
+        `Copy ${example} to ${CONFIG.ENV_FILE} (or set POOL_ID) and re-run.`,
+    );
     const result = emptyResult(tickId, startMs, 'no_data', 'pool_id_unset');
     logInfo(`[${TAG}] tick_end id=${tickId} decision="no_data" duration="${result.durationSeconds}s"`);
     return result;
