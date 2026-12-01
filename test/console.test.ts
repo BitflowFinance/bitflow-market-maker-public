@@ -764,7 +764,10 @@ describe('local console', () => {
     expect(host.aliveIds.size).toBe(alive);
   });
 
-  it('keeps env files private to this user', async () => {
+  // NTFS has no POSIX permission bits: chmod(0o600) only clears the read-only
+  // flag and Node then reports 0o666, while access is governed by the folder's
+  // ACL. Windows can't express this check, so it runs on POSIX only.
+  it.skipIf(process.platform === 'win32')('keeps env files private to this user', async () => {
     const { call, root, host } = boot();
     const wallet = createWallet();
     await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
@@ -816,7 +819,9 @@ describe('local console', () => {
     const { call, root } = boot();
     await call('POST', '/api/bots', { profile: 'stx', wallet: 'create' });
     const file = join(root, '.mm-wallet');
-    expect(statSync(file).mode & 0o777).toBe(0o600);
+    // Mode bits only on POSIX (see 'keeps env files private'); the never-overwrite
+    // half of this test still runs on Windows.
+    if (process.platform !== 'win32') expect(statSync(file).mode & 0o777).toBe(0o600);
     const saved = readFileSync(file, 'utf8');
     writeFileSync(file, 'not json');
     const res = await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'create' });
