@@ -28,6 +28,7 @@ const resolveEnvFile = (): string => {
   return path.join(process.cwd(), file);
 };
 
+const ENV_FILE_EXPLICIT = Boolean(readArg('--env') || process.env.ENV_FILE);
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
 
@@ -43,6 +44,9 @@ export interface AppConfig {
   // Empty for the default single-pool `.env`. ENV_FILE is the resolved path.
   POOL_PROFILE: string;
   ENV_FILE: string;
+  // True when the user named the file (--env / ENV_FILE) rather than falling
+  // back to `.env`; a named file that does not exist is a setup error.
+  ENV_FILE_EXPLICIT: boolean;
   POOL_ID: string;
   // Selects the feed+strategy pair from the registry (src/registry.ts).
   POOL_STRATEGY: string;
@@ -171,6 +175,7 @@ export const CONFIG: AppConfig = {
 
   POOL_PROFILE,
   ENV_FILE,
+  ENV_FILE_EXPLICIT,
   POOL_ID: process.env.POOL_ID || '',
   POOL_STRATEGY: process.env.POOL_STRATEGY || 'curve',
   SIGNER_ADDRESS: process.env.SIGNER_ADDRESS || '',
