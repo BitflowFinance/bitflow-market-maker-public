@@ -34,6 +34,16 @@ dotenvConfig({ path: ENV_FILE });
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
 
+// A dry-run tick still reads balances and builds post-conditions for an address,
+// so it needs a syntactically valid principal even though it never signs. Use
+// the Stacks burn address when none is configured: it has no funds, so a dry run
+// cannot accidentally act on a real wallet, and the first tick works before the
+// operator has set up a wallet. Live mode never gets this fallback.
+export const DRY_RUN_SIGNER_ADDRESS = 'SP000000000000000000002Q6VF78';
+
+export const resolveSignerAddress = (mode: ExecutionMode, raw: string): string =>
+  raw || (mode === 'dry_run' ? DRY_RUN_SIGNER_ADDRESS : '');
+
 export interface AppConfig {
   ENVIRONMENT_TYPE: string;
   EXECUTION_MODE: ExecutionMode;
@@ -164,16 +174,19 @@ export interface AppConfig {
   LOG_LEVEL: string;
 }
 
+const EXECUTION_MODE: ExecutionMode =
+  process.env.EXECUTION_MODE === 'live' ? 'live' : 'dry_run';
+
 export const CONFIG: AppConfig = {
   ENVIRONMENT_TYPE: process.env.ENVIRONMENT_TYPE || 'dev',
-  EXECUTION_MODE: process.env.EXECUTION_MODE === 'live' ? 'live' : 'dry_run',
+  EXECUTION_MODE,
   TICK_INTERVAL_MS: Math.max(1000, Number(process.env.TICK_INTERVAL_MS || 30000)),
 
   POOL_PROFILE,
   ENV_FILE,
   POOL_ID: process.env.POOL_ID || '',
   POOL_STRATEGY: process.env.POOL_STRATEGY || 'curve',
-  SIGNER_ADDRESS: process.env.SIGNER_ADDRESS || '',
+  SIGNER_ADDRESS: resolveSignerAddress(EXECUTION_MODE, process.env.SIGNER_ADDRESS || ''),
   SIGNER_KEY: process.env.SIGNER_KEY || '',
 
   BFF_API_BASE_URL: process.env.BFF_API_BASE_URL || 'https://bff.bitflowapis.finance/api',
