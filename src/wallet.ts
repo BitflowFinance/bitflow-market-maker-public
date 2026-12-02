@@ -39,6 +39,22 @@ export const getSignerAddress = (): string => {
   return address;
 };
 
+// Startup warning for the one config gap dry_run cannot paper over: with no
+// (or an invalid) SIGNER_ADDRESS the snapshot reads balances and positions as
+// empty, so every tick plans against a wallet that does not exist — a first
+// run shows an "initial deploy" preview that has nothing to do with the
+// operator's real position. Live mode fails loud via getSignerAddress before
+// signing; dry_run never calls it, so name the gap at startup instead.
+// Returns null when the address is usable.
+export const signerPreviewWarning = (address: string): string | null => {
+  if (isValidStacksAddress(address)) return null;
+  return (
+    'SIGNER_ADDRESS is unset or invalid: balances and positions read as empty, ' +
+    'so ticks plan against an empty wallet. Set SIGNER_ADDRESS in the env file ' +
+    'to preview your own position (no SIGNER_KEY needed in dry_run).'
+  );
+};
+
 // Guards against a misconfigured wallet: we read nonce/balance and build post-
 // conditions for SIGNER_ADDRESS but sign with SIGNER_KEY. If they don't match,
 // every tx would act on the wrong account. Derive the address from the key and
