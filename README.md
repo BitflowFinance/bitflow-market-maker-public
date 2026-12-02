@@ -233,6 +233,9 @@ npm run backtest
 npm run fees
 ```
 
+`analyze` and `watch` accept both `--pool stx` and `--pool=stx` to select
+`data/metrics.stx.jsonl`. An explicit metrics file path takes precedence.
+
 ## Pre-flight (before the first live tick)
 
 Tick every box. Any `no` means do not go live yet.

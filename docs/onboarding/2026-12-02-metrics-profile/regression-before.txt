@@ -1,0 +1,89 @@
+
+> bitflow-market-maker-public@0.1.0 test
+> vitest run test/metricsCli.test.ts
+
+
+ RUN  v4.1.12 <repo>
+
+ ❯ test/metricsCli.test.ts (8 tests | 2 failed) 628ms
+     × selects STX with "--pool=stx" 74ms
+     × selects STX with "--pool=stx" 71ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  13:37:21
+   Duration  905ms (transform 216ms, setup 0ms, import 222ms, tests 628ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/metricsCli.test.ts > analyze-metrics.ts > selects STX with "--pool=stx"
+AssertionError: expected 'file: data/metrics.sbtc.jsonl\npool: …' to contain 'data/metrics.stx.jsonl'
+
+- Expected
++ Received
+
+- data/metrics.stx.jsonl
++ file: data/metrics.sbtc.jsonl
++ pool: sbtc   ticks: 1
++ window: 2026-12-01T00:00:00.000Z -> 2026-12-01T00:00:00.000Z  (0.0h)
++
++ == decisions ==
++ decision:  hold=1 (100.0%)
++ reasonTag: null=1 (100.0%)
++ planType:  null=1 (100.0%)
++ executed:  0   frozen: 0
++
++ == portfolio (quote-denominated) ==
++ value:        200
++ pnl vs hodl:  0
++ fees paid:    0 total (gas, STX)
++
++
+
+ ❯ test/metricsCli.test.ts:45:29
+     43|       const result = run(args);
+     44|       expect(result.status, result.stderr).toBe(0);
+     45|       expect(result.stdout).toContain('data/metrics.stx.jsonl');
+       |                             ^
+     46|       expect(result.stdout).not.toContain('data/metrics.sbtc.jsonl');
+     47|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/metricsCli.test.ts > pnl-watch.ts > selects STX with "--pool=stx"
+AssertionError: expected '── pnl-watch  data/metrics.sbtc.jsonl…' to contain 'data/metrics.stx.jsonl'
+
+- Expected
++ Received
+
+- data/metrics.stx.jsonl
++ ── pnl-watch  data/metrics.sbtc.jsonl  @ 2026-12-01T00:00:00.000Z ──
++ window: last 24.0h (1 ticks)
++
++ portfolio value        $200.00  (quote / ~USD)
++ pnl vs hodl (all)      +$0.00
++
++ ── rolling 24h ──
++ nominal change         +$0.00   (+$0.00/h, +$0.00/day)
++ vs hodl (bot cost)     +$0.00   (+$0.00/h, +$0.00/day)
++ gas spent              0.0000 STX
++
++ ── attribution ──  (need >=3 hourly points; widen --hours)
++
++ ── activity (24h) ──
++ repositions            0   (0.0/day)
++ de-risk swaps          0
++ executed txs           0   frozen ticks: 0
++
++
+
+ ❯ test/metricsCli.test.ts:45:29
+     43|       const result = run(args);
+     44|       expect(result.status, result.stderr).toBe(0);
+     45|       expect(result.stdout).toContain('data/metrics.stx.jsonl');
+       |                             ^
+     46|       expect(result.stdout).not.toContain('data/metrics.sbtc.jsonl');
+     47|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

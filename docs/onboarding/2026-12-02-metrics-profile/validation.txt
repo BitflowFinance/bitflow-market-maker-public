@@ -1,0 +1,33 @@
+COMMAND LOG: npm-test-after
+
+> bitflow-market-maker-public@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 <repo>
+
+{"level":30,"time":1795089600000,"pid":58212,"hostname":"<redacted>","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":58212,"hostname":"<redacted>","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":58212,"hostname":"<redacted>","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":58212,"hostname":"<redacted>","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":40,"time":1796189858912,"pid":58213,"hostname":"<redacted>","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796189858915,"pid":58213,"hostname":"<redacted>","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796189858999,"pid":58219,"hostname":"<redacted>","msg":"[liquidity] ladder liquidity missing for 1 bin(s); read shares on-chain bins=\"664\""}
+{"level":40,"time":1796189859001,"pid":58219,"hostname":"<redacted>","msg":"[liquidity] ladder liquidity missing for 2 bin(s); read shares on-chain bins=\"665,666\""}
+
+ Test Files  19 passed (19)
+      Tests  238 passed (238)
+   Start at  13:37:38
+   Duration  1.21s (transform 1.53s, setup 0ms, import 3.69s, tests 1.45s, environment 1ms)
+
+
+COMMAND LOG: typecheck-after
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+
+COMMAND LOG: build-after
+
+> bitflow-market-maker-public@0.1.0 build
+> tsc
