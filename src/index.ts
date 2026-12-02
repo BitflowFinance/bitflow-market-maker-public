@@ -7,7 +7,8 @@ import { CONFIG, hydrateTokenMetadata } from './config';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
-import { runTick } from './mm';
+import { runTick, TickResult } from './mm';
+import { runOnceWithStaleTipRetry } from './onceRetry';
 import { runSbtcWithdraw } from './sbtcWithdraw';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
@@ -177,17 +178,19 @@ const resolvePool = async (): Promise<void> => {
   }
 };
 
-const safeTick = async (): Promise<void> => {
+const safeTick = async (): Promise<TickResult | null> => {
   if (running) {
     logInfo('[index] previous tick still running, skipping');
-    return;
+    return null;
   }
   running = true;
   try {
     const result = await runTick();
     recordTick(result);
+    return result;
   } catch (err) {
     logError(`[index] tick failed error="${(err as Error).message}"`);
+    return null;
   } finally {
     running = false;
   }
@@ -254,7 +257,25 @@ const main = async (): Promise<void> => {
   initMetrics();
 
   if (once) {
-    await safeTick();
+    // A first tick that holds only on a stale tip is usually one block away
+    // from a real plan: wait for the tip instead of sending the user back to
+    // re-run the command. The gate is unchanged -- a retry still refuses to
+    // size against a stale view; it only waits for a fresh one.
+    const { result, attempts } = await runOnceWithStaleTipRetry(
+      () => safeTick(),
+      (attempt, maxAttempts, delayMs) =>
+        logInfo(
+          `[index] once tick held on stale_tip (attempt ${attempt}/${maxAttempts}); ` +
+            `waiting ${delayMs / 1000}s for the chain tip to catch up before retrying`,
+        ),
+    );
+    if (result !== null && result.decision === 'hold' && result.reason === 'stale_tip') {
+      logInfo(
+        `[index] once tick still holding on stale_tip after ${attempts} attempts; ` +
+          'the quotes are still behind the chain tip. Retry the command in a few seconds, ' +
+          'or set BFF_MAX_TIP_LAG=1 to accept a 1-block-old view',
+      );
+    }
     return;
   }
 
