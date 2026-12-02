@@ -255,6 +255,17 @@ const main = async (): Promise<void> => {
 
   if (once) {
     await safeTick();
+    // A --once tick without a pool did literally nothing, yet exited 0 — a
+    // fresh clone (no .env.<pool> yet) reads exactly like a successful tick
+    // in automation. Surface it as a failure with the fix in the message.
+    if (!CONFIG.POOL_ID) {
+      const profile = CONFIG.POOL_PROFILE || 'sbtc';
+      logError(
+        `[index] tick ran without a pool: POOL_ID is unset in ${CONFIG.ENV_FILE}; ` +
+          `copy .env.${profile}.example to .env.${profile} (or set POOL_ID) and retry`,
+      );
+      process.exitCode = 1;
+    }
     return;
   }
 

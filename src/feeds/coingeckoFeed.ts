@@ -1,4 +1,5 @@
 import { CONFIG } from '../config';
+import { describeFetchError } from '../stacks';
 import { swapOnly } from '../conversion';
 import { MarketReading, PegStatus, PriceFeed } from './priceFeed';
 
@@ -65,6 +66,11 @@ const httpFetchQuote = async (referenceId: string, pegId?: string): Promise<Refe
   let res: Response;
   try {
     res = await fetch(url, { headers, signal: controller.signal });
+  } catch (err) {
+    // Name the host and the cause (DNS refusal, VPN/proxy, firewall, timeout)
+    // the way the Stacks fetches already do; a bare "fetch failed" leaves a
+    // frozen bot undiagnosable in restricted-network environments.
+    throw describeFetchError(err, url);
   } finally {
     clearTimeout(timeoutId);
   }
