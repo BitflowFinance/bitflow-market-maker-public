@@ -184,6 +184,8 @@ node dist/index.js --pool stx
 
 `EXECUTION_MODE=dry_run` (default) logs the plan and does not sign. Set `live` in the pair env file to broadcast.
 
+A first single-shot tick (`npm run tick -- --pool <name>`) can hold on `stale_tip` when the quote engine is one block behind the chain tip. That is the freshness gate doing its job, not a broken setup: the tick waits up to ~30s for the tip to catch up and retries (at most 3 attempts), then reports the plan. If it still holds, retry the command in a few seconds or set `BFF_MAX_TIP_LAG=1` to accept a 1-block-old view.
+
 **Stopping:** `Ctrl+C` shuts down cleanly. `Ctrl+Z` is converted to a clean shutdown (a suspended bot would freeze mid-tick and keep the metrics port bound). A parent-death watchdog also exits if the process is orphaned.
 
 ### Manual CLI (live only)
