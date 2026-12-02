@@ -15,6 +15,7 @@ import {
   assertSignerKeyMatchesAddress,
   preflight,
   signAndBroadcast,
+  signerPreviewWarning,
   submitWithConfirmation,
 } from './wallet';
 
@@ -205,6 +206,12 @@ const main = async (): Promise<void> => {
     assertSignerKeyMatchesAddress();
     logInfo('[index] signer key/address check passed');
   }
+
+  // Dry run never reaches the key check, so an unset/invalid SIGNER_ADDRESS
+  // would otherwise pass silently and every tick would plan against an
+  // empty wallet (see signerPreviewWarning in wallet.ts).
+  const signerWarning = signerPreviewWarning(CONFIG.SIGNER_ADDRESS);
+  if (signerWarning) logWarn(`[index] ${signerWarning}`);
 
   // Startup stays tolerant of a BFF outage (the tick guards hold until it
   // answers), but without this the only symptom is a repeating
