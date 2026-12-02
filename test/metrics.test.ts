@@ -219,3 +219,10 @@ describe('recordTick portfolio + PnL', () => {
     CONFIG.METRICS_BASELINE_FILE = previous;
   });
 });
+
+it('records the active divergence limits with the measured spread', () => {
+  recordTick(tick({ signals: { dBps: 50 } }));
+  expect(getHistory(1)[0]).toMatchObject({
+    divergenceLimits: { warnBps: CONFIG.DIVERGENCE_WARN_BPS, haltBps: CONFIG.DIVERGENCE_HALT_BPS },
+  });
+});

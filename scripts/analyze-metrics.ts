@@ -28,6 +28,7 @@ interface Row {
   feesPaidStx?: number;
   executed?: boolean;
   signals?: Record<string, number>;
+  divergenceLimits?: { warnBps: number; haltBps: number };
   [k: string]: unknown;
 }
 
@@ -140,7 +141,39 @@ const dBps = col(rows, 'dBps');
 if (dBps.length > 0) {
   header('divergence (dBps)');
   const ge = (n: number): number => dBps.filter((x) => x >= n).length;
-  line(`>=40: ${ge(40)} (${pct(ge(40), dBps.length)})   >=80 warn: ${ge(80)}   >=150 halt: ${ge(150)}   peak: ${Math.max(...dBps)}`);
+  line(`>=40: ${ge(40)} (${pct(ge(40), dBps.length)})   >=80: ${ge(80)}   >=150: ${ge(150)}   peak: ${Math.max(...dBps)}`);
+  const groups = new Map<string, {
+    warnBps: number;
+    haltBps: number;
+    ticks: number;
+    aboveWarn: number;
+    aboveHalt: number;
+  }>();
+  let missing = 0;
+  for (const row of rows) {
+    const spread = num(row.signals?.dBps) ?? num(row.dBps);
+    if (spread === null) continue;
+    const warnBps = num(row.divergenceLimits?.warnBps);
+    const haltBps = num(row.divergenceLimits?.haltBps);
+    if (warnBps === null || haltBps === null) {
+      missing++;
+      continue;
+    }
+    const key = `${warnBps}/${haltBps}`;
+    const group = groups.get(key) ?? { warnBps, haltBps, ticks: 0, aboveWarn: 0, aboveHalt: 0 };
+    group.ticks++;
+    if (spread > warnBps) group.aboveWarn++;
+    if (spread > haltBps) group.aboveHalt++;
+    groups.set(key, group);
+  }
+  const ticks = (count: number): string => `${count} tick${count === 1 ? '' : 's'}`;
+  for (const group of groups.values()) {
+    line(
+      `${ticks(group.ticks)}: above warn (>${group.warnBps} bps): ${group.aboveWarn}` +
+      `   above halt (>${group.haltBps} bps): ${group.aboveHalt}`,
+    );
+  }
+  if (missing) line(`${ticks(missing)} without recorded limits; excluded from threshold counts`);
 }
 
 const age = col(rows, 'refAgeMs');
