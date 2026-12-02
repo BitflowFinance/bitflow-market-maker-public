@@ -53,6 +53,7 @@ export interface TickSnapshot {
   // Strategy-emitted numeric signals (curve: f, bidFraction, width, size, sigma,
   // dBps, refPrice, refAgeMs). Absent for strategies that don't emit them.
   signals?: Record<string, number>;
+  divergenceLimits?: { warnBps: number; haltBps: number };
 }
 
 // PnL baseline = starting inventory (quote cash + base tokens) at the peg then.
@@ -293,6 +294,10 @@ export const recordTick = (result: TickResult): void => {
     planSteps: result.plan ? result.plan.steps.length : 0,
     durationSeconds: result.durationSeconds,
     signals: result.signals,
+    divergenceLimits: result.signals?.dBps === undefined ? undefined : {
+      warnBps: CONFIG.DIVERGENCE_WARN_BPS,
+      haltBps: CONFIG.DIVERGENCE_HALT_BPS,
+    },
     ownedBinIds: result.ownedBinIds ?? (held ? held.ownedBinIds : []),
     txIds: result.txIds ?? [],
     holdingsCarried: carried,
