@@ -184,6 +184,28 @@ node dist/index.js --pool stx
 
 `EXECUTION_MODE=dry_run` (default) logs the plan and does not sign. Set `live` in the pair env file to broadcast.
 
+### One dry-run tick from a restricted Windows account
+
+If `npm run tick` stops in `tsx` with `uv_os_get_passwd returned ENOMEM` before the startup line, check whether Node can look up the current OS account. From the repository root, run:
+
+```powershell
+node -e "require('node:os').userInfo(); console.log('Account lookup OK')"
+```
+
+If that command reports the same error, the TypeScript launcher cannot get the account information it needs for its temporary directory. The compiled entry point runs the same tick without that launcher. From a fresh clone with dependencies installed, copy the example profiles, leave both signer fields empty and run:
+
+```powershell
+if (!(Test-Path .env.sbtc)) { Copy-Item .env.sbtc.example .env.sbtc }
+if (!(Test-Path .env.stx)) { Copy-Item .env.stx.example .env.stx }
+$env:EXECUTION_MODE = 'dry_run'
+npm.cmd run build
+if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+node dist/index.js --once --pool sbtc
+node dist/index.js --once --pool stx
+```
+
+Use a fresh clone for this check so existing signer settings cannot be loaded. Each process exits after one tick. Check the startup line for the intended profile, `mode="dry_run"` and `signer="unset"`. Read the decision on the `tick_end` line. A `hold` can include a guardrail reason such as `stale_tip`; a planned rebalance logs `dry_run: plan logged, no transactions sent`.
+
 **Stopping:** `Ctrl+C` shuts down cleanly. `Ctrl+Z` is converted to a clean shutdown (a suspended bot would freeze mid-tick and keep the metrics port bound). A parent-death watchdog also exits if the process is orphaned.
 
 ### Manual CLI (live only)

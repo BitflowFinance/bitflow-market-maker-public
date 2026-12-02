@@ -1,0 +1,234 @@
+{
+  "upstream": "a447820d9a484768650f65116fc4d59f0912b7a5",
+  "date": "2026-12-02",
+  "windows": {
+    "architecture": "x64",
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "tsx": "4.22.4"
+  },
+  "timezone": "UTC",
+  "clone_first_attempt": "2026-12-02T18:27:55.9050433Z",
+  "clone_retry": "2026-12-02T18:28:12.2428788Z",
+  "clone_completed": "2026-12-02T18:28:17.9305952Z",
+  "npm_ci_start": "2026-12-02T18:28:49.7821874Z",
+  "npm_ci_end": "2026-12-02T18:28:57.2696056Z",
+  "ticks": [
+    {
+      "pool": "sbtc",
+      "account": "restricted",
+      "command": "npm.cmd run tick -- --pool sbtc",
+      "start_utc": "2026-12-02T18:29:42.328Z",
+      "end_utc": "2026-12-02T18:29:43.072Z",
+      "seconds": 0.744,
+      "exit": 1,
+      "output": [
+        "SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)"
+      ]
+    },
+    {
+      "pool": "stx",
+      "account": "restricted",
+      "command": "npm.cmd run tick -- --pool stx",
+      "start_utc": "2026-12-02T18:29:43.152Z",
+      "end_utc": "2026-12-02T18:29:43.688Z",
+      "seconds": 0.536,
+      "exit": 1,
+      "output": [
+        "SystemError [ERR_SYSTEM_ERROR]: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)"
+      ]
+    },
+    {
+      "pool": "sbtc",
+      "account": "regular",
+      "command": "npm.cmd run tick -- --pool sbtc",
+      "start_utc": "2026-12-02T18:30:45.770Z",
+      "end_utc": "2026-12-02T18:30:52.125Z",
+      "seconds": 6.355,
+      "exit": 0,
+      "output": [
+        "[18:30:47.491] INFO: [index] starting environment=\"dev\" mode=\"dry_run\" pool=\"SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10\" strategy=\"sbtc-usdcx-curve\" profile=\"sbtc\" env_file=\".env.sbtc\" signer=\"unset\"",
+        "[18:30:48.752] INFO: [index] BFF reachable url=\"https://bff.bitflowapis.finance/api\"",
+        "[18:30:51.864] INFO: [mm] active_bin id=392 bin_step=10 usdcx-token=12.527569 sbtc-token=0.01418946 active_bin_price=594.211981",
+        "[18:30:51.864] INFO: [mm] wallet usdcx-token=0 sbtc-token=0 owned_bins=0",
+        "[18:30:51.865] INFO: [mm] DECISION=rebalance type=reposition reposition: initial deploy (no liquidity); rebuild curve on active bin 392",
+        "[18:30:51.865] INFO: [mm] dry_run: plan logged, no transactions sent",
+        "[18:30:51.865] INFO: [mm] tick_end id=1 decision=\"rebalance\" duration=\"1.35s\""
+      ],
+      "metrics": {
+        "t": "2026-12-02T18:30:51.866Z",
+        "decision": "rebalance",
+        "reason": "reposition: initial deploy (no liquidity); rebuild curve on active bin 392",
+        "activeBinId": 392,
+        "planType": "reposition",
+        "walletBase": 0,
+        "walletQuote": 0,
+        "executed": false,
+        "feesPaidStx": 0,
+        "txIds": []
+      }
+    },
+    {
+      "pool": "stx",
+      "account": "regular",
+      "command": "npm.cmd run tick -- --pool stx",
+      "start_utc": "2026-12-02T18:30:52.173Z",
+      "end_utc": "2026-12-02T18:31:02.411Z",
+      "seconds": 10.238,
+      "exit": 0,
+      "output": [
+        "[18:30:53.638] INFO: [index] starting environment=\"dev\" mode=\"dry_run\" pool=\"SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10\" strategy=\"stx-usdcx-curve\" profile=\"stx\" env_file=\".env.stx\" signer=\"unset\"",
+        "[18:30:54.755] INFO: [index] BFF reachable url=\"https://bff.bitflowapis.finance/api\"",
+        "[18:31:02.158] INFO: [mm] active_bin id=448 bin_step=10 usdcx-token=4570.34787 stx=0 active_bin_price=0.260692",
+        "[18:31:02.158] INFO: [mm] wallet usdcx-token=0 stx=0 owned_bins=0",
+        "[18:31:02.158] WARN: [mm] GUARDRAIL stale_tip tip_lag=1 > max=0 -> hold (quotes trail the chain)",
+        "[18:31:02.158] INFO: [mm] tick_end id=1 decision=\"hold\" duration=\"5.99s\""
+      ],
+      "metrics": {
+        "t": "2026-12-02T18:31:02.160Z",
+        "decision": "hold",
+        "reason": "stale_tip",
+        "activeBinId": 448,
+        "planType": null,
+        "walletBase": 0,
+        "walletQuote": 0,
+        "executed": false,
+        "feesPaidStx": 0,
+        "txIds": []
+      }
+    },
+    {
+      "pool": "sbtc",
+      "account": "restricted",
+      "command": "node dist/index.js --once --pool sbtc",
+      "start_utc": "2026-12-02T18:31:21.817Z",
+      "end_utc": "2026-12-02T18:31:31.373Z",
+      "seconds": 9.556,
+      "exit": 0,
+      "output": [
+        "[18:31:22.735] INFO: [index] starting environment=\"dev\" mode=\"dry_run\" pool=\"SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10\" strategy=\"sbtc-usdcx-curve\" profile=\"sbtc\" env_file=\".env.sbtc\" signer=\"unset\"",
+        "[18:31:23.619] INFO: [index] BFF reachable url=\"https://bff.bitflowapis.finance/api\"",
+        "[18:31:30.764] INFO: [mm] active_bin id=392 bin_step=10 usdcx-token=12.527569 sbtc-token=0.01418946 active_bin_price=594.211981",
+        "[18:31:30.764] INFO: [mm] wallet usdcx-token=0 sbtc-token=0 owned_bins=0",
+        "[18:31:30.764] WARN: [mm] GUARDRAIL stale_tip tip_lag=1 > max=0 -> hold (quotes trail the chain)",
+        "[18:31:30.764] INFO: [mm] tick_end id=1 decision=\"hold\" duration=\"5.54s\""
+      ],
+      "metrics": {
+        "t": "2026-12-02T18:31:30.764Z",
+        "decision": "hold",
+        "reason": "stale_tip",
+        "activeBinId": 392,
+        "planType": null,
+        "walletBase": 0,
+        "walletQuote": 0,
+        "executed": false,
+        "feesPaidStx": 0,
+        "txIds": []
+      }
+    },
+    {
+      "pool": "stx",
+      "account": "restricted",
+      "command": "node dist/index.js --once --pool stx",
+      "start_utc": "2026-12-02T18:31:31.504Z",
+      "end_utc": "2026-12-02T18:31:36.803Z",
+      "seconds": 5.299,
+      "exit": 0,
+      "output": [
+        "[18:31:32.534] INFO: [index] starting environment=\"dev\" mode=\"dry_run\" pool=\"SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10\" strategy=\"stx-usdcx-curve\" profile=\"stx\" env_file=\".env.stx\" signer=\"unset\"",
+        "[18:31:33.419] INFO: [index] BFF reachable url=\"https://bff.bitflowapis.finance/api\"",
+        "[18:31:35.859] INFO: [mm] active_bin id=448 bin_step=10 usdcx-token=4570.34787 stx=0 active_bin_price=0.260692",
+        "[18:31:35.859] INFO: [mm] wallet usdcx-token=0 stx=0 owned_bins=0",
+        "[18:31:35.860] INFO: [mm] DECISION=rebalance type=reposition reposition: initial deploy (no liquidity); rebuild curve on active bin 448",
+        "[18:31:35.861] INFO: [mm] dry_run: plan logged, no transactions sent",
+        "[18:31:35.861] INFO: [mm] tick_end id=1 decision=\"rebalance\" duration=\"1.33s\""
+      ],
+      "metrics": {
+        "t": "2026-12-02T18:31:35.861Z",
+        "decision": "rebalance",
+        "reason": "reposition: initial deploy (no liquidity); rebuild curve on active bin 448",
+        "activeBinId": 448,
+        "planType": "reposition",
+        "walletBase": 0,
+        "walletQuote": 0,
+        "executed": false,
+        "feesPaidStx": 0,
+        "txIds": []
+      }
+    },
+    {
+      "pool": "stx",
+      "account": "regular",
+      "command": "npm.cmd run tick -- --pool stx",
+      "start_utc": "2026-12-02T18:32:17.886Z",
+      "end_utc": "2026-12-02T18:32:25.344Z",
+      "seconds": 7.458,
+      "exit": 0,
+      "output": [
+        "[18:32:20.224] INFO: [index] starting environment=\"dev\" mode=\"dry_run\" pool=\"SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10\" strategy=\"stx-usdcx-curve\" profile=\"stx\" env_file=\".env.stx\" signer=\"unset\"",
+        "[18:32:20.950] INFO: [index] BFF reachable url=\"https://bff.bitflowapis.finance/api\"",
+        "[18:32:24.439] INFO: [mm] active_bin id=448 bin_step=10 usdcx-token=4570.34787 stx=0 active_bin_price=0.260692",
+        "[18:32:24.439] INFO: [mm] wallet usdcx-token=0 stx=0 owned_bins=0",
+        "[18:32:24.440] INFO: [mm] DECISION=rebalance type=reposition reposition: initial deploy (no liquidity); rebuild curve on active bin 448",
+        "[18:32:24.441] INFO: [mm] dry_run: plan logged, no transactions sent",
+        "[18:32:24.441] INFO: [mm] tick_end id=1 decision=\"rebalance\" duration=\"2.51s\""
+      ],
+      "metrics": {
+        "t": "2026-12-02T18:32:24.441Z",
+        "decision": "rebalance",
+        "reason": "reposition: initial deploy (no liquidity); rebuild curve on active bin 448",
+        "activeBinId": 448,
+        "planType": "reposition",
+        "walletBase": 0,
+        "walletQuote": 0,
+        "executed": false,
+        "feesPaidStx": 0,
+        "txIds": []
+      }
+    }
+  ],
+  "seconds_first_two_completed_pools": 186.506,
+  "seconds_first_rebalance_on_both": 220.898,
+  "seconds_npm_tick_rebalance_on_both": 269.439,
+  "windows_checks": [
+    {
+      "command": "npm.cmd run typecheck",
+      "start_utc": "2026-12-02T18:31:14.152Z",
+      "end_utc": "2026-12-02T18:31:16.947Z",
+      "seconds": 2.795,
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd run build",
+      "start_utc": "2026-12-02T18:31:17.060Z",
+      "end_utc": "2026-12-02T18:31:21.691Z",
+      "seconds": 4.631,
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd test",
+      "start_utc": "2026-12-02T18:31:39.714Z",
+      "end_utc": "2026-12-02T18:31:46.922Z",
+      "seconds": 7.208,
+      "exit": 1
+    }
+  ],
+  "linux_checks": {
+    "environment": "Ubuntu 24.04, Linux 6.18.58.1 (WSL2), native Linux temporary filesystem",
+    "node": "20.19.5",
+    "npm": "10.8.2",
+    "npm_ci_started": "2026-12-02T18:34:39Z",
+    "npm_test_started": "2026-12-02T18:34:43Z",
+    "npm_test": {
+      "exit": 0,
+      "files_passed": 18,
+      "tests_passed": 230,
+      "tests_failed": 0
+    },
+    "npm_typecheck_started": "2026-12-02T18:34:47Z",
+    "npm_typecheck_exit": 0,
+    "npm_build_started": "2026-12-02T18:34:51Z",
+    "npm_build_exit": 0,
+    "finished_utc": "2026-12-02T18:34:53Z"
+  }
+}
