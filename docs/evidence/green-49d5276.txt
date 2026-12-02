@@ -1,0 +1,42 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/hanyongfa/WorkBuddy/2026-12-02-14-35-41/work/bitflow-market-maker-public[39m
+
+[90mstdout[2m | test/txDeadlineCoverage.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] confirm-during-bump broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.1"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] cap still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] dedupe broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] dedupe still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796212800000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] margin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] margin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] margin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34235,"hostname":"MacBook-Air.local","msg":"[wallet] margin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ [32m✓[39m test/txDeadlineCoverage.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 16:18:00
+[2m   Duration [22m 442ms[2m (transform 166ms, setup 0ms, import 298ms, tests 67ms, environment 0ms)[22m
+
