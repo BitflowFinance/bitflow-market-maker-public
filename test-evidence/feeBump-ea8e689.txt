@@ -1,84 +1,180 @@
 # fee-bump tests against ea8e689 (ea8e689 fix: name the BFF host and cause on fetch failures; refresh audited deps (#13))
-# src/ from ea8e689; tests from 491489f (this branch)
-# node v26.13.0, 2026-12-01T20:18:43Z
+# src/ from ea8e689; tests from a5135db (this branch)
+# node v26.13.0, 2026-12-02T19:41:43Z
 
 npm notice run bitflow-market-maker-public@0.1.0 npx
 npm notice run 'vitest' run test/feeBump.test.ts --reporter=verbose --no-color
 
- RUN  v4.1.12 /tmp/tmp.s7tUWYnyE2
+ RUN  v4.1.12 /tmp/tmp.DPsVznS76o
 
 stdout | test/feeBump.test.ts
-◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
 
- × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > add-liquidity 20ms
+ × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > add-liquidity 48ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
    → on-chain result of bump 3: expected '(err u5009)' to be '(ok true)' // Object.is equality
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
- × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap 5ms
+ × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (sBTC -> USDCx, swap-x-for-y) 9ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
    → on-chain result of bump 3: expected '(err u2012)' to be '(ok true)' // Object.is equality
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
- × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > small withdrawal (1 bin, 25%) 5ms
+ × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (USDCx -> sBTC, swap-y-for-x) 6ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+   → on-chain result of bump 3: expected '(err u2012)' to be '(ok true)' // Object.is equality
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > small withdrawal (1 bin, 25%) 9ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
    → on-chain result of bump 3: expected '(err u5009)' to be '(ok true)' // Object.is equality
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
- × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > large withdrawal (31 bins, 100%) 12ms
+ × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > large withdrawal (31 bins, 100%) 18ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
    → on-chain result of bump 3: expected '(err u5009)' to be '(ok true)' // Object.is equality
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
- × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > uses the configured TTL, not a constant (TTL 300 s, 90 s confirmation window, swap) 4ms
+ × test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > uses the configured TTL, not a constant (TTL 300 s, 90 s confirmation window, swap) 6ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 297, 207, 117, 27 ] to deeply equal [ 300, 300, 300, 300 ]
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
 (2 matching properties omitted from actual)
- × test/feeBump.test.ts > original confirms while a bump is in flight > original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 2ms
+ × test/feeBump.test.ts > original confirms while a bump is in flight > add-liquidity: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 5ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
- × test/feeBump.test.ts > original confirms while a bump is in flight > bump 1 accepted, then the original is mined anyway: one outcome, and it is u5009 because TTL == confirmation window 2ms
-   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
- × test/feeBump.test.ts > status lookup failure > lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 3ms
+ × test/feeBump.test.ts > original confirms while a bump is in flight > swap: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 3ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
- × test/feeBump.test.ts > status lookup failure > GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 2ms
+ × test/feeBump.test.ts > original confirms while a bump is in flight > small withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 3ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
- × test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 4ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBump.test.ts > original confirms while a bump is in flight > large withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 8ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBump.test.ts > original confirms while a bump is in flight > add-liquidity: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > original confirms while a bump is in flight > swap: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > original confirms while a bump is in flight > small withdrawal: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > original confirms while a bump is in flight > large withdrawal: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 10ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > status lookup failure > add-liquidity: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 4ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBump.test.ts > status lookup failure > swap: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBump.test.ts > status lookup failure > small withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 4ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBump.test.ts > status lookup failure > large withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 8ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBump.test.ts > status lookup failure > add-liquidity: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > status lookup failure > swap: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 2ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > status lookup failure > small withdrawal: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > status lookup failure > large withdrawal: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 8ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 5ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
    → expected '(err u5009)' to be '(ok true)' // Object.is equality
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
 (2 matching properties omitted from actual)
- × test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 7ms
+ × test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 5ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+   → expected '(err u2012)' to be '(ok true)' // Object.is equality
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 4ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+   → expected '(err u5009)' to be '(ok true)' // Object.is equality
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 9ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+   → expected '(err u5009)' to be '(ok true)' // Object.is equality
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 4ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123 ] to deeply equal [ 120, 120, 120 ]
    → expected '(err u5009)' to be '(ok true)' // Object.is equality
    → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
 (2 matching properties omitted from actual)
- × test/feeBump.test.ts > clock skew between wall time and chain time > GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 3ms
+ × test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123 ] to deeply equal [ 120, 120, 120 ]
+   → expected '(err u2012)' to be '(ok true)' // Object.is equality
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 4ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123 ] to deeply equal [ 120, 120, 120 ]
+   → expected '(err u5009)' to be '(ok true)' // Object.is equality
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 8ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123 ] to deeply equal [ 120, 120, 120 ]
+   → expected '(err u5009)' to be '(ok true)' // Object.is equality
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 5ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
- × test/feeBump.test.ts > fee cap exhaustion > cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 6ms
+ × test/feeBump.test.ts > clock skew between wall time and chain time > swap: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 3ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
- × test/feeBump.test.ts > fee cap exhaustion > cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 2ms
+ × test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+ × test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 8ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > add-liquidity: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 4ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > swap: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > small withdrawal: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 3ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > large withdrawal: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 11ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > add-liquidity: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 4ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
- × test/feeBump.test.ts > fee cap exhaustion > base fee above the cap: clamped to the cap, signed once, timeout_max_fee 1ms
+ × test/feeBump.test.ts > fee cap exhaustion > swap: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 2ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > small withdrawal: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 2ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > large withdrawal: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 6ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > add-liquidity: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 2ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117 ] to deeply equal [ 120 ]
- × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > small withdrawal: mined on the original, no bumps 1ms
+ × test/feeBump.test.ts > fee cap exhaustion > swap: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 2ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117 ] to deeply equal [ 120 ]
- × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 120 s: all 3 bumps are stamped correctly, yet the capped last bump is mined after its window as u5009 8ms
+ × test/feeBump.test.ts > fee cap exhaustion > small withdrawal: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 2ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117 ] to deeply equal [ 120 ]
+ × test/feeBump.test.ts > fee cap exhaustion > large withdrawal: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 6ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117 ] to deeply equal [ 120 ]
+ × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > small withdrawal: mined on the original, no bumps 2ms
+   → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117 ] to deeply equal [ 120 ]
+ × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 120 s: all 3 bumps are stamped correctly, yet the capped last bump is mined after its window as u5009 9ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
- × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 600 s (> confirmation window): the same late inclusion succeeds 7ms
+ × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 600 s (> confirmation window): the same late inclusion succeeds 9ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 597, 477, 357, 237 ] to deeply equal [ 600, 600, 600, 600 ]
- × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > tick path (primitives.withdrawLiquidity, 31 bins): fresh deadline per bump and exactly one outcome line 4ms
+ × test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > tick path (primitives.withdrawLiquidity, 31 bins): fresh deadline per bump and exactly one outcome line 7ms
    → deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 120, +0, -120, -240 ] to deeply equal [ 120, 120, 120, 120 ]
    → expected { ok: false, submitted: true, …(3) } to match object { ok: true, submitted: true, …(2) }
 (1 matching property omitted from actual)
 
-⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯ Failed Tests 50 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > add-liquidity
- FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap
+ FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (sBTC -> USDCx, swap-x-for-y)
+ FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (USDCx -> sBTC, swap-y-for-x)
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > small withdrawal (1 bin, 25%)
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > large withdrawal (31 bins, 100%)
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
@@ -97,16 +193,16 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -243,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:269:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:281:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/86]⎯
 
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > add-liquidity
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > small withdrawal (1 bin, 25%)
@@ -116,18 +212,19 @@ AssertionError: on-chain result of bump 3: expected '(err u5009)' to be '(ok tru
 Expected: "(ok true)"
 Received: "(err u5009)"
 
- ❯ test/feeBump.test.ts:270:67
-    268|
-    269|     expectFreshDeadlines();
-    270|     expect.soft(chain.mined?.result, 'on-chain result of bump 3').toBe…
+ ❯ test/feeBump.test.ts:282:67
+    280|
+    281|     expectFreshDeadlines();
+    282|     expect.soft(chain.mined?.result, 'on-chain result of bump 3').toBe…
        |                                                                   ^
-    271|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
-    272|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
+    283|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+    284|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/86]⎯
 
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > add-liquidity
- FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap
+ FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (sBTC -> USDCx, swap-x-for-y)
+ FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (USDCx -> sBTC, swap-y-for-x)
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > small withdrawal (1 bin, 25%)
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > large withdrawal (31 bins, 100%)
 AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
@@ -145,31 +242,32 @@ AssertionError: expected { ok: false, …(4) } to match object { ok: true, statu
 +   "status": "abort_by_response",
   }
 
- ❯ test/feeBump.test.ts:271:22
-    269|     expectFreshDeadlines();
-    270|     expect.soft(chain.mined?.result, 'on-chain result of bump 3').toBe…
-    271|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+ ❯ test/feeBump.test.ts:283:22
+    281|     expectFreshDeadlines();
+    282|     expect.soft(chain.mined?.result, 'on-chain result of bump 3').toBe…
+    283|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
        |                      ^
-    272|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
-    273|     expect(chain.signatures.map((s) => s.atMs - chain.signatures[0].at…
+    284|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
+    285|     expect(chain.signatures.map((s) => s.atMs - chain.signatures[0].at…
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/86]⎯
 
- FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap
+ FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (sBTC -> USDCx, swap-x-for-y)
+ FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (USDCx -> sBTC, swap-y-for-x)
 AssertionError: on-chain result of bump 3: expected '(err u2012)' to be '(ok true)' // Object.is equality
 
 Expected: "(ok true)"
 Received: "(err u2012)"
 
- ❯ test/feeBump.test.ts:270:67
-    268|
-    269|     expectFreshDeadlines();
-    270|     expect.soft(chain.mined?.result, 'on-chain result of bump 3').toBe…
+ ❯ test/feeBump.test.ts:282:67
+    280|
+    281|     expectFreshDeadlines();
+    282|     expect.soft(chain.mined?.result, 'on-chain result of bump 3').toBe…
        |                                                                   ^
-    271|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
-    272|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
+    283|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+    284|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/86]⎯
 
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > uses the configured TTL, not a constant (TTL 300 s, 90 s confirmation window, swap)
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 297, 207, 117, 27 ] to deeply equal [ 300, 300, 300, 300 ]
@@ -188,16 +286,16 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   27,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:284:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:296:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/86]⎯
 
  FAIL  test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > uses the configured TTL, not a constant (TTL 300 s, 90 s confirmation window, swap)
 AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
@@ -214,17 +312,20 @@ AssertionError: expected { ok: false, …(4) } to match object { ok: true, statu
 +   "status": "abort_by_response",
   }
 
- ❯ test/feeBump.test.ts:285:22
-    283|
-    284|     expectFreshDeadlines(300);
-    285|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+ ❯ test/feeBump.test.ts:297:22
+    295|
+    296|     expectFreshDeadlines(300);
+    297|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
        |                      ^
-    286|     expectTermsUnchanged(call, 4);
-    287|     expectSingleOutcome(res);
+    298|     expectTermsUnchanged(call, 4);
+    299|     expectSingleOutcome(res);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/86]⎯
 
- FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > add-liquidity: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > swap: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > small withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > large withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
 
 - Expected
@@ -237,18 +338,21 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -3,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:297:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:309:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/86]⎯
 
- FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > add-liquidity: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > swap: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > small withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > large withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once
 AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
 
@@ -264,17 +368,20 @@ AssertionError: expected { ok: false, …(4) } to match object { ok: true, statu
     "txId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
   }
 
- ❯ test/feeBump.test.ts:299:17
-    297|     expectFreshDeadlines();
-    298|     expect(chain.rejectedBroadcasts).toEqual([{ index: 1, atMs: chain.…
-    299|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 1,…
+ ❯ test/feeBump.test.ts:311:17
+    309|     expectFreshDeadlines();
+    310|     expect(chain.rejectedBroadcasts).toEqual([{ index: 1, atMs: chain.…
+    311|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 1,…
        |                 ^
-    300|     expectTermsUnchanged(call, 2);
-    301|     expectSingleOutcome(res);
+    312|     // GAP: res.fee is bump 1's fee, which was never accepted; the min…
+    313|     expect(chain.mined?.tx.fee).toBe(LADDER[0]);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/86]⎯
 
- FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > bump 1 accepted, then the original is mined anyway: one outcome, and it is u5009 because TTL == confirmation window
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > add-liquidity: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > swap: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > small withdrawal: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window
+ FAIL  test/feeBump.test.ts > original confirms while a bump is in flight > large withdrawal: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
 
 - Expected
@@ -287,18 +394,21 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -3,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:312:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:327:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/86]⎯
 
- FAIL  test/feeBump.test.ts > status lookup failure > lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > add-liquidity: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > swap: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > small withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > large withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
 
 - Expected
@@ -311,18 +421,21 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -3,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:328:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:343:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/86]⎯
 
- FAIL  test/feeBump.test.ts > status lookup failure > lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > add-liquidity: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > swap: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > small withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
+ FAIL  test/feeBump.test.ts > status lookup failure > large withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover
 AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
 (1 matching property omitted from actual)
 
@@ -338,17 +451,20 @@ AssertionError: expected { ok: false, …(4) } to match object { ok: true, statu
     "txId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
   }
 
- ❯ test/feeBump.test.ts:330:22
-    328|     expectFreshDeadlines();
-    329|     expect(chain.failedLookups).toBe(WINDOW_MS / POLL_MS);
-    330|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+ ❯ test/feeBump.test.ts:345:22
+    343|     expectFreshDeadlines();
+    344|     expect(chain.failedLookups).toBe(WINDOW_MS / POLL_MS);
+    345|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
        |                      ^
-    331|     expectTermsUnchanged(call, 2);
-    332|     expectSingleOutcome(res);
+    346|     expectTermsUnchanged(call, 2);
+    347|     expectSingleOutcome(res);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/86]⎯
 
- FAIL  test/feeBump.test.ts > status lookup failure > GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx
+ FAIL  test/feeBump.test.ts > status lookup failure > add-liquidity: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx
+ FAIL  test/feeBump.test.ts > status lookup failure > swap: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx
+ FAIL  test/feeBump.test.ts > status lookup failure > small withdrawal: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx
+ FAIL  test/feeBump.test.ts > status lookup failure > large withdrawal: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
 
 - Expected
@@ -361,18 +477,21 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -3,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:342:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:357:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/86]⎯
 
- FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
 
 - Expected
@@ -389,34 +508,39 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -243,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:358:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:373:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/86]⎯
 
- FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
 AssertionError: expected '(err u5009)' to be '(ok true)' // Object.is equality
 
 Expected: "(ok true)"
 Received: "(err u5009)"
 
- ❯ test/feeBump.test.ts:359:38
-    357|
-    358|     expectFreshDeadlines();
-    359|     expect.soft(chain.mined?.result).toBe('(ok true)');
+ ❯ test/feeBump.test.ts:374:38
+    372|
+    373|     expectFreshDeadlines();
+    374|     expect.soft(chain.mined?.result).toBe('(ok true)');
        |                                      ^
-    360|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
-    361|     expectTermsUnchanged(call, 4);
+    375|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+    376|     expectTermsUnchanged(call, 4);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/86]⎯
 
- FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
 AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
 (2 matching properties omitted from actual)
 
@@ -431,17 +555,36 @@ AssertionError: expected { ok: false, …(4) } to match object { ok: true, statu
 +   "status": "abort_by_response",
   }
 
- ❯ test/feeBump.test.ts:360:22
-    358|     expectFreshDeadlines();
-    359|     expect.soft(chain.mined?.result).toBe('(ok true)');
-    360|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+ ❯ test/feeBump.test.ts:375:22
+    373|     expectFreshDeadlines();
+    374|     expect.soft(chain.mined?.result).toBe('(ok true)');
+    375|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
        |                      ^
-    361|     expectTermsUnchanged(call, 4);
-    362|     expectSingleOutcome(res);
+    376|     expectTermsUnchanged(call, 4);
+    377|     expectSingleOutcome(res);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/86]⎯
 
- FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands
+AssertionError: expected '(err u2012)' to be '(ok true)' // Object.is equality
+
+Expected: "(ok true)"
+Received: "(err u2012)"
+
+ ❯ test/feeBump.test.ts:374:38
+    372|
+    373|     expectFreshDeadlines();
+    374|     expect.soft(chain.mined?.result).toBe('(ok true)');
+       |                                      ^
+    375|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+    376|     expectTermsUnchanged(call, 4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/86]⎯
+
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123 ] to deeply equal [ 120, 120, 120 ]
 
 - Expected
@@ -456,34 +599,39 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -123,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:370:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:385:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/86]⎯
 
- FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
 AssertionError: expected '(err u5009)' to be '(ok true)' // Object.is equality
 
 Expected: "(ok true)"
 Received: "(err u5009)"
 
- ❯ test/feeBump.test.ts:371:38
-    369|
-    370|     expectFreshDeadlines();
-    371|     expect.soft(chain.mined?.result).toBe('(ok true)');
+ ❯ test/feeBump.test.ts:386:38
+    384|
+    385|     expectFreshDeadlines();
+    386|     expect.soft(chain.mined?.result).toBe('(ok true)');
        |                                      ^
-    372|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
-    373|     expectTermsUnchanged(call, 3);
+    387|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+    388|     expectTermsUnchanged(call, 3);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/86]⎯
 
- FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
 AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
 (2 matching properties omitted from actual)
 
@@ -498,17 +646,36 @@ AssertionError: expected { ok: false, …(4) } to match object { ok: true, statu
 +   "status": "abort_by_response",
   }
 
- ❯ test/feeBump.test.ts:372:22
-    370|     expectFreshDeadlines();
-    371|     expect.soft(chain.mined?.result).toBe('(ok true)');
-    372|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+ ❯ test/feeBump.test.ts:387:22
+    385|     expectFreshDeadlines();
+    386|     expect.soft(chain.mined?.result).toBe('(ok true)');
+    387|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
        |                      ^
-    373|     expectTermsUnchanged(call, 3);
-    374|     expectSingleOutcome(res);
+    388|     expectTermsUnchanged(call, 3);
+    389|     expectSingleOutcome(res);
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/86]⎯
 
- FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands
+AssertionError: expected '(err u2012)' to be '(ok true)' // Object.is equality
+
+Expected: "(ok true)"
+Received: "(err u2012)"
+
+ ❯ test/feeBump.test.ts:386:38
+    384|
+    385|     expectFreshDeadlines();
+    386|     expect.soft(chain.mined?.result).toBe('(ok true)');
+       |                                      ^
+    387|     expect.soft(res).toMatchObject({ ok: true, status: 'success', bump…
+    388|     expectTermsUnchanged(call, 3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/86]⎯
+
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > swap: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix
+ FAIL  test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
 
 - Expected
@@ -525,18 +692,21 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -243,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:383:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:398:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/86]⎯
 
- FAIL  test/feeBump.test.ts > fee cap exhaustion > cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > add-liquidity: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > swap: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > small withdrawal: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > large withdrawal: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
 
 - Expected
@@ -553,18 +723,21 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -243,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:400:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:415:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/86]⎯
 
- FAIL  test/feeBump.test.ts > fee cap exhaustion > cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > add-liquidity: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > swap: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > small withdrawal: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > large withdrawal: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3 ] to deeply equal [ 120, 120 ]
 
 - Expected
@@ -577,18 +750,21 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -3,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:417:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:432:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/86]⎯
 
- FAIL  test/feeBump.test.ts > fee cap exhaustion > base fee above the cap: clamped to the cap, signed once, timeout_max_fee
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > add-liquidity: base fee above the cap: clamped to the cap, signed once, timeout_max_fee
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > swap: base fee above the cap: clamped to the cap, signed once, timeout_max_fee
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > small withdrawal: base fee above the cap: clamped to the cap, signed once, timeout_max_fee
+ FAIL  test/feeBump.test.ts > fee cap exhaustion > large withdrawal: base fee above the cap: clamped to the cap, signed once, timeout_max_fee
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117 ] to deeply equal [ 120 ]
 
 - Expected
@@ -599,16 +775,16 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   117,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:427:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:442:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/86]⎯
 
  FAIL  test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > small withdrawal: mined on the original, no bumps
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117 ] to deeply equal [ 120 ]
@@ -621,16 +797,16 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   117,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:449:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:464:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/86]⎯
 
  FAIL  test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 120 s: all 3 bumps are stamped correctly, yet the capped last bump is mined after its window as u5009
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 117, -3, -123, -243 ] to deeply equal [ 120, 120, 120, 120 ]
@@ -649,16 +825,16 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -243,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:459:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:474:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/86]⎯
 
  FAIL  test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 600 s (> confirmation window): the same late inclusion succeeds
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 597, 477, 357, 237 ] to deeply equal [ 600, 600, 600, 600 ]
@@ -677,16 +853,16 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   237,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:473:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:488:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/86]⎯
 
  FAIL  test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > tick path (primitives.withdrawLiquidity, 31 bins): fresh deadline per bump and exactly one outcome line
 AssertionError: deadline minus sign time (s) per signature; the fix requires the configured TTL on every one: expected [ 120, +0, -120, -240 ] to deeply equal [ 120, 120, 120, 120 ]
@@ -704,16 +880,16 @@ AssertionError: deadline minus sign time (s) per signature; the fix requires the
 +   -240,
   ]
 
- ❯ expectFreshDeadlines test/feeBump.test.ts:193:6
-    191|   expect
-    192|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
-    193|     .toEqual(chain.signatures.map(() => ttl));
+ ❯ expectFreshDeadlines test/feeBump.test.ts:204:6
+    202|   expect
+    203|     .soft(stampMargins(), 'deadline minus sign time (s) per signature;…
+    204|     .toEqual(chain.signatures.map(() => ttl));
        |      ^
-    194| };
-    195|
- ❯ test/feeBump.test.ts:489:5
+    205| };
+    206|
+ ❯ test/feeBump.test.ts:504:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/86]⎯
 
  FAIL  test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > tick path (primitives.withdrawLiquidity, 31 bins): fresh deadline per bump and exactly one outcome line
 AssertionError: expected { ok: false, submitted: true, …(3) } to match object { ok: true, submitted: true, …(2) }
@@ -731,20 +907,20 @@ AssertionError: expected { ok: false, submitted: true, …(3) } to match object 
     "txId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4",
   }
 
- ❯ test/feeBump.test.ts:490:25
-    488|
-    489|     expectFreshDeadlines();
-    490|     expect.soft(result).toMatchObject({ ok: true, submitted: true, not…
+ ❯ test/feeBump.test.ts:505:25
+    503|
+    504|     expectFreshDeadlines();
+    505|     expect.soft(result).toMatchObject({ ok: true, submitted: true, not…
        |                         ^
-    491|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
-    492|     expect(logLines().filter((l) => l.startsWith('[primitive] withdraw…
+    506|     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
+    507|     expect(logLines().filter((l) => l.startsWith('[primitive] withdraw…
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/35]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/86]⎯
 
 
  Test Files  1 failed (1)
-      Tests  19 failed (19)
-   Start at  21:18:43
-   Duration  425ms (transform 126ms, setup 0ms, import 209ms, tests 99ms, environment 0ms)
+      Tests  50 failed (50)
+   Start at  20:41:44
+   Duration  835ms (transform 209ms, setup 0ms, import 353ms, tests 305ms, environment 0ms)
 
 exit code: 1

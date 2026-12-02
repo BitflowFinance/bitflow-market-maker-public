@@ -1,38 +1,69 @@
 # fee-bump tests against a447820 (a447820 ci: run tests, typecheck and builds on pull requests (#18))
-# src/ from a447820; tests from 491489f (this branch)
-# node v26.13.0, 2026-12-01T20:18:45Z
+# src/ from a447820; tests from a5135db (this branch)
+# node v26.13.0, 2026-12-02T19:41:46Z
 
 npm notice run bitflow-market-maker-public@0.1.0 npx
 npm notice run 'vitest' run test/feeBump.test.ts --reporter=verbose --no-color
 
- RUN  v4.1.12 /tmp/tmp.IGBPKSUQXI
+ RUN  v4.1.12 /tmp/tmp.Hm7efz22rY
 
 stdout | test/feeBump.test.ts
 ◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
 
- ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > add-liquidity 12ms
- ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap 4ms
- ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > small withdrawal (1 bin, 25%) 3ms
- ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > large withdrawal (31 bins, 100%) 9ms
- ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > uses the configured TTL, not a constant (TTL 300 s, 90 s confirmation window, swap) 2ms
- ✓ test/feeBump.test.ts > original confirms while a bump is in flight > original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 2ms
- ✓ test/feeBump.test.ts > original confirms while a bump is in flight > bump 1 accepted, then the original is mined anyway: one outcome, and it is u5009 because TTL == confirmation window 2ms
- ✓ test/feeBump.test.ts > status lookup failure > lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 2ms
- ✓ test/feeBump.test.ts > status lookup failure > GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 2ms
- ✓ test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 3ms
- ✓ test/feeBump.test.ts > clock skew between wall time and chain time > chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 6ms
- ✓ test/feeBump.test.ts > clock skew between wall time and chain time > GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 2ms
- ✓ test/feeBump.test.ts > fee cap exhaustion > cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 7ms
- ✓ test/feeBump.test.ts > fee cap exhaustion > cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 1ms
- ✓ test/feeBump.test.ts > fee cap exhaustion > base fee above the cap: clamped to the cap, signed once, timeout_max_fee 1ms
- ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > small withdrawal: mined on the original, no bumps 1ms
- ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 120 s: all 3 bumps are stamped correctly, yet the capped last bump is mined after its window as u5009 5ms
- ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 600 s (> confirmation window): the same late inclusion succeeds 7ms
- ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > tick path (primitives.withdrawLiquidity, 31 bins): fresh deadline per bump and exactly one outcome line 4ms
+ ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > add-liquidity 21ms
+ ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (sBTC -> USDCx, swap-x-for-y) 7ms
+ ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > swap (USDCx -> sBTC, swap-y-for-x) 5ms
+ ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > small withdrawal (1 bin, 25%) 6ms
+ ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > large withdrawal (31 bins, 100%) 16ms
+ ✓ test/feeBump.test.ts > original + 3 fee bumps, last bump mined inside its own window > uses the configured TTL, not a constant (TTL 300 s, 90 s confirmation window, swap) 4ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > add-liquidity: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 3ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > swap: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 2ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > small withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 3ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > large withdrawal: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once 8ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > add-liquidity: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 3ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > swap: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 2ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > small withdrawal: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 3ms
+ ✓ test/feeBump.test.ts > original confirms while a bump is in flight > large withdrawal: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window 8ms
+ ✓ test/feeBump.test.ts > status lookup failure > add-liquidity: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 4ms
+ ✓ test/feeBump.test.ts > status lookup failure > swap: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 2ms
+ ✓ test/feeBump.test.ts > status lookup failure > small withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 3ms
+ ✓ test/feeBump.test.ts > status lookup failure > large withdrawal: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover 6ms
+ ✓ test/feeBump.test.ts > status lookup failure > add-liquidity: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 2ms
+ ✓ test/feeBump.test.ts > status lookup failure > swap: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 2ms
+ ✓ test/feeBump.test.ts > status lookup failure > small withdrawal: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 2ms
+ ✓ test/feeBump.test.ts > status lookup failure > large withdrawal: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx 7ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 4ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 4ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 4ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands 10ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 3ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > swap: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 2ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 3ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands 7ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > add-liquidity: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 3ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > swap: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 3ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > small withdrawal: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 3ms
+ ✓ test/feeBump.test.ts > clock skew between wall time and chain time > large withdrawal: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix 9ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > add-liquidity: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 4ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > swap: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 3ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > small withdrawal: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 4ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > large withdrawal: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching 9ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > add-liquidity: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 2ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > swap: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 2ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > small withdrawal: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 2ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > large withdrawal: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature 7ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > add-liquidity: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 2ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > swap: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 1ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > small withdrawal: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 2ms
+ ✓ test/feeBump.test.ts > fee cap exhaustion > large withdrawal: base fee above the cap: clamped to the cap, signed once, timeout_max_fee 5ms
+ ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > small withdrawal: mined on the original, no bumps 2ms
+ ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 120 s: all 3 bumps are stamped correctly, yet the capped last bump is mined after its window as u5009 8ms
+ ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > large withdrawal, TTL 600 s (> confirmation window): the same late inclusion succeeds 8ms
+ ✓ test/feeBump.test.ts > small vs large withdrawal: does the failure recur on a larger withdrawal after the fix? > tick path (primitives.withdrawLiquidity, 31 bins): fresh deadline per bump and exactly one outcome line 7ms
 
  Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  21:18:45
-   Duration  409ms (transform 140ms, setup 0ms, import 232ms, tests 78ms, environment 0ms)
+      Tests  50 passed (50)
+   Start at  20:41:47
+   Duration  746ms (transform 203ms, setup 0ms, import 347ms, tests 242ms, environment 0ms)
 
 exit code: 0
