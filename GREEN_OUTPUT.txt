@@ -1,0 +1,117 @@
+
+ RUN  v4.1.12 /home/z/my-project/first_bucket/aibtc/bmm
+
+ ✓ test/console.test.ts (53 tests) 1249ms
+ ✓ test/pools.test.ts (7 tests) 209ms
+stdout | test/feeBumpVerification.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v race replace-by-fee resubmit failed error=\"ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1796212800000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2278,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ ✓ test/feeBumpVerification.test.ts (11 tests) 136ms
+ ✓ test/insights.test.ts (13 tests) 72ms
+stdout | test/txDeadline.test.ts
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+{"level":30,"time":1795089600000,"pid":2298,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":2298,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":2298,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":2298,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ ✓ test/txDeadline.test.ts (6 tests) 31ms
+stdout | test/bff.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ test/bff.test.ts (24 tests) 32ms
+stdout | test/curve.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ test/curve.test.ts (21 tests) 14ms
+stdout | test/fetchErrors.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ✓ test/fetchErrors.test.ts (9 tests) 15ms
+ ✓ test/curveShape.test.ts (21 tests) 11ms
+stdout | test/metrics.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+{"level":40,"time":1796202457255,"pid":2340,"hostname":"bj-qingyan-claw-v9","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796202457256,"pid":2340,"hostname":"bj-qingyan-claw-v9","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+ ✓ test/metrics.test.ts (8 tests) 10ms
+stdout | test/liquidity.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/liquidity.test.ts (16 tests) 10ms
+stdout | test/binShares.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+{"level":40,"time":1796202457932,"pid":2360,"hostname":"bj-qingyan-claw-v9","msg":"[liquidity] ladder liquidity missing for 1 bin(s); read shares on-chain bins=\"664\""}
+{"level":40,"time":1796202457934,"pid":2360,"hostname":"bj-qingyan-claw-v9","msg":"[liquidity] ladder liquidity missing for 2 bin(s); read shares on-chain bins=\"665,666\""}
+ ✓ test/binShares.test.ts (5 tests) 9ms
+stdout | test/coingeckoFeed.test.ts
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ ✓ test/coingeckoFeed.test.ts (8 tests) 8ms
+stdout | test/mm.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ test/mm.test.ts (16 tests) 8ms
+stdout | test/swap.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/swap.test.ts (5 tests) 5ms
+stdout | test/pid.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ ✓ test/pid.test.ts (3 tests) 6ms
+stdout | test/tokenMeta.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ ✓ test/tokenMeta.test.ts (4 tests) 5ms
+stdout | test/fee.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ test/fee.test.ts (6 tests) 6ms
+stdout | test/bitflow.test.ts
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ ✓ test/bitflow.test.ts (5 tests) 5ms
+
+ Test Files  19 passed (19)
+      Tests  241 passed (241)
+   Start at  17:07:31
+   Duration  8.38s (transform 854ms, setup 0ms, import 3.53s, tests 1.84s, environment 2ms)
+
