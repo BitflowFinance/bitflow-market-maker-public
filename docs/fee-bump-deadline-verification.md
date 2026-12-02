@@ -45,7 +45,7 @@ npx vitest run test/txDeadline.independent.test.ts
 | --- | --- |
 | pre-fix `ea8e689` | 8 failed / 2 passed |
 | fix `49d5276` | 10 passed |
-| full suite on main | 239 passed |
+| full suite on main | 240 passed |
 | `npm run typecheck` | clean |
 
 The two tests that pass on old code are the state-machine cases that do not
