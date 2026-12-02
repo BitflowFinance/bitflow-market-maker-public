@@ -1,0 +1,196 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/hanyongfa/WorkBuddy/2026-12-02-14-35-41/work/btc-old[39m
+
+[90mstdout[2m | test/txDeadlineCoverage.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] coverage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] confirm-during-bump broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] api-outage still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.1"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] cap still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] dedupe broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] dedupe still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796212800000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] margin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] margin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] margin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":34188,"hostname":"MacBook-Air.local","msg":"[wallet] margin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ [31m❯[39m test/txDeadlineCoverage.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[32m 70[2mms[22m[39m
+[31m     [31m×[31m add-liquidity: original plus three bumps[39m[32m 17[2mms[22m[39m
+[31m     [31m×[31m swap: original plus three bumps[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m small withdrawal: original plus three bumps[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m large withdrawal: five positions, original plus three bumps[39m[32m 9[2mms[22m[39m
+     [32m✓[39m original confirms while the bump is in flight: one terminal outcome, no duplicate[32m 0[2mms[22m[39m
+[31m     [31m×[31m status lookups fail: the outage still bumps with a live deadline[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m fee cap exhaustion stops bumping and the last broadcast is still live[39m[32m 4[2mms[22m[39m
+     [32m✓[39m a bump that resolves twice reports the first terminal outcome only[32m 3[2mms[22m[39m
+     [32m✓[39m a chain clock more than one TTL ahead expires a freshly stamped deadline[32m 0[2mms[22m[39m
+     [32m✓[39m a chain clock behind the wall clock only widens the window[32m 0[2mms[22m[39m
+[31m     [31m×[31m the final bump has no margin left when its confirmation window ends[39m[32m 8[2mms[22m[39m
+     [32m✓[39m the deadline is the trailing (some uint) argument for every call type[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 7 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/txDeadlineCoverage.test.ts[2m > [22mevery broadcast in a fee-bump series carries a live deadline[2m > [22madd-liquidity: original plus three bumps
+[31m[1mAssertionError[22m: expected 1796212920 to be 1796213042 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796213042[39m
+[31m+ 1796212920[39m
+
+[36m [2m❯[22m expectLiveDeadlines test/txDeadlineCoverage.test.ts:[2m216:22[22m[39m
+    [90m214|[39m     [35mconst[39m deadline [33m=[39m [34mdeadlineOf[39m(sign[33m.[39margs)[33m;[39m
+    [90m215|[39m     [34mexpect[39m([33mNumber[39m[33m.[39m[34misFinite[39m(deadline))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m216|[39m     expect(deadline).toBe(wallSec(sign.atMs) + CONFIG.TX_DEADLINE_SECO…
+    [90m   |[39m                      [31m^[39m
+    [90m217|[39m     [34mexpect[39m(deadline [33m-[39m [34mchainSec[39m(sign[33m.[39matMs))[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m218|[39m   }
+[90m [2m❯[22m test/txDeadlineCoverage.test.ts:[2m240:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/txDeadlineCoverage.test.ts[2m > [22mevery broadcast in a fee-bump series carries a live deadline[2m > [22mswap: original plus three bumps
+[31m[1mAssertionError[22m: expected 1796212920 to be 1796213042 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796213042[39m
+[31m+ 1796212920[39m
+
+[36m [2m❯[22m expectLiveDeadlines test/txDeadlineCoverage.test.ts:[2m216:22[22m[39m
+    [90m214|[39m     [35mconst[39m deadline [33m=[39m [34mdeadlineOf[39m(sign[33m.[39margs)[33m;[39m
+    [90m215|[39m     [34mexpect[39m([33mNumber[39m[33m.[39m[34misFinite[39m(deadline))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m216|[39m     expect(deadline).toBe(wallSec(sign.atMs) + CONFIG.TX_DEADLINE_SECO…
+    [90m   |[39m                      [31m^[39m
+    [90m217|[39m     [34mexpect[39m(deadline [33m-[39m [34mchainSec[39m(sign[33m.[39matMs))[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m218|[39m   }
+[90m [2m❯[22m test/txDeadlineCoverage.test.ts:[2m251:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/txDeadlineCoverage.test.ts[2m > [22mevery broadcast in a fee-bump series carries a live deadline[2m > [22msmall withdrawal: original plus three bumps
+[31m[1mAssertionError[22m: expected 1796212920 to be 1796213042 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796213042[39m
+[31m+ 1796212920[39m
+
+[36m [2m❯[22m expectLiveDeadlines test/txDeadlineCoverage.test.ts:[2m216:22[22m[39m
+    [90m214|[39m     [35mconst[39m deadline [33m=[39m [34mdeadlineOf[39m(sign[33m.[39margs)[33m;[39m
+    [90m215|[39m     [34mexpect[39m([33mNumber[39m[33m.[39m[34misFinite[39m(deadline))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m216|[39m     expect(deadline).toBe(wallSec(sign.atMs) + CONFIG.TX_DEADLINE_SECO…
+    [90m   |[39m                      [31m^[39m
+    [90m217|[39m     [34mexpect[39m(deadline [33m-[39m [34mchainSec[39m(sign[33m.[39matMs))[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m218|[39m   }
+[90m [2m❯[22m test/txDeadlineCoverage.test.ts:[2m261:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/txDeadlineCoverage.test.ts[2m > [22mevery broadcast in a fee-bump series carries a live deadline[2m > [22mlarge withdrawal: five positions, original plus three bumps
+[31m[1mAssertionError[22m: expected 1796212920 to be 1796213042 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796213042[39m
+[31m+ 1796212920[39m
+
+[36m [2m❯[22m expectLiveDeadlines test/txDeadlineCoverage.test.ts:[2m216:22[22m[39m
+    [90m214|[39m     [35mconst[39m deadline [33m=[39m [34mdeadlineOf[39m(sign[33m.[39margs)[33m;[39m
+    [90m215|[39m     [34mexpect[39m([33mNumber[39m[33m.[39m[34misFinite[39m(deadline))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m216|[39m     expect(deadline).toBe(wallSec(sign.atMs) + CONFIG.TX_DEADLINE_SECO…
+    [90m   |[39m                      [31m^[39m
+    [90m217|[39m     [34mexpect[39m(deadline [33m-[39m [34mchainSec[39m(sign[33m.[39matMs))[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m218|[39m   }
+[90m [2m❯[22m test/txDeadlineCoverage.test.ts:[2m276:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/txDeadlineCoverage.test.ts[2m > [22mfailure modes around the bump loop[2m > [22mstatus lookups fail: the outage still bumps with a live deadline
+[31m[1mAssertionError[22m: expected 1796212920 to be 1796213042 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796213042[39m
+[31m+ 1796212920[39m
+
+[36m [2m❯[22m expectLiveDeadlines test/txDeadlineCoverage.test.ts:[2m216:22[22m[39m
+    [90m214|[39m     [35mconst[39m deadline [33m=[39m [34mdeadlineOf[39m(sign[33m.[39margs)[33m;[39m
+    [90m215|[39m     [34mexpect[39m([33mNumber[39m[33m.[39m[34misFinite[39m(deadline))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m216|[39m     expect(deadline).toBe(wallSec(sign.atMs) + CONFIG.TX_DEADLINE_SECO…
+    [90m   |[39m                      [31m^[39m
+    [90m217|[39m     [34mexpect[39m(deadline [33m-[39m [34mchainSec[39m(sign[33m.[39matMs))[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m218|[39m   }
+[90m [2m❯[22m test/txDeadlineCoverage.test.ts:[2m313:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/txDeadlineCoverage.test.ts[2m > [22mfailure modes around the bump loop[2m > [22mfee cap exhaustion stops bumping and the last broadcast is still live
+[31m[1mAssertionError[22m: expected 1796212920 to be 1796213042 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796213042[39m
+[31m+ 1796212920[39m
+
+[36m [2m❯[22m expectLiveDeadlines test/txDeadlineCoverage.test.ts:[2m216:22[22m[39m
+    [90m214|[39m     [35mconst[39m deadline [33m=[39m [34mdeadlineOf[39m(sign[33m.[39margs)[33m;[39m
+    [90m215|[39m     [34mexpect[39m([33mNumber[39m[33m.[39m[34misFinite[39m(deadline))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m216|[39m     expect(deadline).toBe(wallSec(sign.atMs) + CONFIG.TX_DEADLINE_SECO…
+    [90m   |[39m                      [31m^[39m
+    [90m217|[39m     [34mexpect[39m(deadline [33m-[39m [34mchainSec[39m(sign[33m.[39matMs))[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m218|[39m   }
+[90m [2m❯[22m test/txDeadlineCoverage.test.ts:[2m326:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/txDeadlineCoverage.test.ts[2m > [22mwall clock versus chain clock[2m > [22mthe final bump has no margin left when its confirmation window ends
+[31m[1mAssertionError[22m: expected -307 to be 120 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 120[39m
+[31m+ -307[39m
+
+[36m [2m❯[22m test/txDeadlineCoverage.test.ts:[2m380:56[22m[39m
+    [90m378|[39m     [35mconst[39m last [33m=[39m signs[signs[33m.[39mlength [33m-[39m [34m1[39m][33m;[39m
+    [90m379|[39m     [35mconst[39m deadlineMs [33m=[39m [34mdeadlineOf[39m(last[33m.[39margs) [33m*[39m [34m1000[39m[33m;[39m
+    [90m380|[39m     expect(deadlineOf(last.args) - wallSec(last.atMs)).toBe(CONFIG.TX_…
+    [90m   |[39m                                                        [31m^[39m
+    [90m381|[39m     [90m// No positive margin survives the last confirmation window.[39m
+    [90m382|[39m     expect(deadlineMs - (last.atMs + CONFIG.TX_CONFIRMATION_TIMEOUT_MS…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 16:17:59
+[2m   Duration [22m 462ms[2m (transform 179ms, setup 0ms, import 310ms, tests 70ms, environment 0ms)[22m
+
