@@ -1,0 +1,792 @@
+=== green @ 49d5276 ===
+49d52760286fdbe1725341ee55279c40aab4f696
+command: vitest run test/feeBumpDeadline.verify.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/.tmp/wt-green[39m
+
+[90mstdout[2m | test/feeBumpDeadline.verify.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test shaped add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test shaped add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test shaped add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test shaped add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap yx broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap yx still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap yx still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test swap yx still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw small still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw small still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw large still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw large still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test withdraw large still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089700000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test gap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089822000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test gap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089944000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test gap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090127000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test gap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test boundary broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test boundary still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089880000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test boundary still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test boundary still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test no deadline broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test no deadline still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test no deadline still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test no deadline still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test rbf gap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test rbf gap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test rbf gap replace-by-fee resubmit failed error=\"ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test abort broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test abort still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test dropped broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test dropped still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test lookup broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test lookup down broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test lookup down still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test lookup down still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test lookup down still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test cap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test cap still pending; replace-by-fee attempt 2 new_fee=0.1"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test clamp broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test zero bumps broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mult broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mult still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mult still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mult still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test fast broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf wd broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf wd still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf wd still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf wd still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pf swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test nonce broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test nonce still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test nonce still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test nonce still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pcs broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pcs still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pcs still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test pcs still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test traits broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test traits still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test traits still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test traits still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -300 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -300 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -300 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -300 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -61 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -61 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -61 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew -61 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 0 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 0 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 0 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 0 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 61 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 61 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 61 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 61 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 119 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 119 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 119 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 119 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 120 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 120 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 120 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 120 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 121 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 121 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 121 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 121 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 300 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 300 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 300 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew 300 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew f1 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew f1 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew f1 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test skew f1 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test f2 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600020,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test f2 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089600020,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test f2 replace-by-fee resubmit failed error=\"ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test f3 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test f3 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test f3 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test f3 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.02"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.45"}
+{"level":30,"time":1795089705000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=1.35"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.011"}
+{"level":30,"time":1795092000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.012101"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.09"}
+{"level":30,"time":1795091700000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.135"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795091000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795091600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795089645000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795089665000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 4 new_fee=0.050625"}
+{"level":30,"time":1795089690000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 5 new_fee=0.075938"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089645000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.1"}
+{"level":30,"time":1795089690000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.2"}
+{"level":30,"time":1795089757500,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.4"}
+{"level":30,"time":1795089847500,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 4 new_fee=0.8"}
+{"level":30,"time":1795089960000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 5 new_fee=1.6"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090050000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090650000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.09375"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.4"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.8"}
+{"level":30,"time":1795091700000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=1.6"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.0125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.1"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795092400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795093600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795095200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 4 new_fee=0.050625"}
+{"level":30,"time":1795097200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 5 new_fee=0.075938"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795090650000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795089705000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.011"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.012101"}
+{"level":30,"time":1795090650000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.013312"}
+{"level":30,"time":1795091250000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 4 new_fee=0.014644"}
+{"level":30,"time":1795092000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 5 new_fee=0.016109"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089645000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.220001"}
+{"level":30,"time":1795089705000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.242002"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.1"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.2"}
+{"level":30,"time":1795089810000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.4"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.6"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=1.8"}
+{"level":30,"time":1795089780000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=3"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795089960000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795090120000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 4 new_fee=0.050625"}
+{"level":30,"time":1795090320000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 5 new_fee=0.075938"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089652500,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.3"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.1"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.0125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089780000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.02"}
+{"level":30,"time":1795089960000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.04"}
+{"level":30,"time":1795090230000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.0125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089690000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.18"}
+{"level":30,"time":1795091400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.5"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089740000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090050000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.03"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090080000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089690000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.0125"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.015625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090050000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.24"}
+{"level":30,"time":1795091175000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.48"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.1"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795091400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795092300000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795093500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 4 new_fee=0.050625"}
+{"level":30,"time":1795095000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 5 new_fee=0.075938"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090050000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.18"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.54"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089645000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.02"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795090020000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795090140000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 4 new_fee=0.073209"}
+{"level":30,"time":1795090290000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 5 new_fee=0.08053"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.09"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.135"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.18"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.54"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.3"}
+{"level":30,"time":1795090080000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.45"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.0625"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.078125"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.097657"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.066"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.0726"}
+{"level":30,"time":1795090125000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.07986"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.18"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.54"}
+{"level":30,"time":1795090125000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=1.62"}
+{"level":30,"time":1795090275000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 4 new_fee=3"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.25"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.3125"}
+{"level":30,"time":1795090050000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.390625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795092000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795093800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795095000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 4 new_fee=0.050625"}
+{"level":30,"time":1795096500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 5 new_fee=0.075938"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.6"}
+{"level":30,"time":1795092000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=1.8"}
+{"level":30,"time":1795093800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=3"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.0625"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.078125"}
+{"level":30,"time":1795090650000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.097657"}
+{"level":30,"time":1795091250000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 4 new_fee=0.122072"}
+{"level":30,"time":1795092000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 5 new_fee=0.15259"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.03"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089780000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089960000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090230000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089690000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089810000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.09375"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.117188"}
+{"level":30,"time":1795090020000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 4 new_fee=0.146485"}
+{"level":30,"time":1795090170000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 5 new_fee=0.183107"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795092000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.25"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.3125"}
+{"level":30,"time":1795090020000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.390625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795089645000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.09"}
+{"level":30,"time":1795090160000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.135"}
+{"level":30,"time":1795090400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.2025"}
+{"level":30,"time":1795090720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 4 new_fee=0.30375"}
+{"level":30,"time":1795091120000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 5 new_fee=0.455625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.0625"}
+{"level":30,"time":1795089740000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.078125"}
+{"level":30,"time":1795089800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.097657"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089645000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.0625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.25"}
+{"level":30,"time":1795091000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.3125"}
+{"level":30,"time":1795091600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.390625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.220001"}
+{"level":30,"time":1795091400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.242002"}
+{"level":30,"time":1795092300000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.266203"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795092400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795093600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.220001"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.242002"}
+{"level":30,"time":1795089705000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.266203"}
+{"level":30,"time":1795089735000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 4 new_fee=0.292824"}
+{"level":30,"time":1795089772500,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 5 new_fee=0.322107"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089750000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.18"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089780000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089780000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089960000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795090230000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795090410000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 4 new_fee=0.073209"}
+{"level":30,"time":1795090635000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 5 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089900000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.02"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.04"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089645000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.02"}
+{"level":30,"time":1795089705000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.04"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.2"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.25"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.3125"}
+{"level":30,"time":1795091700000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.390625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089690000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089880000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.09375"}
+{"level":30,"time":1795090000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.117188"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090200000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.02"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.04"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.0625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089615000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.1"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.2"}
+{"level":30,"time":1795089652500,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.4"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.011"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.012101"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795091400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.0225"}
+{"level":30,"time":1795089705000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.03375"}
+{"level":30,"time":1795089735000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 4 new_fee=0.050625"}
+{"level":30,"time":1795089772500,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 5 new_fee=0.075938"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.03"}
+{"level":30,"time":1795091400000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.066"}
+{"level":30,"time":1795089740000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.0726"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090800000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.0625"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795090050000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.03"}
+{"level":30,"time":1795090500000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.09"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089630000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.08"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089660000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.03"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.09"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795089840000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.24"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089780000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 0 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 0 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 0 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 0 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 1 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 1 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 2 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 2 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 2 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 2 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 3 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 3 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 3 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 3 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 4 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 4 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 4 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 4 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 5 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 5 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 5 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 5 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 6 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 6 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 6 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 7 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 8 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 8 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 9 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 9 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 9 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 10 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 10 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 10 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 10 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 11 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 11 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 11 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 11 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 12 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 12 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 12 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 13 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 13 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 14 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 14 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 14 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 14 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 15 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 15 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 15 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 15 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 16 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 16 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 17 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 17 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 17 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 17 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 18 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 18 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 18 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 18 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 19 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 19 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 19 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 19 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 20 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 20 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 20 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 20 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 21 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 21 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 21 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 21 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 22 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 22 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 22 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 22 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 23 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 23 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 23 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 23 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 24 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 24 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 24 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 24 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 25 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 25 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 25 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 26 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 26 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 26 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 26 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 27 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 27 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 27 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 28 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 28 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 28 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 29 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 29 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 29 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 29 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 30 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 30 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 30 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 30 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 31 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 31 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 31 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 31 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 32 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 33 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 33 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 33 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 34 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 34 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 34 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 34 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 35 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 35 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 35 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 35 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 36 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 36 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 36 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 36 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 37 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 37 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 37 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 37 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 38 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 38 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 38 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 38 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 39 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 39 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 39 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 39 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 40 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 40 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 40 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 40 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 41 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 41 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 41 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 41 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 42 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 42 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 42 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 42 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 43 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 43 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 43 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 44 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 44 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 44 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 44 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 45 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 45 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 45 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 45 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 46 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 46 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 46 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 46 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 47 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 47 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 48 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 48 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 48 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 48 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 49 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 49 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 50 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 50 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 50 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 50 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 51 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 51 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 52 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 52 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 52 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 52 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 53 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 53 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 54 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 54 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 54 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 55 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 55 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 55 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 55 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 56 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 56 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 56 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 56 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 57 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 57 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 57 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 57 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 58 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 58 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 58 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 58 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 59 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 59 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 59 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop term 59 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mono broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mono still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mono still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] test mono still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089880000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090000000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.1"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089662000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089724000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795089817000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089722000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795089844000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.24"}
+{"level":30,"time":1795089600000,"pid":17800,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+ [32m✓[39m test/feeBumpDeadline.verify.test.ts [2m([22m[2m51 tests[22m[2m)[22m[33m 12995[2mms[22m[39m
+     [33m[2m✓[22m[39m F2: the RBF recheck window (2 poll intervals) can miss a late-visible confirmation [33m 394[2mms[22m[39m
+     [33m[2m✓[22m[39m invariants I1-I6 hold for 150 seeded configurations (shrunk counterexample on failure) [33m 7213[2mms[22m[39m
+     [33m[2m✓[22m[39m terminal uniqueness holds under 60 seeded status scripts (success/abort/throw/dropped) [33m 2292[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m51 passed[39m[22m[90m (51)[39m
+[2m   Start at [22m 09:35:18
+[2m   Duration [22m 28.23s[2m (transform 4.62s, setup 0ms, import 8.51s, tests 12.99s, environment 0ms)[22m
+
+exit_code=0

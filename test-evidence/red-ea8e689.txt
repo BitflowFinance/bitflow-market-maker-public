@@ -1,0 +1,1341 @@
+=== red @ ea8e689 ===
+ea8e6895fa8d88f4e21ea78dc51cdebbc79e66ee
+command: vitest run test/feeBumpDeadline.verify.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/.tmp/wt-red[39m
+
+[90mstdout[2m | test/feeBumpDeadline.verify.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test shaped add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test shaped add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test shaped add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test shaped add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap yx broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap yx still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap yx still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test swap yx still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw small still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw small still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw large still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw large still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test withdraw large still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089700000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test gap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089822000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test gap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089944000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test gap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090127000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test gap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test boundary broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test boundary still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089880000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test boundary still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090000000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test boundary still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test no deadline broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test no deadline still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test no deadline still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test no deadline still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test rbf gap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test rbf gap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test rbf gap replace-by-fee resubmit failed error=\"ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test abort broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test abort still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test dropped broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test dropped still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test lookup broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test lookup down broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test lookup down still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test lookup down still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test lookup down still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test cap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test cap still pending; replace-by-fee attempt 2 new_fee=0.1"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test clamp broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test zero bumps broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mult broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mult still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mult still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mult still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test fast broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf wd broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf wd still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf wd still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf wd still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pf swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test nonce broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test nonce still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test nonce still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test nonce still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pcs broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pcs still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pcs still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test pcs still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test traits broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test traits still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test traits still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test traits still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -300 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -300 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -300 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -300 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -61 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -61 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -61 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew -61 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 0 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 0 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 0 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 0 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 61 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 61 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 61 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 61 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 119 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 119 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 119 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 119 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 120 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 120 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 120 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 120 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 121 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 121 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 121 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 121 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 300 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 300 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 300 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew 300 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew f1 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew f1 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew f1 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test skew f1 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test f2 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600020,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test f2 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089600020,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test f2 replace-by-fee resubmit failed error=\"ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test f3 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test f3 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test f3 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test f3 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089720000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089720000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089640000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089601000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089601000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089601000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089601000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.01"}
+{"level":30,"time":1795089601000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.015"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 0 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 0 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 0 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 0 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 1 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 1 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 2 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 2 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 2 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 2 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 3 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 3 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 3 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 3 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 4 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 4 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 4 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 4 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 5 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 5 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 5 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 5 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 6 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 6 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 6 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 7 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 7 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 7 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 7 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 8 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 8 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 9 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 9 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 9 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 10 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 10 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 10 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 10 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 11 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 11 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 11 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 11 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 12 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 12 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 12 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 13 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 13 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 14 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 14 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 14 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 14 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 15 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 15 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 15 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 15 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 16 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 16 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 17 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 17 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 17 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 17 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 18 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 18 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 18 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 18 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 19 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 19 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 19 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 19 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 20 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 20 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 20 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 20 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 21 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 21 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 21 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 21 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 22 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 22 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 22 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 22 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 23 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 23 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 23 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 23 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 24 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 24 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 24 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 24 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 25 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 25 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 25 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 26 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 26 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 26 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 26 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 27 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 27 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 27 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 28 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 28 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 28 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 29 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 29 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 29 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 29 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 30 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 30 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 30 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 30 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 31 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 31 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 31 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 31 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 32 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 33 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 33 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 33 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 34 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 34 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 34 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 34 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 35 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 35 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 35 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 35 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 36 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 36 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 36 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 36 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 37 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 37 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 37 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 37 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 38 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 38 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 38 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 38 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 39 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 39 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 39 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 39 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 40 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 40 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 40 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 40 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 41 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 41 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 41 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 41 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 42 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 42 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 42 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 42 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 43 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 43 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 43 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 44 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 44 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 44 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 44 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 45 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 45 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 45 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 45 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 46 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 46 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 46 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 46 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 47 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 47 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 48 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 48 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 48 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 48 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 49 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 49 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 50 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 50 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 50 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 50 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 51 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 51 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 52 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 52 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 52 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 52 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 53 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 53 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 54 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 54 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 54 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 55 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 55 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 55 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 55 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 56 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 56 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 56 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 56 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 57 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 57 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 57 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 57 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 58 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 58 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 58 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 58 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 59 broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 59 still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 59 still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop term 59 still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mono broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mono still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mono still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] test mono still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089880000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090000000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.1"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089662000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 1 new_fee=0.055001"}
+{"level":30,"time":1795089724000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 2 new_fee=0.060502"}
+{"level":30,"time":1795089817000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap still pending; replace-by-fee attempt 3 new_fee=0.066553"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089722000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 1 new_fee=0.12"}
+{"level":30,"time":1795089844000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop add still pending; replace-by-fee attempt 2 new_fee=0.24"}
+{"level":30,"time":1795089600000,"pid":17126,"hostname":"htch-runtime","msg":"[wallet] prop swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+ [31m❯[39m test/feeBumpDeadline.verify.test.ts [2m([22m[2m51 tests[22m[2m | [22m[31m34 failed[39m[2m)[22m[33m 7707[2mms[22m[39m
+[31m     [31m×[31m add-liquidity: every broadcast signs a fresh future deadline, nothing else changes[39m[33m 336[2mms[22m[39m
+[31m     [31m×[31m add-liquidity shaped 3-bin: positions, min-dlp, max fees and tolerance are frozen across bumps[39m[33m 350[2mms[22m[39m
+[31m     [31m×[31m swap x-for-y: full bump loop re-stamps the deadline, amount/min/max-steps frozen[39m[32m 112[2mms[22m[39m
+[31m     [31m×[31m swap y-for-x: the other router entrypoint gets the same treatment[39m[32m 111[2mms[22m[39m
+[31m     [31m×[31m withdraw small (1 bin): full bump loop, mins frozen[39m[32m 87[2mms[22m[39m
+[31m     [31m×[31m withdraw large (12 bins): deadline fix holds at size; mins stay frozen over the whole bump horizon[39m[32m 34[2mms[22m[39m
+[31m     [31m×[31m prepare-to-broadcast gap: the original signature already gets sign-time + TTL[39m[32m 161[2mms[22m[39m
+[31m     [31m×[31m boundary: a bump signing exactly at the prepared deadline still gets a full fresh window[39m[32m 20[2mms[22m[39m
+[31m     [31m×[31m builders mark the trailing deadline slot (deadlineArgIndex)[39m[32m 83[2mms[22m[39m
+     [32m✓[39m calls without a deadline bump fees and keep the none deadline untouched[32m 32[2mms[22m[39m
+[31m     [31m×[31m original confirms while a bump is in flight: one terminal outcome, no third broadcast[39m[32m 90[2mms[22m[39m
+     [32m✓[39m resubmit throws because the original confirmed in the gap: recheck recovers the success[32m 170[2mms[22m[39m
+     [32m✓[39m abort on a bump is terminal: no further broadcasts[32m 168[2mms[22m[39m
+     [32m✓[39m dropped_replace_by_fee on the superseded tx is ignored; the bump success wins once[32m 182[2mms[22m[39m
+     [32m✓[39m status lookup failures are transient: throws, then success still resolves[32m 149[2mms[22m[39m
+[31m     [31m×[31m status lookup down for a whole window: the bump still fires and the outcome stays single[39m[32m 128[2mms[22m[39m
+[31m     [31m×[31m cap exhaustion: timeout_max_fee with the exact clamped ladder[39m[33m 306[2mms[22m[39m
+     [32m✓[39m base fee above the cap is clamped before the first broadcast[32m 79[2mms[22m[39m
+     [32m✓[39m zero max bumps: single broadcast, fresh deadline, timeout[32m 32[2mms[22m[39m
+[31m     [31m×[31m multiplier 1.1: float ceil chain drifts +1 per bump (50000 -> 55001 -> 60502 -> 66553)[39m[32m 271[2mms[22m[39m
+     [32m✓[39m success on the first poll: no bump, fee stays at base[32m 37[2mms[22m[39m
+     [32m✓[39m partial-fill guard: slippage floors never widen across bumps on any path[32m 157[2mms[22m[39m
+     [32m✓[39m nonce/replay: same nonce on every bump, distinct txids, strictly increasing fees[32m 23[2mms[22m[39m
+[31m     [31m×[31m post-conditions: deny mode preserved and PCs byte-identical while only the deadline moves (0x000a/0x000b)[39m[32m 106[2mms[22m[39m
+     [32m✓[39m trait/principal args are immutable across bumps (0x0007)[32m 76[2mms[22m[39m
+     [32m✓[39m duplicate bin ids in a withdraw list are summed, not deduplicated (0x0006 characterization)[32m 7[2mms[22m[39m
+[31m     [31m×[31m skew -300s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 87[2mms[22m[39m
+[31m     [31m×[31m skew -61s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 99[2mms[22m[39m
+[31m     [31m×[31m skew 0s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 23[2mms[22m[39m
+[31m     [31m×[31m skew 61s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 77[2mms[22m[39m
+[31m     [31m×[31m skew 119s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 91[2mms[22m[39m
+[31m     [31m×[31m skew 120s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 94[2mms[22m[39m
+[31m     [31m×[31m skew 121s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 32[2mms[22m[39m
+[31m     [31m×[31m skew 300s: deadline = wall+TTL and chain window = TTL-skew on every bump[39m[32m 114[2mms[22m[39m
+[31m     [31m×[31m F1 (residual): skew >= TTL means every broadcast is born expired on-chain, even after PR #14[39m[32m 75[2mms[22m[39m
+     [33m[2m✓[22m[39m F2: the RBF recheck window (2 poll intervals) can miss a late-visible confirmation [33m 408[2mms[22m[39m
+[31m     [31m×[31m F3: bump horizon economics — deadline refreshes, prepare-time mins do not[39m[32m 179[2mms[22m[39m
+[31m     [31m×[31m invariants I1-I6 hold for 150 seeded configurations (shrunk counterexample on failure)[39m[32m 298[2mms[22m[39m
+     [33m[2m✓[22m[39m terminal uniqueness holds under 60 seeded status scripts (success/abort/throw/dropped) [33m 2320[2mms[22m[39m
+[31m     [31m×[31m deadlines are strictly increasing whenever sign times differ by at least a second[39m[32m 8[2mms[22m[39m
+     [32m✓[39m corpus pins the three commits under test[32m 1[2mms[22m[39m
+[31m     [31m×[31m corpus default-120s-add replays to its pinned outcome[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m corpus boundary-bump-exactly-at-prepared-deadline replays to its pinned outcome[39m[32m 59[2mms[22m[39m
+[31m     [31m×[31m corpus cap-exhaustion-before-max-bumps replays to its pinned outcome[39m[32m 29[2mms[22m[39m
+     [32m✓[39m corpus base-fee-above-cap replays to its pinned outcome[32m 8[2mms[22m[39m
+[31m     [31m×[31m corpus large-withdraw-12-bin replays to its pinned outcome[39m[32m 70[2mms[22m[39m
+[31m     [31m×[31m corpus multiplier-1.1-ceil-chain replays to its pinned outcome[39m[32m 15[2mms[22m[39m
+[31m     [31m×[31m corpus chain-clock-ahead-born-expired replays to its pinned outcome[39m[32m 94[2mms[22m[39m
+[31m     [31m×[31m corpus chain-clock-behind-wastes-window replays to its pinned outcome[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m corpus timeout-twice-ttl replays to its pinned outcome[39m[32m 98[2mms[22m[39m
+     [32m✓[39m corpus zero-bumps replays to its pinned outcome[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 34 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22madd-liquidity: every broadcast signs a fresh future deadline, nothing else changes
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m326:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22madd-liquidity shaped 3-bin: positions, min-dlp, max fees and tolerance are frozen across bumps
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m340:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mswap x-for-y: full bump loop re-stamps the deadline, amount/min/max-steps frozen
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m353:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mswap y-for-x: the other router entrypoint gets the same treatment
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m366:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mwithdraw small (1 bin): full bump loop, mins frozen
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m373:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mwithdraw large (12 bins): deadline fix holds at size; mins stay frozen over the whole bump horizon
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m387:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mprepare-to-broadcast gap: the original signature already gets sign-time + TTL
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089820 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089820[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m410:60[22m[39m
+    [90m408|[39m     vi.setSystemTime(T0 + 100_000); // 100s between prepare and first …
+    [90m409|[39m     const res = await submitWithConfirmation(submitLiquidity(call), Bi…
+    [90m410|[39m     expect(decodeUint(signs[0].args[deadlineIndex(call)])).toBe(deadli…
+    [90m   |[39m                                                            [31m^[39m
+    [90m411|[39m     [34mexpectClean[39m(call[33m,[39m res[33m,[39m [33mBigInt[39m([34m50_000[39m))[33m;[39m
+    [90m412|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mboundary: a bump signing exactly at the prepared deadline still gets a full fresh window
+[31m[1mAssertionError[22m: expected +0 to be 120 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 120[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m421:49[22m[39m
+    [90m419|[39m     [34mexpect[39m(signs[[34m1[39m][33m.[39matMs [33m/[39m [34m1000[39m)[33m.[39m[34mtoBe[39m([34mpreparedDeadline[39m())[33m;[39m
+    [90m420|[39m     const bumpDeadline = decodeUint(signs[1].args[deadlineIndex(call)]…
+    [90m421|[39m     expect(bumpDeadline - signs[1].atMs / 1000).toBe(ttlSec()); // mar…
+    [90m   |[39m                                                 [31m^[39m
+    [90m422|[39m     [34mexpectClean[39m(call[33m,[39m res[33m,[39m [33mBigInt[39m([34m50_000[39m))[33m;[39m
+    [90m423|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mbuilders mark the trailing deadline slot (deadlineArgIndex)
+[31m[1mAssertionError[22m: expected undefined to be 5 // Object.is equality[39m
+
+[32m- Expected:[39m
+5
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m427:37[22m[39m
+    [90m425|[39m   it('builders mark the trailing deadline slot (deadlineArgIndex)', ()…
+    [90m426|[39m     [35mfor[39m ([35mconst[39m call [35mof[39m [[34maddCall[39m()[33m,[39m [34mwithdrawCall[39m()[33m,[39m [34mswapCall[39m()]) {
+    [90m427|[39m       [34mexpect[39m(call[33m.[39mdeadlineArgIndex)[33m.[39m[34mtoBe[39m(call[33m.[39mfunctionArgs[33m.[39mlength [33m-[39m [34m1[39m)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m428|[39m       expect(decodeUint(call.functionArgs[call.deadlineArgIndex as num…
+    [90m429|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22moriginal confirms while a bump is in flight: one terminal outcome, no third broadcast
+[31m[1mAssertionError[22m: expected [ …(3) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m455:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mstatus lookup down for a whole window: the bump still fires and the outcome stays single
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m508:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mcap exhaustion: timeout_max_fee with the exact clamped ladder
+[31m[1mAssertionError[22m: expected [ …(6) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m517:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mmultiplier 1.1: float ceil chain drifts +1 per bump (50000 -> 55001 -> 60502 -> 66553)
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m552:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1: original + 3 fee bumps through submitWithConfirmation[2m > [22mpost-conditions: deny mode preserved and PCs byte-identical while only the deadline moves (0x000a/0x000b)
+[31m[1mAssertionError[22m: expected 1 to be 4 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 4[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m598:28[22m[39m
+    [90m596|[39m     [35mconst[39m idx [33m=[39m [34mdeadlineIndex[39m(call)[33m;[39m
+    [90m597|[39m     const deadlines = new Set(signs.map((s) => decodeUint(s.args[idx])…
+    [90m598|[39m     [34mexpect[39m(deadlines[33m.[39msize)[33m.[39m[34mtoBe[39m([34m4[39m)[33m;[39m [90m// deadline moves...[39m
+    [90m   |[39m                            [31m^[39m
+    [90m599|[39m     [35mfor[39m ([35mconst[39m sign [35mof[39m signs) {
+    [90m600|[39m       expect(sign.postConditionMode).toBe('deny'); // ...deny mode nev…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew -300s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window 298 != TTL-skew 420",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window 176 != TTL-skew 420",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -7 != TTL-skew 420",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew -61s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window 59 != TTL-skew 181",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -63 != TTL-skew 181",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -246 != TTL-skew 181",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew 0s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew 61s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -63 != TTL-skew 59",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -185 != TTL-skew 59",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -368 != TTL-skew 59",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew 119s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -121 != TTL-skew 1",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -243 != TTL-skew 1",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -426 != TTL-skew 1",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew 120s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -122 != TTL-skew 0",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -244 != TTL-skew 0",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -427 != TTL-skew 0",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew 121s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -123 != TTL-skew -1",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -245 != TTL-skew -1",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -428 != TTL-skew -1",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mskew 300s: deadline = wall+TTL and chain window = TTL-skew on every bump
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -302 != TTL-skew -180",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -424 != TTL-skew -180",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -607 != TTL-skew -180",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m642:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 1b: wall clock vs chain clock (Clarity checkpoint 0x000f)[2m > [22mF1 (residual): skew >= TTL means every broadcast is born expired on-chain, even after PR #14
+[31m[1mAssertionError[22m: expected -122 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ -122[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m663:86[22m[39m
+    [90m661|[39m     // worst-case skew + confirmation timeout) and log the effective w…
+    [90m662|[39m     [35mfor[39m ([35mconst[39m sign [35mof[39m signs) {
+    [90m663|[39m       expect(decodeUint(sign.args[idx]) - (Math.floor(sign.atMs / 1000…
+    [90m   |[39m                                                                                      [31m^[39m
+    [90m664|[39m       expect(decodeUint(sign.args[idx]) - (Math.floor(sign.atMs / 1000…
+    [90m665|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mresidual findings PR #14 does not change (characterizations)[2m > [22mF3: bump horizon economics — deadline refreshes, prepare-time mins do not
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m expectClean test/feeBumpDeadline.verify.test.ts:[2m282:56[22m[39m
+    [90m280|[39m   skewSec [33m=[39m [34m0[39m[33m,[39m
+    [90m281|[39m )[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m282|[39m   [34mexpect[39m([34mcheckInvariants[39m(call[33m,[39m res[33m,[39m baseFee[33m,[39m skewSec))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                                        [31m^[39m
+    [90m283|[39m }[33m;[39m
+    [90m284|[39m
+[90m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m704:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 2: property runs over the fee-bump/deadline space[2m > [22minvariants I1-I6 hold for 150 seeded configurations (shrunk counterexample on failure)
+[31m[1mError[22m: property violated run=0 cfg={"op":"swap","ttlSec":120,"timeoutMs":120000,"pollStepMs":40000,"multiplier":1.5,"capUstx":80000,"baseFeeUstx":10000,"maxBumps":1,"skewSec":-61} shrunk={"op":"add","ttlSec":30,"timeoutMs":1000,"pollStepMs":1000,"multiplier":1.5,"capUstx":80000,"baseFeeUstx":10000,"maxBumps":1,"skewSec":0} violations=I1 sign1: deadline 1795089630 != signTime+TTL 1795089631; I6 sign1: chain window 29 != TTL-skew 30[39m
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m804:15[22m[39m
+    [90m802|[39m         [35mconst[39m shrunk [33m=[39m [35mawait[39m [34mshrink[39m(cfg)[33m;[39m
+    [90m803|[39m         [35mconst[39m again [33m=[39m [35mawait[39m [34mrunScenario[39m(shrunk)[33m;[39m
+    [90m804|[39m         [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m               [31m^[39m
+    [90m805|[39m           `property violated run=${run} cfg=${JSON.stringify(cfg)} shr…
+    [90m806|[39m         )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 2: property runs over the fee-bump/deadline space[2m > [22mdeadlines are strictly increasing whenever sign times differ by at least a second
+[31m[1mAssertionError[22m: expected 1795089720 to be greater than 1795089720[39m
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m852:28[22m[39m
+    [90m850|[39m     [35mconst[39m deadlines [33m=[39m signs[33m.[39m[34mmap[39m((s) [33m=>[39m [34mdecodeUint[39m(s[33m.[39margs[idx]))[33m;[39m
+    [90m851|[39m     [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m deadlines[33m.[39mlength[33m;[39m i [33m+=[39m [34m1[39m) {
+    [90m852|[39m       [34mexpect[39m(deadlines[i])[33m.[39m[34mtoBeGreaterThan[39m(deadlines[i [33m-[39m [34m1[39m])[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m853|[39m     }
+    [90m854|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus default-120s-add replays to its pinned outcome
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus large-withdraw-12-bin replays to its pinned outcome
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -307 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m880:26[22m[39m
+    [90m878|[39m       }[33m;[39m
+    [90m879|[39m       [35mconst[39m { call[33m,[39m res[33m,[39m violations } [33m=[39m [35mawait[39m [34mrunScenario[39m(cfg)[33m;[39m
+    [90m880|[39m       [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m881|[39m       [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m(entry[33m.[39mexpectStatus)[33m;[39m
+    [90m882|[39m       [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m(entry[33m.[39mexpectSigns)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus boundary-bump-exactly-at-prepared-deadline replays to its pinned outcome
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089840",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089720",[39m
+[31m+   "I6 sign1: chain window 0 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795090000",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089880",[39m
+[31m+   "I6 sign2: chain window -160 != TTL-skew 120",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090120",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090000",[39m
+[31m+   "I6 sign3: chain window -280 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m880:26[22m[39m
+    [90m878|[39m       }[33m;[39m
+    [90m879|[39m       [35mconst[39m { call[33m,[39m res[33m,[39m violations } [33m=[39m [35mawait[39m [34mrunScenario[39m(cfg)[33m;[39m
+    [90m880|[39m       [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m881|[39m       [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m(entry[33m.[39mexpectStatus)[33m;[39m
+    [90m882|[39m       [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m(entry[33m.[39mexpectSigns)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus cap-exhaustion-before-max-bumps replays to its pinned outcome
+[31m[1mAssertionError[22m: expected [ …(6) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 120",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -124 != TTL-skew 120",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m880:26[22m[39m
+    [90m878|[39m       }[33m;[39m
+    [90m879|[39m       [35mconst[39m { call[33m,[39m res[33m,[39m violations } [33m=[39m [35mawait[39m [34mrunScenario[39m(cfg)[33m;[39m
+    [90m880|[39m       [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m881|[39m       [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m(entry[33m.[39mexpectStatus)[33m;[39m
+    [90m882|[39m       [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m(entry[33m.[39mexpectSigns)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus multiplier-1.1-ceil-chain replays to its pinned outcome
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089660 != signTime+TTL 1795089722",[39m
+[31m+   "I2 sign1: deadline 1795089660 not in future at sign 1795089662",[39m
+[31m+   "I6 sign1: chain window -2 != TTL-skew 60",[39m
+[31m+   "I1 sign2: deadline 1795089660 != signTime+TTL 1795089784",[39m
+[31m+   "I2 sign2: deadline 1795089660 not in future at sign 1795089724",[39m
+[31m+   "I6 sign2: chain window -64 != TTL-skew 60",[39m
+[31m+   "I1 sign3: deadline 1795089660 != signTime+TTL 1795089877",[39m
+[31m+   "I2 sign3: deadline 1795089660 not in future at sign 1795089817",[39m
+[31m+   "I6 sign3: chain window -157 != TTL-skew 60",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m880:26[22m[39m
+    [90m878|[39m       }[33m;[39m
+    [90m879|[39m       [35mconst[39m { call[33m,[39m res[33m,[39m violations } [33m=[39m [35mawait[39m [34mrunScenario[39m(cfg)[33m;[39m
+    [90m880|[39m       [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m881|[39m       [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m(entry[33m.[39mexpectStatus)[33m;[39m
+    [90m882|[39m       [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m(entry[33m.[39mexpectSigns)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus chain-clock-ahead-born-expired replays to its pinned outcome
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -123 != TTL-skew -1",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -245 != TTL-skew -1",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -428 != TTL-skew -1",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m880:26[22m[39m
+    [90m878|[39m       }[33m;[39m
+    [90m879|[39m       [35mconst[39m { call[33m,[39m res[33m,[39m violations } [33m=[39m [35mawait[39m [34mrunScenario[39m(cfg)[33m;[39m
+    [90m880|[39m       [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m881|[39m       [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m(entry[33m.[39mexpectStatus)[33m;[39m
+    [90m882|[39m       [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m(entry[33m.[39mexpectSigns)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus chain-clock-behind-wastes-window replays to its pinned outcome
+[31m[1mAssertionError[22m: expected [ …(9) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089720 != signTime+TTL 1795089842",[39m
+[31m+   "I2 sign1: deadline 1795089720 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window 298 != TTL-skew 420",[39m
+[31m+   "I1 sign2: deadline 1795089720 != signTime+TTL 1795089964",[39m
+[31m+   "I2 sign2: deadline 1795089720 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window 176 != TTL-skew 420",[39m
+[31m+   "I1 sign3: deadline 1795089720 != signTime+TTL 1795090147",[39m
+[31m+   "I2 sign3: deadline 1795089720 not in future at sign 1795090027",[39m
+[31m+   "I6 sign3: chain window -7 != TTL-skew 420",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m880:26[22m[39m
+    [90m878|[39m       }[33m;[39m
+    [90m879|[39m       [35mconst[39m { call[33m,[39m res[33m,[39m violations } [33m=[39m [35mawait[39m [34mrunScenario[39m(cfg)[33m;[39m
+    [90m880|[39m       [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m881|[39m       [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m(entry[33m.[39mexpectStatus)[33m;[39m
+    [90m882|[39m       [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m(entry[33m.[39mexpectSigns)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/34]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.verify.test.ts[2m > [22mlayer 3: regression corpus replay (test/fixtures/feeBumpCorpus.json)[2m > [22mcorpus timeout-twice-ttl replays to its pinned outcome
+[31m[1mAssertionError[22m: expected [ …(6) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "I1 sign1: deadline 1795089660 != signTime+TTL 1795089782",[39m
+[31m+   "I2 sign1: deadline 1795089660 not in future at sign 1795089722",[39m
+[31m+   "I6 sign1: chain window -62 != TTL-skew 60",[39m
+[31m+   "I1 sign2: deadline 1795089660 != signTime+TTL 1795089904",[39m
+[31m+   "I2 sign2: deadline 1795089660 not in future at sign 1795089844",[39m
+[31m+   "I6 sign2: chain window -184 != TTL-skew 60",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m test/feeBumpDeadline.verify.test.ts:[2m880:26[22m[39m
+    [90m878|[39m       }[33m;[39m
+    [90m879|[39m       [35mconst[39m { call[33m,[39m res[33m,[39m violations } [33m=[39m [35mawait[39m [34mrunScenario[39m(cfg)[33m;[39m
+    [90m880|[39m       [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m881|[39m       [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m(entry[33m.[39mexpectStatus)[33m;[39m
+    [90m882|[39m       [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m(entry[33m.[39mexpectSigns)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/34]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m34 failed[39m[22m[2m | [22m[1m[32m17 passed[39m[22m[90m (51)[39m
+[2m   Start at [22m 09:34:45
+[2m   Duration [22m 19.09s[2m (transform 5.26s, setup 0ms, import 7.88s, tests 7.71s, environment 0ms)[22m
+
+exit_code=1
