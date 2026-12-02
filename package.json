@@ -16,7 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "ui": "tsx src/console/main.ts",
-    "ui:demo": "CONSOLE_BRIDGE_DEMO=1 tsx src/console/main.ts"
+    "ui:demo": "tsx src/console/main.ts --bridge-demo"
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",
