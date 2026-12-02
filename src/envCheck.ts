@@ -61,3 +61,11 @@ export const envSetupProblem = (s: EnvSetup): string | null => {
   }
   return null;
 };
+
+// A dry run with SIGNER_ADDRESS blank reads an empty wallet, so the logged plan
+// is an initial deploy from zero balances, not a preview of the operator's own
+// position. The startup line only says signer="unset", so say it plainly.
+export const drySignerNote = (mode: string, signerAddress: string, envFile: string): string | null =>
+  mode === 'dry_run' && !signerAddress
+    ? `dry run with SIGNER_ADDRESS unset: the plan assumes an empty wallet (no balances, no positions); set SIGNER_ADDRESS in ${envFile} to preview your own wallet`
+    : null;

@@ -5,7 +5,7 @@ import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
 import { CONFIG, ENV_FILE_SOURCE, hydrateTokenMetadata } from './config';
-import { envSetupProblem, listEnvProfiles } from './envCheck';
+import { drySignerNote, envSetupProblem, listEnvProfiles } from './envCheck';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
@@ -219,6 +219,8 @@ const main = async (): Promise<void> => {
     process.exitCode = 1;
     return;
   }
+  const signerNote = drySignerNote(CONFIG.EXECUTION_MODE, CONFIG.SIGNER_ADDRESS, CONFIG.ENV_FILE);
+  if (signerNote) logWarn(`[index] ${signerNote}`);
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {

@@ -1,7 +1,7 @@
 import { spawnSync } from 'child_process';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
-import { EnvSetup, envSetupProblem, listEnvProfiles } from '../src/envCheck';
+import { EnvSetup, drySignerNote, envSetupProblem, listEnvProfiles } from '../src/envCheck';
 
 const REPO_FILES = ['.env.example', '.env.sbtc.example', '.env.stx.example', 'package.json'];
 
@@ -77,6 +77,19 @@ describe('envSetupProblem', () => {
 
   it('flags an env file that exists but has no POOL_ID', () => {
     expect(envSetupProblem(setup({ poolId: '' }))).toContain('POOL_ID is not set in /repo/.env.sbtc');
+  });
+});
+
+describe('drySignerNote', () => {
+  it('says a dry run without SIGNER_ADDRESS plans against an empty wallet', () => {
+    expect(drySignerNote('dry_run', '', '/repo/.env.sbtc')).toBe(
+      'dry run with SIGNER_ADDRESS unset: the plan assumes an empty wallet (no balances, no positions); set SIGNER_ADDRESS in /repo/.env.sbtc to preview your own wallet',
+    );
+  });
+
+  it('stays quiet with an address, and in live mode (the key check covers it)', () => {
+    expect(drySignerNote('dry_run', 'SP000000000000000000002Q6VF78', '/repo/.env.sbtc')).toBeNull();
+    expect(drySignerNote('live', '', '/repo/.env.sbtc')).toBeNull();
   });
 });
 
