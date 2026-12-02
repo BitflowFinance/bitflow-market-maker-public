@@ -1,4 +1,4 @@
-import { CONFIG } from '../config';
+import { CONFIG, formatPoolPrice } from '../config';
 import { PlanStep, RebalancePlan } from '../plan';
 import {
   bidFractionFromF,
@@ -153,10 +153,11 @@ export const curve: Strategy = {
     logs.push({
       level: 'info',
       msg:
-        `ref price=${ref.price.toFixed(2)} age_ms=${ref.ageMs} vol=${(ref.volatility ?? 0).toFixed(5)} ` +
+        `ref price=${ref.price.toFixed(6)} ${CONFIG.COINGECKO_VS_CURRENCY}/${CONFIG.BASE_ASSET_NAME} ` +
+        `pool_price=${formatPoolPrice(activeBinPrice)} age_ms=${ref.ageMs} vol=${(ref.volatility ?? 0).toFixed(5)} ` +
         `f=${f.toFixed(3)} (f*=${CONFIG.F_STAR} soft=${CONFIG.F_SOFT} hard=${CONFIG.F_HARD}) bid_frac=${bidFraction.toFixed(2)} ` +
         `width=${halfWidth} size=${sizeFraction.toFixed(2)} ` +
-        `active_bin=${activeBinId} active_price=${activeBinPrice.toFixed(6)} ref_price_micro=${priceMicro.toFixed(6)} ` +
+        `active_bin=${activeBinId} router_units(active_price=${activeBinPrice.toFixed(6)} ref_price_micro=${priceMicro.toFixed(6)}) ` +
         `d_bps=${dBps} active_imbalance_bps=${activeBinImbalanceBps} our_skew_bps=${ourSkewBps}`,
     });
 

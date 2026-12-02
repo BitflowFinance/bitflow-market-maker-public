@@ -242,7 +242,7 @@ Tick every box. Any `no` means do not go live yet.
 [ ] Dry-run tick clean: npm run tick -- --pool sbtc ends with decision="hold" or
     "rebalance" plus "dry_run: plan logged", not "frozen" or an error
 [ ] The tick's `wallet` line shows both tokens and the `active_bin` line shows a price
-[ ] The tick's `ref price` line shows d_bps below DIVERGENCE_WARN_BPS
+[ ] Compare `pool_price` (whole quote tokens per base token) and `ref price` (feed currency per base token). The tick's `d_bps` should be below DIVERGENCE_WARN_BPS.
 [ ] Wallet STX covers STX_GAS_RESERVE_USTX plus a few transactions
 [ ] MAX_POSITION_USTX set to a small amount for the first run (0 means no cap)
 [ ] KILL_SWITCH_FILE set, and you know the path, so you can halt without a restart
