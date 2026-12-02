@@ -9,6 +9,7 @@ import { livePoolCatalog } from './pools';
 import { liveWalletTokens } from './walletTokens';
 import { listenConsole } from './server';
 import { ConsoleStore } from './store';
+import { startVitePage } from './uiProcess';
 
 const root = process.cwd();
 const apiPort = Number(process.env.CONSOLE_API_PORT || 4173);
@@ -29,15 +30,37 @@ const main = async (): Promise<void> => {
   const demo = process.env.CONSOLE_BRIDGE_DEMO === '1' ? demoBridge() : null;
   const store = new ConsoleStore(root, processHost(root), demo || liveBridgeClient(), Date.now(), livePoolDepth(), livePoolCatalog(), liveWalletTokens());
   store.bridgeDemo = demo;
-  await listenConsole(store, apiPort);
+  const server = await listenConsole(store, apiPort);
   // Deposits are found and registered with the signers from here, so they go through even with the page closed.
-  setInterval(() => void store.syncBridges(new Date()).catch(() => undefined), demo ? 3000 : 20_000);
+  const bridgeTimer = setInterval(() => void store.syncBridges(new Date()).catch(() => undefined), demo ? 3000 : 20_000);
 
-  const vite = spawn('npm', ['run', 'dev', '--prefix', 'ui', '--', '--port', String(pagePort), '--strictPort', '--host', '127.0.0.1'], {
-    cwd: root,
-    stdio: 'inherit',
-    env: { ...process.env, CONSOLE_API_PORT: String(apiPort) },
-  });
+  let shuttingDown = false;
+  const cleanup = (code: number): void => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    clearInterval(bridgeTimer);
+    server.close();
+    process.exit(code);
+  };
+
+  let page;
+  try {
+    page = await startVitePage({
+      root,
+      apiPort,
+      pagePort,
+      onUnexpectedExit: (code, signal) => {
+        if (shuttingDown) return;
+        const detail = signal ? `signal ${signal}` : `exit code ${code ?? 'unknown'}`;
+        console.error(`Local page stopped unexpectedly (${detail}).`);
+        cleanup(1);
+      },
+    });
+  } catch (err) {
+    clearInterval(bridgeTimer);
+    server.close();
+    throw err;
+  }
 
   console.log('');
   console.log(`Bitflow Market Maker is running: http://127.0.0.1:${pagePort}`);
@@ -46,8 +69,8 @@ const main = async (): Promise<void> => {
   console.log('');
 
   const shutdown = (): void => {
-    vite.kill('SIGTERM');
-    process.exit(0);
+    page.stop();
+    cleanup(0);
   };
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
