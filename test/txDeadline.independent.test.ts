@@ -256,6 +256,21 @@ describe('PR #14 independent verification', () => {
     expect([tx1, tx2]).toContain(res.txId);
   });
 
+  it('status lookup failure with a real signer: the retry/bump still gets a fresh deadline', async () => {
+    const call = swapCall();
+    h.statuses = ['throw', 'pending', 'pending', 'pending', 'success'];
+
+    const res = await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
+      BigInt(50_000),
+      'lookup-failure-deadline',
+    );
+
+    expect(res).toMatchObject({ ok: true, status: 'success' });
+    expect(h.signs.length).toBeGreaterThanOrEqual(2);
+    assertFreshDeadlines(call.functionArgs.length - 1);
+  });
+
   it('clock skew: the deadline is wall-clock + TTL, so a chain clock ahead by 90s leaves only 30s', async () => {
     const signAt = T0 + 60_000;
     vi.setSystemTime(signAt);

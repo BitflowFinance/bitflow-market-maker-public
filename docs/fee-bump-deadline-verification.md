@@ -27,6 +27,7 @@ Coverage:
   post-conditions, post-condition mode) stay byte-for-byte identical
 - original confirms while a bump is in flight: one terminal success
 - status lookup failure: retried, no second terminal outcome
+- status lookup failure with a real signer: the retry/bump keeps a fresh deadline
 - clock skew: deadline is wall clock + 120 s TTL
 - fee-cap exhaustion: stops at `MAX_TX_FEE_USTX`, does not keep signing
 - tight-cap large withdrawal: recurrence stops at `timeout_max_fee`, not
@@ -42,14 +43,15 @@ npx vitest run test/txDeadline.independent.test.ts
 
 | Revision | Result |
 | --- | --- |
-| pre-fix `ea8e689` | 7 failed / 2 passed |
-| fix `49d5276` | 9 passed |
+| pre-fix `ea8e689` | 8 failed / 2 passed |
+| fix `49d5276` | 10 passed |
 | full suite on main | 239 passed |
 | `npm run typecheck` | clean |
 
 The two tests that pass on old code are the state-machine cases that do not
 inspect a deadline; every deadline-sensitive case fails before the fix and
-passes after it.
+passes after it. The new status-lookup-with-real-signer case is included in
+that red count (8/10 fail before the fix).
 
 ## Large-withdrawal conclusion
 
