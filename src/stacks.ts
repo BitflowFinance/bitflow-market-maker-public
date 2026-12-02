@@ -61,6 +61,15 @@ export const microToString = (atomic: bigint, decimals = 6): string => {
   return negative ? `-${out}` : out;
 };
 
+// Bin prices are stored as a micro-per-micro ratio (quote atomic units per
+// base atomic unit, scaled by PRICE_SCALE). That ratio is what divergence
+// math compares, but it is not a human price when the pair's decimals
+// differ: on sBTC (8d) / USDCx (6d) a $59,635 BTC price is a micro ratio of
+// 596.35. Convert for display so log lines compare directly with the
+// reference price: human = microRatio * 10^(baseDecimals - quoteDecimals).
+export const humanPrice = (microRatio: number, baseDecimals: number, quoteDecimals: number): number =>
+  microRatio * 10 ** (baseDecimals - quoteDecimals);
+
 export const getNetwork = (): StacksMainnet | StacksTestnet => {
   const isMainnet =
     String(CONFIG.STACKS_NETWORK_VERSION || 'mainnet').toLowerCase() === 'mainnet';

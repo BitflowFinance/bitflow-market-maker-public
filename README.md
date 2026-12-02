@@ -161,10 +161,25 @@ At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and t
 ```bash
 npm install
 cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
-# Fill SIGNER_ADDRESS. For live, also SIGNER_KEY (must match).
+# For a first dry-run tick you can leave SIGNER_ADDRESS / SIGNER_KEY empty:
+# the tick reads public pool state, assumes an empty wallet, and logs a plan
+# (it says so in the log). Fill SIGNER_ADDRESS to read a real wallet's
+# balances/positions; SIGNER_KEY is only needed to go live, and must match.
 # STACKS_NODE_URL and BFF_API_KEY are optional (see Prerequisites).
 # Token asset names + decimals are resolved from the BFF at startup.
 ```
+
+If the env file is missing the bot now says so at startup and names the
+`cp` command above, instead of idling with `POOL_ID unset`. Pass the env
+file with `--pool <name>` (or `--env <path>`), never `--env-file`: Node's
+built-in `--env-file` claims that flag first and the process dies with a
+bare `node: <path>: not found`.
+
+Prices in the tick log are human units: `active_bin_price` is quote per
+base (e.g. USDCx per sBTC), directly comparable with the `ref price` line.
+`price_micro_ratio` / `ref_price_micro` are the internal micro-per-micro
+ratios the divergence check (`d_bps`) compares — on sBTC/USDCx they are
+100× smaller than the human price because sBTC has 8 decimals and USDCx 6.
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 

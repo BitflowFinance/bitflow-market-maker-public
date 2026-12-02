@@ -1,4 +1,5 @@
 import { CONFIG } from '../config';
+import { humanPrice } from '../stacks';
 import { PlanStep, RebalancePlan } from '../plan';
 import {
   bidFractionFromF,
@@ -156,7 +157,7 @@ export const curve: Strategy = {
         `ref price=${ref.price.toFixed(2)} age_ms=${ref.ageMs} vol=${(ref.volatility ?? 0).toFixed(5)} ` +
         `f=${f.toFixed(3)} (f*=${CONFIG.F_STAR} soft=${CONFIG.F_SOFT} hard=${CONFIG.F_HARD}) bid_frac=${bidFraction.toFixed(2)} ` +
         `width=${halfWidth} size=${sizeFraction.toFixed(2)} ` +
-        `active_bin=${activeBinId} active_price=${activeBinPrice.toFixed(6)} ref_price_micro=${priceMicro.toFixed(6)} ` +
+        `active_bin=${activeBinId} active_price=${humanPrice(activeBinPrice, CONFIG.BASE_DECIMALS, CONFIG.QUOTE_DECIMALS).toFixed(6)} active_price_micro=${activeBinPrice.toFixed(6)} ref_price_micro=${priceMicro.toFixed(6)} ` +
         `d_bps=${dBps} active_imbalance_bps=${activeBinImbalanceBps} our_skew_bps=${ourSkewBps}`,
     });
 
