@@ -1,0 +1,11 @@
+◇ injected env (29) from .env.stx // tip: ◈ encrypted .env [www.dotenvx.com]
+[05:35:43.960] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10" strategy="stx-usdcx-curve" profile="stx" env_file="<repo>/.env.stx" signer="unset"
+[05:35:45.776] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[05:35:46.865] INFO: [index] token_meta resolved base=stx/6d quote=usdcx-token/6d
+[05:35:46.866] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10"
+[05:35:48.197] INFO: [mm] active_bin id=467 bin_step=10 usdcx-token=384.237843 stx=18125.779358 active_bin_price=0.265690
+[05:35:48.197] INFO: [mm] wallet usdcx-token=0 stx=0 owned_bins=0
+[05:35:48.197] WARN: [mm] GUARDRAIL stale_tip tip_lag=1 > max=0 -> hold (quotes trail the chain)
+[05:35:48.197] INFO: [mm] tick_end id=1 decision="hold" duration="1.33s"
+npm notice run bitflow-market-maker-public@0.1.0 tick
+npm notice run tsx src/index.ts --once --pool stx

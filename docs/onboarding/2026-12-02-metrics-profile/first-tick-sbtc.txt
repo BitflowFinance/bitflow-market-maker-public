@@ -1,0 +1,11 @@
+◇ injected env (27) from .env.sbtc // tip: ◈ encrypted .env [www.dotenvx.com]
+[05:35:43.960] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10" strategy="sbtc-usdcx-curve" profile="sbtc" env_file="<repo>/.env.sbtc" signer="unset"
+[05:35:45.776] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[05:35:46.717] INFO: [index] token_meta resolved base=sbtc-token/8d quote=usdcx-token/6d
+[05:35:46.718] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10"
+[05:35:47.817] INFO: [mm] active_bin id=401 bin_step=10 usdcx-token=2187.371172 sbtc-token=0.02110197 active_bin_price=599.581327
+[05:35:47.817] INFO: [mm] wallet usdcx-token=0 sbtc-token=0 owned_bins=0
+[05:35:47.817] WARN: [mm] GUARDRAIL stale_tip tip_lag=1 > max=0 -> hold (quotes trail the chain)
+[05:35:47.817] INFO: [mm] tick_end id=1 decision="hold" duration="1.1s"
+npm notice run bitflow-market-maker-public@0.1.0 tick
+npm notice run tsx src/index.ts --once --pool sbtc

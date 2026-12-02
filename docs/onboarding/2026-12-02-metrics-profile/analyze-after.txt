@@ -1,0 +1,16 @@
+
+> bitflow-market-maker-public@0.1.0 analyze
+> tsx scripts/analyze-metrics.ts --pool=stx
+
+file: data/metrics.stx.jsonl
+pool: SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10   ticks: 2
+window: 2026-12-02T05:35:48.197Z -> 2026-12-02T05:38:22.698Z  (0.0h)
+
+== decisions ==
+decision:  hold=2 (100.0%)
+reasonTag: other=2 (100.0%)
+planType:  null=2 (100.0%)
+executed:  0   frozen: 0
+
+== active bin ==
+range: 467 -> 467   distinct: 1   last: 467

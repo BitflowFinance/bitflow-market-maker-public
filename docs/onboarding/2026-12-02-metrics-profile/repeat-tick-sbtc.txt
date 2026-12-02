@@ -1,0 +1,19 @@
+
+> bitflow-market-maker-public@0.1.0 tick
+> tsx src/index.ts --once --pool sbtc
+
+◇ injected env (27) from .env.sbtc // tip: ⌘ suppress logs { quiet: true }
+[05:38:19.600] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10" strategy="sbtc-usdcx-curve" profile="sbtc" env_file="<repo>/.env.sbtc" signer="unset"
+[05:38:20.268] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[05:38:21.520] INFO: [index] token_meta resolved base=sbtc-token/8d quote=usdcx-token/6d
+[05:38:21.520] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10"
+[05:38:22.954] INFO: [mm] active_bin id=401 bin_step=10 usdcx-token=2187.371172 sbtc-token=0.02110197 active_bin_price=599.581327
+[05:38:22.954] INFO: [mm] wallet usdcx-token=0 sbtc-token=0 owned_bins=0
+[05:38:22.954] INFO: [mm] conversion=swap_only (rebalance via pool swaps)
+[05:38:22.954] INFO: [mm] ref price=59988.00 age_ms=0 vol=0.00000 f=0.000 (f*=0.38 soft=0.52 hard=0.67) bid_frac=1.50 width=6 size=0.45 active_bin=401 active_price=599.581327 ref_price_micro=599.880000 d_bps=5 active_imbalance_bps=2669 our_skew_bps=0
+[05:38:22.954] INFO: [mm] inventory f=0.000 < f*=0.38; cash-heavy, leaning bids (bid_frac=1.50) to re-accumulate V passively (M6)
+[05:38:22.954] INFO: [mm] DECISION=rebalance type=reposition reposition: initial deploy (no liquidity); rebuild curve on active bin 401
+[05:38:22.955] INFO: [plan] plan type=reposition target_bin=401 steps=1 reason="reposition: initial deploy (no liquidity); rebuild curve on active bin 401"
+[05:38:22.955] INFO: [plan] step 1/1 add_shaped_liquidity offsets=[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6] size_fraction=0.45 bid_fraction=1.5 estimated=true -- deploy 13-bin curve (half_width=6 decay=0.6 size=0.45 bid_frac=1.50) centered on active bin 401
+[05:38:22.955] INFO: [mm] dry_run: plan logged, no transactions sent
+[05:38:22.955] INFO: [mm] tick_end id=1 decision="rebalance" duration="1.44s"
