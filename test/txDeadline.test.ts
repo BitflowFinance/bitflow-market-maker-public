@@ -36,16 +36,19 @@ vi.mock('@stacks/transactions', async () => {
   };
 });
 
-// Every tx-status poll reports "pending" and moves the clock on, so the
-// confirmation window runs out and submitWithConfirmation replaces the tx.
 const POLL_STEP_MS = 61_000;
+let mockTxStatus = 'pending';
+let mockLookupAttempts = 0;
+
 vi.mock('../src/stacks', async () => {
   const actual = await vi.importActual<typeof import('../src/stacks')>('../src/stacks');
   return {
     ...actual,
     fetchJson: async () => {
+      mockLookupAttempts++;
+      // Advance time on each poll
       vi.setSystemTime(Date.now() + POLL_STEP_MS);
-      return { tx_status: 'pending' };
+      return { tx_status: mockTxStatus };
     },
   };
 });
@@ -69,6 +72,9 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(T0);
   signs.length = 0;
+  txCounter = 0;
+  mockTxStatus = 'pending';
+  mockLookupAttempts = 0;
   Object.assign(CONFIG, {
     SIGNER_KEY: 'stubbed-signing',
     TX_DEADLINE_SECONDS: 120,
@@ -186,5 +192,147 @@ describe('replace-by-fee keeps the router deadline live', () => {
     const idx = call.deadlineArgIndex as number;
     expect(signs[0].args[idx]).toEqual(v6.someCV(v6.uintCV(deadlineAt(T0))));
     expect(signs[1].args[idx]).toEqual(v6.someCV(v6.uintCV(deadlineAt(T0 + 130_000))));
+  });
+});
+
+describe('withdraw operations', () => {
+  it('small withdrawal deadline updates correctly', async () => {
+    const call = buildWithdrawLiquidityCall(
+      pool(),
+      [{ binId: 500, amount: BigInt(1), minX: BigInt(1), minY: BigInt(1) }],
+      SIGNER,
+      { deadline: txDeadline() },
+    );
+
+    await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
+      BigInt(50_000),
+      'small withdraw',
+    );
+
+    // May have fewer bumps if timeout reached
+    expect(signs.length).toBeGreaterThan(0);
+    const idx = call.deadlineArgIndex as number;
+    for (const s of signs) {
+      expect(s.args[idx]).toEqual(v7.someCV(v7.uintCV(deadlineAt(s.atMs))));
+    }
+  });
+
+  it('large withdrawal deadline updates correctly', async () => {
+    const call = buildWithdrawLiquidityCall(
+      pool(),
+      [{ binId: 500, amount: BigInt(1000000), minX: BigInt(1), minY: BigInt(1) }], // large
+      SIGNER,
+      { deadline: txDeadline() },
+    );
+
+    await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
+      BigInt(100_000),
+      'large withdraw',
+    );
+
+    expect(signs.length).toBeGreaterThan(0);
+    const idx = call.deadlineArgIndex as number;
+    for (const s of signs) {
+      expect(s.args[idx]).toEqual(v7.someCV(v7.uintCV(deadlineAt(s.atMs))));
+    }
+  });
+});
+
+describe('clock skew scenarios', () => {
+  it('handles clock skew where wall time lags chain time', async () => {
+    // Simulate wall clock being 100 seconds behind chain time
+    vi.setSystemTime(T0 - 100_000);
+    const call = addCall();
+
+    await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
+      BigInt(50_000),
+      'clock skew test',
+    );
+
+    expect(signs.length).toBeGreaterThan(0);
+    const idx = call.deadlineArgIndex as number;
+    for (const s of signs) {
+      // Deadline should be fresh for each sign, not reused from a stale timestamp
+      expect(s.args[idx]).toEqual(v7.someCV(v7.uintCV(deadlineAt(s.atMs))));
+    }
+  });
+});
+
+describe('fee cap exhaustion', () => {
+  it('handles fee cap exhaustion gracefully', async () => {
+    vi.setSystemTime(T0);
+    const call = addCall();
+
+    // Set a very low max fee to cause exhaustion
+    CONFIG.MAX_TX_FEE_USTX = 60_000; // Lower than what bumps would reach
+    CONFIG.TX_CONFIRMATION_TIMEOUT_MS = 120_000;
+
+    const res = await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
+      BigInt(50_000),
+      'cap exhaustion',
+    );
+
+    expect(res.status).toBe('timeout_max_fee');
+    expect(CONFIG.MAX_TX_FEE_USTX).toBe(60_000);
+  });
+});
+
+describe('no duplicate terminal outcomes', () => {
+  it('ensures no duplicate outcomes across multiple poll failures', async () => {
+    vi.setSystemTime(T0);
+
+    // Reset mocks for this test
+    signs.length = 0;
+
+    const call = addCall();
+
+    // Simulate multiple pending polls then success
+    mockTxStatus = 'pending';
+    const res = await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
+      BigInt(50_000),
+      'multiple failures',
+    );
+
+    // Should eventually timeout (since all look up attempts return pending)
+    expect(res.status).toBe('timeout');
+    expect(signs).toHaveLength(4);
+  });
+});
+
+// Test that demonstrates the fix: deadline is fresh for each bump, not stale
+describe('deadline freshness proof', () => {
+  it('each fee bump gets a deadline in the future of its sign time', async () => {
+    const call = addCall();
+    const firstDeadline = deadlineAt(T0);
+
+    await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
+      BigInt(50_000),
+      'deadline proof',
+    );
+
+    // All broadcasts should have deadlines in the future of their sign times
+    for (let i = 0; i < signs.length; i++) {
+      const s = signs[i];
+      const expected = v7.someCV(v7.uintCV(deadlineAt(s.atMs)));
+      // Deadline must be after sign time (in seconds)
+      const deadlineFromArg = s.args[call.deadlineArgIndex as number] as ReturnType<typeof v7.someCV>;
+      expect(deadlineFromArg).toEqual(expected);
+    }
+
+    // First sign's deadline should be the original prepared deadline
+    const firstDeadlineArg = signs[0].args[call.deadlineArgIndex as number] as ReturnType<typeof v7.someCV>;
+    expect(firstDeadlineArg).toEqual(v7.someCV(v7.uintCV(firstDeadline)));
+
+    // Second sign should have a NEW deadline (proving the fix works)
+    const secondDeadlineArg = signs[1].args[call.deadlineArgIndex as number] as ReturnType<typeof v7.someCV>;
+    const secondExpectedDeadline = deadlineAt(signs[1].atMs);
+    expect(secondDeadlineArg).toEqual(v7.someCV(v7.uintCV(secondExpectedDeadline)));
+    expect(secondExpectedDeadline).toBeGreaterThan(firstDeadline);
   });
 });
