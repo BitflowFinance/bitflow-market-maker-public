@@ -1,12 +1,24 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CONFIG } from '../src/config';
+import { logWarn } from '../src/logger';
 import {
   computeImbalanceBps,
   driftBps,
   isBreakerTripped,
   nextBreakerCount,
+  runTick,
   strategyHaltAction,
   wouldParkOffActive,
 } from '../src/mm';
+
+vi.mock('../src/logger', () => ({
+  logInfo: vi.fn(),
+  logWarn: vi.fn(),
+  logError: vi.fn(),
+  logDebug: vi.fn(),
+}));
+
+const mockedLogWarn = vi.mocked(logWarn);
 
 describe('driftBps', () => {
   it('measures absolute drift from peg in bps', () => {
@@ -98,5 +110,28 @@ describe('strategyHaltAction', () => {
   it('leaves liquidity in place otherwise', () => {
     expect(strategyHaltAction(false, true)).toBe('frozen, liquidity left in place');
     expect(strategyHaltAction(true, false)).toBe('frozen, liquidity left in place');
+  });
+});
+
+describe('runTick with POOL_ID unset', () => {
+  const saved = { ...CONFIG };
+
+  beforeEach(() => {
+    mockedLogWarn.mockClear();
+    Object.assign(CONFIG, { POOL_ID: '', POOL_PROFILE: 'sbtc', ENV_FILE: '/tmp/x/.env.sbtc' });
+  });
+
+  afterEach(() => {
+    Object.assign(CONFIG, saved);
+  });
+
+  it('ends no_data and tells the operator to copy the example env file', async () => {
+    const res = await runTick();
+    expect(res.decision).toBe('no_data');
+    expect(res.reason).toBe('pool_id_unset');
+    const warned = mockedLogWarn.mock.calls.map((c) => String(c[0])).join('\n');
+    expect(warned).toContain('POOL_ID unset');
+    expect(warned).toContain('/tmp/x/.env.sbtc.example');
+    expect(warned).toContain('copy');
   });
 });
