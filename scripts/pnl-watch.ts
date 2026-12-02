@@ -34,7 +34,9 @@ const flag = (name: string): string | undefined => {
 };
 const has = (name: string): boolean => args.includes(name);
 
-const pool = flag('--pool');
+// Match the bot's --pool=<profile> form rather than silently reading sBTC.
+const pool =
+  args.find((a) => a.startsWith('--pool='))?.slice('--pool='.length) || flag('--pool');
 const file =
   args.find((a, i) => !a.startsWith('--') && args[i - 1]?.startsWith('--') !== true) ||
   (pool ? `data/metrics.${pool}.jsonl` : 'data/metrics.sbtc.jsonl');

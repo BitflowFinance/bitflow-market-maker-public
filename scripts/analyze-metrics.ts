@@ -35,7 +35,10 @@ const args = process.argv.slice(2);
 const topIdx = args.indexOf('--top');
 const top = topIdx >= 0 ? Math.max(1, Number(args[topIdx + 1]) || 3) : 3;
 const poolIdx = args.indexOf('--pool');
-const pool = poolIdx >= 0 ? args[poolIdx + 1] : undefined;
+// Match the bot's --pool=<profile> form rather than silently reading sBTC.
+const pool =
+  args.find((a) => a.startsWith('--pool='))?.slice('--pool='.length) ||
+  (poolIdx >= 0 ? args[poolIdx + 1] : undefined);
 const file =
   args.find(
     (a, i) =>
