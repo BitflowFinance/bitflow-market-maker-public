@@ -258,7 +258,12 @@ export const runTick = async (): Promise<TickResult> => {
   logInfo(`[${TAG}] tick_start id=${tickId} mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID}"`);
 
   if (!CONFIG.POOL_ID) {
-    logWarn(`[${TAG}] POOL_ID unset; nothing to do`);
+    // A first run without a pair env file used to end here with no hint about
+    // what to do next. Point at the copy step instead of leaving a bare
+    // "nothing to do": the example file ships next to the env file.
+    logWarn(
+      `[${TAG}] POOL_ID unset; nothing to do — copy ${CONFIG.ENV_FILE}.example to ${CONFIG.ENV_FILE} and set POOL_ID (see README "Quick start")`,
+    );
     const result = emptyResult(tickId, startMs, 'no_data', 'pool_id_unset');
     logInfo(`[${TAG}] tick_end id=${tickId} decision="no_data" duration="${result.durationSeconds}s"`);
     return result;
