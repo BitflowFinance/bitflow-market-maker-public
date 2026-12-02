@@ -98,11 +98,20 @@ export const callReadOnly = async (
   });
 
   return retry(async () => {
-    const res = await network.fetchFn(url, {
-      method: 'POST',
-      body,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    let res: Response;
+    try {
+      res = await network.fetchFn(url, {
+        method: 'POST',
+        body,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    } catch (err) {
+      // Same treatment as fetchJson: a transport failure (TLS, DNS, refused,
+      // timeout) must name the host and the hidden cause. Without this, a
+      // stalled balance/supply read surfaces as a bare "fetch failed" and the
+      // operator cannot tell their own network from a node outage.
+      throw describeFetchError(err, url);
+    }
     if (!res.ok) {
       const msg = await res.text().catch(() => '');
       throw new Error(`read-only ${name}.${functionName} failed (${res.status}): ${msg}`);
