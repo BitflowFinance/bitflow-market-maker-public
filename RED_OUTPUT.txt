@@ -1,0 +1,188 @@
+
+ RUN  v4.1.12 /home/z/my-project/first_bucket/aibtc/bmm_red
+
+stdout | test/feeBumpVerification.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1796213044000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1796213227000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v race replace-by-fee resubmit failed error=\"ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1796212800000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1796212922000,"pid":2206,"hostname":"bj-qingyan-claw-v9","msg":"[wallet] v still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ ❯ test/feeBumpVerification.test.ts (11 tests | 5 failed) 99ms
+     × add-liquidity: original + 3 bumps, fresh deadline per sign, frozen nonce/args/post-conditions 26ms
+     × swap: original + 3 bumps through submitWithConfirmation, fresh v6 deadline per sign 11ms
+     × small withdrawal: original + 3 bumps, fresh deadline; Equal-DLP and Gte-inflow PCs frozen 9ms
+     × large withdrawal (8 bins, full position): same guarantees hold per bump 12ms
+     ✓ fee-cap exhaustion before any bump: timeout_max_fee with a single signature 5ms
+     × MODELED: bump lands against drifted pool -> post-condition abort, bumped fee paid 8ms
+     ✓ MODELED: same drift stays inside the cushion for a small withdrawal -> the bump can confirm 4ms
+     ✓ wall/chain clock skew > TTL re-arms the original failure with fresh deadlines 8ms
+     ✓ status-lookup outage reads as pending: the ladder keeps climbing on an unconfirmed tx 7ms
+     ✓ original confirms while a bump is in flight: resubmit conflict, recheck reports success once 4ms
+     ✓ zero duplicate terminal outcomes: resolution stops the ladder at the first terminal tx 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/feeBumpVerification.test.ts > every signature gets a fresh deadline; everything else stays frozen > add-liquidity: original + 3 bumps, fresh deadline per sign, frozen nonce/args/post-conditions
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1796212920n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/feeBumpVerification.test.ts:195:55
+    193|     for (const s of signs) {
+    194|       expect(s.nonce).toBe(signs[0].nonce);
+    195|       expect(s.args[call.deadlineArgIndex as number]).toEqual(v7.someC…
+       |                                                       ^
+    196|     }
+    197|     const frozen = (s: (typeof signs)[number]) => s.args.slice(0, call…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test/feeBumpVerification.test.ts > every signature gets a fresh deadline; everything else stays frozen > swap: original + 3 bumps through submitWithConfirmation, fresh v6 deadline per sign
+AssertionError: expected undefined to deeply equal { type: 10, …(1) }
+
+- Expected:
+{
+  "type": 10,
+  "value": {
+    "type": 1,
+    "value": 1796212920n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/feeBumpVerification.test.ts:213:27
+    211|     const idx = call.deadlineArgIndex as number;
+    212|     for (const s of signs) {
+    213|       expect(s.args[idx]).toEqual(v6.someCV(v6.uintCV(deadlineAt(s.atM…
+       |                           ^
+    214|       expect(s.nonce).toBe(9);
+    215|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test/feeBumpVerification.test.ts > every signature gets a fresh deadline; everything else stays frozen > small withdrawal: original + 3 bumps, fresh deadline; Equal-DLP and Gte-inflow PCs frozen
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1796212920n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/feeBumpVerification.test.ts:225:55
+    223|     expect(signs).toHaveLength(4);
+    224|     for (const s of signs) {
+    225|       expect(s.args[call.deadlineArgIndex as number]).toEqual(v7.someC…
+       |                                                       ^
+    226|       expect(s.postConditions).toEqual(signs[0].postConditions);
+    227|       expect(s.nonce).toBe(signs[0].nonce);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test/feeBumpVerification.test.ts > every signature gets a fresh deadline; everything else stays frozen > large withdrawal (8 bins, full position): same guarantees hold per bump
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1796212920n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/feeBumpVerification.test.ts:239:55
+    237|     expect(signs).toHaveLength(4);
+    238|     for (const s of signs) {
+    239|       expect(s.args[call.deadlineArgIndex as number]).toEqual(v7.someC…
+       |                                                       ^
+    240|     }
+    241|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test/feeBumpVerification.test.ts > red paths: recurrence channels the fix does not close > MODELED: bump lands against drifted pool -> post-condition abort, bumped fee paid
+AssertionError: expected undefined to deeply equal { type: 'some', value: { …(2) } }
+
+- Expected:
+{
+  "type": "some",
+  "value": {
+    "type": "uint",
+    "value": 1796213347n,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ test/feeBumpVerification.test.ts:280:56
+    278|     // cushion) can no longer hold at the landing block.
+    279|     const last = signs[signs.length - 1];
+    280|     expect(last.args[call.deadlineArgIndex as number]).toEqual(v7.some…
+       |                                                        ^
+    281|     expect(drift).toBeLessThan(0.99);
+    282|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  17:07:20
+   Duration  742ms (transform 324ms, setup 0ms, import 471ms, tests 99ms, environment 0ms)
+
