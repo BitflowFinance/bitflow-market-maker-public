@@ -39,6 +39,27 @@ const input = (over: Partial<StrategyInput> = {}): StrategyInput => ({
 });
 
 describe('curve strategy', () => {
+  it.each([
+    { decimals: 8, raw: 601.983253, reference: 60338, whole: '60198.325300', drift: 23 },
+    { decimals: 6, raw: 0.267289, reference: 0.268442, whole: '0.267289', drift: 43 },
+  ])('prints comparable prices for a $decimals-decimal base', ({ decimals, raw, reference, whole, drift }) => {
+    const previous = CONFIG.BASE_DECIMALS;
+    CONFIG.BASE_DECIMALS = decimals;
+    try {
+      const d = curve.decide(input({
+        activeBinPrice: raw,
+        reading: reading({ reference: { price: reference, ageMs: 0 } }),
+      }));
+      const diagnostic = d.logs.find((entry) => entry.msg.startsWith('ref price='))?.msg;
+      expect(diagnostic).toContain(`price=${reference.toFixed(6)} ${CONFIG.COINGECKO_VS_CURRENCY}/${CONFIG.BASE_ASSET_NAME}`);
+      expect(diagnostic).toContain(`pool_price=${whole} ${CONFIG.QUOTE_ASSET_NAME}/${CONFIG.BASE_ASSET_NAME}`);
+      expect(diagnostic).toContain(`active_price=${raw.toFixed(6)}`);
+      expect(d.pegDriftBps).toBe(drift);
+    } finally {
+      CONFIG.BASE_DECIMALS = previous;
+    }
+  });
+
   it('deploys a shaped curve when nothing is deployed', () => {
     const d = curve.decide(input({ ownedBinIds: [] }));
     expect(d.decision).toBe('rebalance');

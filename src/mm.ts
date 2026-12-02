@@ -1,5 +1,5 @@
 import { existsSync } from 'fs';
-import { CONFIG } from './config';
+import { CONFIG, formatPoolPrice } from './config';
 import { logInfo, logWarn } from './logger';
 import { checkEngineTip, getPoolSnapshot, PoolSnapshot, TipCheck } from './bitflow';
 import { RebalancePlan, executePlan, logPlan } from './plan';
@@ -325,7 +325,8 @@ export const runTick = async (): Promise<TickResult> => {
   const qFmt = (v: bigint): string => microToString(v, CONFIG.QUOTE_DECIMALS);
   const bFmt = (v: bigint): string => microToString(v, CONFIG.BASE_DECIMALS);
   logInfo(
-    `[${TAG}] active_bin id=${snapshot.activeBinId} bin_step=${snapshot.binStep} ${qLabel}=${qFmt(quote)} ${bLabel}=${bFmt(base)} active_bin_price=${snapshot.activeBinPrice.toFixed(6)}`,
+    `[${TAG}] active_bin id=${snapshot.activeBinId} bin_step=${snapshot.binStep} ${qLabel}=${qFmt(quote)} ${bLabel}=${bFmt(base)} ` +
+      `pool_price=${formatPoolPrice(snapshot.activeBinPrice)} router_units(active_bin_price=${snapshot.activeBinPrice.toFixed(6)})`,
   );
   logInfo(
     `[${TAG}] wallet ${qLabel}=${qFmt(walletQuote)} ${bLabel}=${bFmt(walletBase)} owned_bins=${snapshot.ownedBinCount}`,

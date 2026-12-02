@@ -304,6 +304,12 @@ export const CONFIG: AppConfig = {
   LOG_LEVEL: process.env.LOG_LEVEL || 'info',
 };
 
+// Convert quote atomic units per base atomic unit to a whole-token price.
+export const formatPoolPrice = (raw: number): string => {
+  const whole = raw * Math.pow(10, CONFIG.BASE_DECIMALS - CONFIG.QUOTE_DECIMALS);
+  return `${whole.toFixed(6)} ${CONFIG.QUOTE_ASSET_NAME}/${CONFIG.BASE_ASSET_NAME}`;
+};
+
 export interface BffTokenMeta {
   contract_address: string;
   asset_name: string;
