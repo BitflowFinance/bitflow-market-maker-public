@@ -6,7 +6,7 @@ import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } fro
 import { withdrawLiquidity } from '../src/primitives';
 import { prepareSwap } from '../src/swap';
 import { SubmitResult, signAndBroadcast, submitWithConfirmation } from '../src/wallet';
-import { SignedTx, chain, deadlineOf, mineAtFeeRate, mineHeadAt, mineSignature } from './helpers/simChain';
+import { SignedTx, chain, deadlineError, deadlineOf, mineAtFeeRate, mineHeadAt, mineSignature } from './helpers/simChain';
 import { logLines } from './helpers/simLogger';
 
 // Fee-bump verification for PR #14 (fresh router deadline on every sign).
@@ -119,7 +119,15 @@ const CAP = 150_000;
 // 0.05 -> 0.075 -> 0.1125 -> 0.15 STX, the ladder in the PR #14 report.
 const LADDER = [50_000, 75_000, 112_500, 150_000].map(BigInt);
 
-type Kind = 'add' | 'swap' | 'withdraw-small' | 'withdraw-large';
+type Kind = 'add' | 'swap' | 'swap-quote' | 'withdraw-small' | 'withdraw-large';
+
+// The four operations the bounty names; every edge case below runs on each.
+const KINDS: [string, Kind][] = [
+  ['add-liquidity', 'add'],
+  ['swap', 'swap'],
+  ['small withdrawal', 'withdraw-small'],
+  ['large withdrawal', 'withdraw-large'],
+];
 
 interface Prepared {
   call: { contract: string; functionName: string; functionArgs: unknown[]; postConditions: unknown[]; postConditionMode: unknown };
@@ -129,8 +137,11 @@ interface Prepared {
 const ctx = (fee: bigint) => ({ address: SIGNER, nonce: NONCE, fee });
 
 const prepare = async (kind: Kind): Promise<Prepared> => {
-  if (kind === 'swap') {
-    const p = await prepareSwap({ poolId: POOL_ID, signer: SIGNER, sell: 'base', amountIn: BigInt(100_000) });
+  if (kind === 'swap' || kind === 'swap-quote') {
+    const p =
+      kind === 'swap'
+        ? await prepareSwap({ poolId: POOL_ID, signer: SIGNER, sell: 'base', amountIn: BigInt(100_000) })
+        : await prepareSwap({ poolId: POOL_ID, signer: SIGNER, sell: 'quote', amountIn: BigInt(95_000_000) });
     return { call: p.call, submit: (fee) => signAndBroadcast(p.call, ctx(fee)) };
   }
   const p =
@@ -259,7 +270,8 @@ describe('original + 3 fee bumps, last bump mined inside its own window', () => 
   // signature reuses the prepare-time deadline, which passed before bump 1.
   it.each<[string, Kind]>([
     ['add-liquidity', 'add'],
-    ['swap', 'swap'],
+    ['swap (sBTC -> USDCx, swap-x-for-y)', 'swap'],
+    ['swap (USDCx -> sBTC, swap-y-for-x)', 'swap-quote'],
     ['small withdrawal (1 bin, 25%)', 'withdraw-small'],
     ['large withdrawal (31 bins, 100%)', 'withdraw-large'],
   ])('%s', async (_label, kind) => {
@@ -289,30 +301,33 @@ describe('original + 3 fee bumps, last bump mined inside its own window', () => 
 });
 
 describe('original confirms while a bump is in flight', () => {
-  it('original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once', async () => {
+  it.each(KINDS)('%s: original mined inside its window but indexed late: bump 1 is rejected (BadNonce) and the original is reported once', async (_label, kind) => {
     // Block at sign+118 s (deadline sign+120 s), visible to the status API 5 s later.
     chain.rules.push(mineSignature(0, 118_000, { visibleAfterMs: 5_000 }));
-    const { res, call } = await drive('swap');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     expect(chain.rejectedBroadcasts).toEqual([{ index: 1, atMs: chain.signatures[1].atMs, reason: 'BadNonce' }]);
     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 1, txId: chain.signatures[0].txid });
+    // GAP: res.fee is bump 1's fee, which was never accepted; the mined original paid the base fee.
+    expect(chain.mined?.tx.fee).toBe(LADDER[0]);
+    expect(res.fee).toBe(LADDER[1]);
     expectTermsUnchanged(call, 2);
     expectSingleOutcome(res);
   });
 
-  it('bump 1 accepted, then the original is mined anyway: one outcome, and it is u5009 because TTL == confirmation window', async () => {
+  it.each(KINDS)('%s: bump 1 accepted, then the original is mined anyway: one outcome, and it aborts because TTL == confirmation window', async (_label, kind) => {
     // A miner that already had the original includes it 5 s after bump 1 went
     // out. The kit only bumps once the original's whole window has passed, so
     // with TX_DEADLINE_SECONDS == TX_CONFIRMATION_TIMEOUT_MS that original is
-    // already past its deadline: it can only abort. See FINDINGS.md (gap 1).
+    // already past its deadline: it can only abort. See test-evidence/FINDINGS.md (gap 1).
     chain.rules.push(mineSignature(0, WINDOW_MS + 5_000, { force: true }));
-    const { res, call } = await drive('add');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     expect(chain.signatures[1].txid).toBeDefined();
     expect(chain.mined?.tx.index).toBe(0);
-    expect(chain.mined?.result).toBe('(err u5009)');
+    expect(chain.mined?.result).toBe(deadlineError(call.contract));
     expect(res).toMatchObject({ ok: false, status: 'abort_by_response', bumps: 1, txId: chain.signatures[0].txid });
     expectTermsUnchanged(call, 2);
     expectSingleOutcome(res);
@@ -320,10 +335,10 @@ describe('original confirms while a bump is in flight', () => {
 });
 
 describe('status lookup failure', () => {
-  it('lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover', async () => {
+  it.each(KINDS)('%s: lookups fail for the whole first window; bump 1 is fresh and its confirmation is seen once lookups recover', async (_label, kind) => {
     chain.lookupFails = (now) => now < T0 + PREFLIGHT_MS + WINDOW_MS;
     chain.rules.push(mineSignature(1, 20_000));
-    const { res, call } = await drive('withdraw-small');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     expect(chain.failedLookups).toBe(WINDOW_MS / POLL_MS);
@@ -332,12 +347,12 @@ describe('status lookup failure', () => {
     expectSingleOutcome(res);
   });
 
-  it('GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx', async () => {
-    // Characterises current behaviour (see FINDINGS.md, gap 3): one outcome is
+  it.each(KINDS)('%s: GAP: original confirms while lookups are down; bump 1 is rejected and the kit reports rbf_resubmit_failed for a confirmed tx', async (_label, kind) => {
+    // Characterises current behaviour (see test-evidence/FINDINGS.md, gap 3): one outcome is
     // reported, but it says "failed" while the chain says success.
     chain.lookupFails = (now) => now >= T0 + PREFLIGHT_MS + 100_000 && now < T0 + PREFLIGHT_MS + 200_000;
     chain.rules.push(mineSignature(0, 110_000));
-    const { res, call } = await drive('swap');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     expect(chain.mined?.tx.index).toBe(0);
@@ -350,10 +365,10 @@ describe('status lookup failure', () => {
 });
 
 describe('clock skew between wall time and chain time', () => {
-  it('chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands', async () => {
+  it.each(KINDS)('%s: chain clock 45 s ahead of the local clock: bump 3 mined 60 s after signing still lands', async (_label, kind) => {
     chain.skewMs = 45_000;
     chain.rules.push(mineSignature(3, 60_000));
-    const { res, call } = await drive('add');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     expect.soft(chain.mined?.result).toBe('(ok true)');
@@ -362,10 +377,10 @@ describe('clock skew between wall time and chain time', () => {
     expectSingleOutcome(res);
   });
 
-  it('chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands', async () => {
+  it.each(KINDS)('%s: chain clock 60 s behind the local clock: bump 2 mined 100 s after signing lands', async (_label, kind) => {
     chain.skewMs = -60_000;
     chain.rules.push(mineSignature(2, 100_000));
-    const { res, call } = await drive('withdraw-large');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     expect.soft(chain.mined?.result).toBe('(ok true)');
@@ -374,17 +389,17 @@ describe('clock skew between wall time and chain time', () => {
     expectSingleOutcome(res);
   });
 
-  it('GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix', async () => {
-    // The deadline is stamped from the local wall clock only (see FINDINGS.md, gap 2).
+  it.each(KINDS)('%s: GAP: local clock slower than chain time by more than the TTL: every signature is born expired, even on the fix', async (_label, kind) => {
+    // The deadline is stamped from the local wall clock only (see test-evidence/FINDINGS.md, gap 2).
     chain.skewMs = 150_000;
     chain.rules.push(mineSignature(3, 10_000));
-    const { res, call } = await drive('swap');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     for (const s of chain.signatures) {
       expect(deadlineOf(s.functionArgs)).toBeLessThan(chain.chainTimeS(s.atMs));
     }
-    expect(chain.mined?.result).toBe('(err u2012)'); // swap router's ERR_DEADLINE_PASSED
+    expect(chain.mined?.result).toBe(deadlineError(call.contract)); // the router's ERR_DEADLINE_PASSED
     expect(res).toMatchObject({ ok: false, status: 'abort_by_response', bumps: 3 });
     expectTermsUnchanged(call, 4);
     expectSingleOutcome(res);
@@ -392,27 +407,27 @@ describe('clock skew between wall time and chain time', () => {
 });
 
 describe('fee cap exhaustion', () => {
-  it('cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching', async () => {
+  it.each(KINDS)('%s: cap reached on bump 3 and nothing confirms: one timeout, no fifth signature; the left-over tx expires as the kit stops watching', async (_label, kind) => {
     // The market clears 1 s after the kit gives up and the last bump is mined.
     chain.rules.push(mineHeadAt(() => (chain.signatures[3] ? chain.signatures[3].atMs + WINDOW_MS + 1_000 : undefined)));
-    const { res, call } = await drive('withdraw-large');
+    const { res, call } = await drive(kind);
 
     expectFreshDeadlines();
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(CAP) });
     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
     expectTermsUnchanged(call, 4);
     expectSingleOutcome(res);
-    // Gap 1 in FINDINGS.md: the last bump's deadline is the moment the kit stops
+    // Gap 1 in test-evidence/FINDINGS.md: the last bump's deadline is the moment the kit stops
     // polling it, so if it is mined later it is mined as u5009 at the capped fee.
     const last = chain.signatures[3];
     const windowEndS = (last.atMs + WINDOW_MS) / 1000;
     expect((deadlineOf(last.functionArgs) as number) - windowEndS).toBeLessThanOrEqual(0);
     expect(chain.mined?.tx.index).toBe(3);
-    expect(chain.mined?.result).toBe('(err u5009)');
+    expect(chain.mined?.result).toBe(deadlineError(call.contract));
   });
 
-  it('cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature', async () => {
-    const { res, call } = await drive('add', BigInt(100_000));
+  it.each(KINDS)('%s: cap reached early (base 0.1 STX, cap 0.15 STX): 0.1 -> 0.15, then timeout_max_fee without a third signature', async (_label, kind) => {
+    const { res, call } = await drive(kind, BigInt(100_000));
 
     expectFreshDeadlines();
     expect(res).toMatchObject({ ok: false, status: 'timeout_max_fee', bumps: 1, fee: BigInt(CAP) });
@@ -421,8 +436,8 @@ describe('fee cap exhaustion', () => {
     expectSingleOutcome(res);
   });
 
-  it('base fee above the cap: clamped to the cap, signed once, timeout_max_fee', async () => {
-    const { res, call } = await drive('swap', BigInt(400_000));
+  it.each(KINDS)('%s: base fee above the cap: clamped to the cap, signed once, timeout_max_fee', async (_label, kind) => {
+    const { res, call } = await drive(kind, BigInt(400_000));
 
     expectFreshDeadlines();
     expect(res).toMatchObject({ ok: false, status: 'timeout_max_fee', bumps: 0, fee: BigInt(CAP) });
