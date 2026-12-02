@@ -1,10 +1,10 @@
 import { existsSync } from 'fs';
-import { CONFIG } from './config';
+import { CONFIG, ENV_FILE_EXISTS, envRemediation } from './config';
 import { logInfo, logWarn } from './logger';
 import { checkEngineTip, getPoolSnapshot, PoolSnapshot, TipCheck } from './bitflow';
 import { RebalancePlan, executePlan, logPlan } from './plan';
 import { withdrawLiquidity } from './primitives';
-import { microToString } from './stacks';
+import { humanPrice, microToString } from './stacks';
 import { getAccountBalances, preflight } from './wallet';
 import { Decision, computeImbalanceBps, driftBps } from './strategy/strategy';
 import { resolvePlugins } from './registry';
@@ -258,7 +258,10 @@ export const runTick = async (): Promise<TickResult> => {
   logInfo(`[${TAG}] tick_start id=${tickId} mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID}"`);
 
   if (!CONFIG.POOL_ID) {
-    logWarn(`[${TAG}] POOL_ID unset; nothing to do`);
+    const hint = envRemediation(CONFIG.ENV_FILE, CONFIG.POOL_PROFILE, ENV_FILE_EXISTS);
+    logWarn(
+      `[${TAG}] POOL_ID unset; nothing to do${hint ? ` — ${hint}` : ` — set POOL_ID in ${CONFIG.ENV_FILE}`}`,
+    );
     const result = emptyResult(tickId, startMs, 'no_data', 'pool_id_unset');
     logInfo(`[${TAG}] tick_end id=${tickId} decision="no_data" duration="${result.durationSeconds}s"`);
     return result;
@@ -325,11 +328,17 @@ export const runTick = async (): Promise<TickResult> => {
   const qFmt = (v: bigint): string => microToString(v, CONFIG.QUOTE_DECIMALS);
   const bFmt = (v: bigint): string => microToString(v, CONFIG.BASE_DECIMALS);
   logInfo(
-    `[${TAG}] active_bin id=${snapshot.activeBinId} bin_step=${snapshot.binStep} ${qLabel}=${qFmt(quote)} ${bLabel}=${bFmt(base)} active_bin_price=${snapshot.activeBinPrice.toFixed(6)}`,
+    `[${TAG}] active_bin id=${snapshot.activeBinId} bin_step=${snapshot.binStep} ${qLabel}=${qFmt(quote)} ${bLabel}=${bFmt(base)} active_bin_price=${humanPrice(snapshot.activeBinPrice, CONFIG.BASE_DECIMALS, CONFIG.QUOTE_DECIMALS).toFixed(6)} price_units="${qLabel} per ${bLabel}" price_micro_ratio=${snapshot.activeBinPrice.toFixed(6)}`,
   );
   logInfo(
     `[${TAG}] wallet ${qLabel}=${qFmt(walletQuote)} ${bLabel}=${bFmt(walletBase)} owned_bins=${snapshot.ownedBinCount}`,
   );
+  if (!CONFIG.SIGNER_ADDRESS) {
+    logInfo(
+      `[${TAG}] no SIGNER_ADDRESS set: wallet balances assumed empty and the plan is illustrative; ` +
+        `set SIGNER_ADDRESS in ${CONFIG.ENV_FILE} to read a real wallet (dry-run needs no key)`,
+    );
+  }
 
   // Both are "conditions aren't right to trade", not failures: hold the tick
   // rather than counting an API error, and let a later tick pick it up.

@@ -1,4 +1,5 @@
 import path from 'path';
+import { existsSync } from 'fs';
 import { config as dotenvConfig } from 'dotenv';
 
 // One process per pool, each with its own wallet/env file. The env file is
@@ -30,6 +31,21 @@ const resolveEnvFile = (): string => {
 
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
+
+// A missing env file is the most common first-run stumble: dotenv loads
+// nothing, POOL_ID stays unset, and the tick idles as no_data with no hint
+// at the one command that fixes it. Surface the remediation instead.
+export const ENV_FILE_EXISTS = existsSync(ENV_FILE);
+
+export const envRemediation = (envFile: string, profile: string, exists: boolean): string | null => {
+  if (exists) return null;
+  const example = profile ? `.env.${profile}.example` : '.env.example';
+  const target = profile ? `.env.${profile}` : '.env';
+  return (
+    `env file not found: ${envFile} — create it with: cp ${example} ${target} ` +
+    '(a dry-run tick needs no wallet or key)'
+  );
+};
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
