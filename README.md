@@ -144,7 +144,7 @@ What you need before `npm install`. Facts only; how much to fund is your decisio
 
    Whichever route you use, verify the contract address of the token you receive matches the contract address of the token in the pair file (`BASE_TOKEN_CONTRACT` / `QUOTE_TOKEN_CONTRACT`).
 
-No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay blank too; the bot then uses the public Hiro API, which is rate limited. Set your own node or a paid endpoint if you see `429` errors in the log.
+No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay blank too; the bot then uses the public Hiro API, which is rate limited. Set your own node or a paid endpoint if you see `429` errors in the log. The reference price comes from CoinGecko's keyless API, which also answers `429` after about ten ticks in a few minutes; the tick then freezes with `coingecko 429` in the reason. Wait a minute, or set `COINGECKO_API_KEY` (a free demo key also needs `COINGECKO_BASE_URL=https://api.coingecko.com/api/v3`).
 
 **Network access.** The bot makes outbound HTTPS calls to these hosts, so a VPN, corporate proxy, firewall or web filter must let them through:
 
@@ -245,7 +245,7 @@ Tick every box. Any `no` means do not go live yet.
 
 ```
 [ ] npm test and npm run build pass
-[ ] Dry-run tick clean: npm run tick -- --pool sbtc ends with decision="hold" or
+[ ] Dry-run tick clean: npm run tick -- --pool sbtc exits 0 and ends with decision="hold" or
     "rebalance" plus "dry_run: plan logged", not "frozen" or an error
 [ ] The tick's `wallet` line shows both tokens and the `active_bin` line shows a price
 [ ] The tick's `ref price` line shows d_bps below DIVERGENCE_WARN_BPS
