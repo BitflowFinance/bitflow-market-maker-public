@@ -1,5 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { createCoingeckoFeed, realizedVolatility, ReferenceQuote } from '../src/feeds/coingeckoFeed';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  createCoingeckoFeed,
+  httpFetchQuote,
+  realizedVolatility,
+  ReferenceQuote,
+} from '../src/feeds/coingeckoFeed';
 
 describe('realizedVolatility', () => {
   it('is 0 with too few samples', () => {
@@ -102,5 +107,28 @@ describe('coingeckoFeed caching + reading', () => {
     const h = makeFeed([{ reference: 60000 }]);
     const r = await h.feed.read();
     expect(r.peg).toBeUndefined();
+  });
+});
+
+describe('httpFetchQuote timeout', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('names the timeout and the env knob when the request is aborted', async () => {
+    // A fetch that only settles when the caller's signal aborts it, the way a
+    // slow network host behaves against the feed's timeout budget.
+    const hangingFetch = ((_url: unknown, init?: { signal?: AbortSignal }) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => {
+          const err = new Error('This operation was aborted');
+          err.name = 'AbortError';
+          reject(err);
+        });
+      })) as unknown as typeof fetch;
+    vi.stubGlobal('fetch', hangingFetch);
+
+    await expect(httpFetchQuote('bitcoin', undefined, 20)).rejects.toThrow(/timed out after 20ms/);
+    await expect(httpFetchQuote('bitcoin', undefined, 20)).rejects.toThrow(/REFERENCE_FEED_TIMEOUT_MS/);
   });
 });

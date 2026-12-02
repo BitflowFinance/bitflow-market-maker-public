@@ -44,7 +44,11 @@ export interface CoingeckoFeedOptions {
   fetchQuote?: () => Promise<ReferenceQuote>;
 }
 
-const httpFetchQuote = async (referenceId: string, pegId?: string): Promise<ReferenceQuote> => {
+export const httpFetchQuote = async (
+  referenceId: string,
+  pegId?: string,
+  timeoutMs: number = CONFIG.REFERENCE_FEED_TIMEOUT_MS,
+): Promise<ReferenceQuote> => {
   if (!referenceId) throw new Error('COINGECKO_REFERENCE_ID not set');
   const vs = CONFIG.COINGECKO_VS_CURRENCY;
   const ids = pegId ? `${referenceId},${pegId}` : referenceId;
@@ -61,10 +65,20 @@ const httpFetchQuote = async (referenceId: string, pegId?: string): Promise<Refe
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), CONFIG.REFERENCE_FEED_TIMEOUT_MS);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   let res: Response;
   try {
     res = await fetch(url, { headers, signal: controller.signal });
+  } catch (err) {
+    // Name the budget and the knob on a timeout: the raw AbortError message
+    // ("This operation was aborted") leaves a slow-network user staring at a
+    // frozen tick with no idea which setting would have prevented it.
+    if ((err as Error).name === 'AbortError') {
+      throw new Error(
+        `coingecko request timed out after ${timeoutMs}ms; raise REFERENCE_FEED_TIMEOUT_MS if your network is slow`,
+      );
+    }
+    throw err;
   } finally {
     clearTimeout(timeoutId);
   }
