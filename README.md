@@ -170,6 +170,14 @@ Almost everything else has a mainnet-correct default in `src/config.ts`. The pai
 
 ## Running
 
+A fresh clone has only the `.example` env files. Copy the pair file once before
+the first tick, otherwise `POOL_ID` is unset and the bot does nothing:
+
+```bash
+cp .env.sbtc.example .env.sbtc    # sBTC / USDCx
+cp .env.stx.example  .env.stx     # STX / USDCx
+```
+
 ```bash
 npm run build
 npm run tick -- --pool sbtc    # single dry-run tick
