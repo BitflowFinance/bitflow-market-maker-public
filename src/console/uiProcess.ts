@@ -4,6 +4,7 @@ import { join } from 'path';
 
 const WATCHER_LIMIT_CODES = new Set(['EMFILE', 'ENOSPC']);
 const STDERR_CAP_BYTES = 8192;
+const STDERR_DRAIN_MS = 100;
 const DEFAULT_READY_TIMEOUT_MS = 30_000;
 const DEFAULT_POLL_INTERVAL_MS = 200;
 
@@ -64,8 +65,10 @@ export const buildViteEnv = (
 export interface ViteChildLike {
   stderr: NodeJS.ReadableStream | null;
   on(event: 'exit', listener: (code: number | null, signal: NodeJS.Signals | null) => void): this;
+  on(event: 'close', listener: (code: number | null, signal: NodeJS.Signals | null) => void): this;
   on(event: 'error', listener: (err: Error) => void): this;
   removeListener(event: 'exit', listener: (code: number | null, signal: NodeJS.Signals | null) => void): this;
+  removeListener(event: 'close', listener: (code: number | null, signal: NodeJS.Signals | null) => void): this;
   removeListener(event: 'error', listener: (err: Error) => void): this;
   kill(signal?: NodeJS.Signals): boolean;
 }
@@ -77,6 +80,7 @@ export interface StartViteOptions {
   baseEnv?: NodeJS.ProcessEnv;
   readyTimeoutMs?: number;
   pollIntervalMs?: number;
+  signal?: AbortSignal;
   onUnexpectedExit?: (code: number | null, signal: NodeJS.Signals | null) => void;
   watchFn?: WatchFn;
   spawnVite?: (args: string[], env: NodeJS.ProcessEnv) => ViteChildLike;
@@ -105,15 +109,15 @@ const defaultSpawnVite = (root: string) => (args: string[], env: NodeJS.ProcessE
     cwd: root,
     stdio: ['inherit', 'inherit', 'pipe'],
     env,
+    ...(process.platform === 'win32' ? { shell: true } : {}),
   });
-
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 const formatExit = (code: number | null, signal: NodeJS.Signals | null): string =>
   signal ? `signal ${signal}` : `exit code ${code ?? 'unknown'}`;
 
 interface AttemptResult {
   ready: boolean;
+  aborted: boolean;
   child: ViteChildLike;
   stderr: string;
   exitCode: number | null;
@@ -128,6 +132,7 @@ const attemptViteStart = async (
   opts: {
     readyTimeoutMs: number;
     pollIntervalMs: number;
+    signal?: AbortSignal;
     spawnVite: (args: string[], env: NodeJS.ProcessEnv) => ViteChildLike;
     probeUrl: (url: string) => Promise<boolean>;
     forwardStderr: (chunk: Buffer | string) => void;
@@ -136,51 +141,156 @@ const attemptViteStart = async (
   const child = opts.spawnVite(args, env);
   let stderr = '';
   let exited = false;
+  let closed = false;
+  let stderrEnded = !child.stderr;
+  let aborted = Boolean(opts.signal?.aborted);
   let exitCode: number | null = null;
   let exitSignal: NodeJS.Signals | null = null;
   let spawnError: Error | undefined;
 
-  if (child.stderr) {
-    child.stderr.on('data', (chunk: Buffer | string) => {
-      opts.forwardStderr(chunk);
-      const text = typeof chunk === 'string' ? chunk : chunk.toString('utf8');
-      if (stderr.length < STDERR_CAP_BYTES) {
-        stderr += text.slice(0, STDERR_CAP_BYTES - stderr.length);
+  let wakeWaiter: (() => void) | null = null;
+  const wake = (): void => {
+    const fn = wakeWaiter;
+    wakeWaiter = null;
+    fn?.();
+  };
+
+  let drainWaiter: (() => void) | null = null;
+  const notifyDrained = (): void => {
+    if (closed || stderrEnded) {
+      const fn = drainWaiter;
+      drainWaiter = null;
+      fn?.();
+    }
+  };
+
+  const waitPoll = (ms: number): Promise<void> =>
+    new Promise((resolve) => {
+      if (exited || aborted) {
+        resolve();
+        return;
       }
+      const timer = setTimeout(() => {
+        wakeWaiter = null;
+        resolve();
+      }, ms);
+      wakeWaiter = () => {
+        clearTimeout(timer);
+        resolve();
+      };
     });
+
+  const onStderrData = (chunk: Buffer | string): void => {
+    opts.forwardStderr(chunk);
+    const text = typeof chunk === 'string' ? chunk : chunk.toString('utf8');
+    if (stderr.length < STDERR_CAP_BYTES) {
+      stderr += text.slice(0, STDERR_CAP_BYTES - stderr.length);
+    }
+  };
+  const onStderrEnd = (): void => {
+    stderrEnded = true;
+    notifyDrained();
+  };
+
+  if (child.stderr) {
+    child.stderr.on('data', onStderrData);
+    child.stderr.on('end', onStderrEnd);
+    child.stderr.on('close', onStderrEnd);
   }
 
   const onExit = (code: number | null, signal: NodeJS.Signals | null): void => {
     exited = true;
     exitCode = code;
     exitSignal = signal;
+    wake();
+  };
+  const onClose = (code: number | null, signal: NodeJS.Signals | null): void => {
+    exited = true;
+    closed = true;
+    if (exitCode === null) exitCode = code;
+    if (exitSignal === null) exitSignal = signal;
+    wake();
+    notifyDrained();
   };
   const onError = (err: Error): void => {
     exited = true;
+    closed = true;
     spawnError = err;
+    wake();
+    notifyDrained();
+  };
+  const onAbort = (): void => {
+    aborted = true;
+    child.kill('SIGTERM');
+    wake();
   };
 
   child.on('exit', onExit);
+  child.on('close', onClose);
   child.on('error', onError);
+  opts.signal?.addEventListener('abort', onAbort, { once: true });
 
-  const deadline = Date.now() + opts.readyTimeoutMs;
-  while (!exited && Date.now() < deadline) {
-    if (await opts.probeUrl(readyUrl)) {
-      child.removeListener('exit', onExit);
-      child.removeListener('error', onError);
-      return { ready: true, child, stderr, exitCode, exitSignal };
-    }
-    if (exited) break;
-    await sleep(opts.pollIntervalMs);
+  if (aborted) {
+    child.kill('SIGTERM');
   }
 
-  child.removeListener('exit', onExit);
-  child.removeListener('error', onError);
+  const cleanupStartupListeners = (): void => {
+    child.removeListener('exit', onExit);
+    child.removeListener('close', onClose);
+    child.removeListener('error', onError);
+    opts.signal?.removeEventListener('abort', onAbort);
+    if (child.stderr) {
+      child.stderr.removeListener('end', onStderrEnd);
+      child.stderr.removeListener('close', onStderrEnd);
+    }
+  };
+
+  const deadline = Date.now() + opts.readyTimeoutMs;
+  while (!exited && !aborted && Date.now() < deadline) {
+    const ok = await opts.probeUrl(readyUrl);
+    if (ok && !exited && !aborted) {
+      cleanupStartupListeners();
+      return { ready: true, aborted: false, child, stderr, exitCode, exitSignal };
+    }
+    if (exited || aborted) break;
+    await waitPoll(opts.pollIntervalMs);
+  }
+
+  // On real ChildProcess instances, 'exit' can fire before buffered stderr chunks
+  // finish draining ('close' fires after stdio closes). Wait briefly so EMFILE /
+  // ENOSPC output written just before exit is captured for the polling retry.
+  if (exited && !aborted && !closed && !stderrEnded) {
+    await new Promise<void>((resolve) => {
+      const timer = setTimeout(() => {
+        drainWaiter = null;
+        resolve();
+      }, STDERR_DRAIN_MS);
+      drainWaiter = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+    });
+  }
+
+  cleanupStartupListeners();
+
+  if (aborted) {
+    return {
+      ready: false,
+      aborted: true,
+      child,
+      stderr,
+      exitCode,
+      exitSignal,
+      error: new Error('Local page startup aborted'),
+    };
+  }
 
   if (!exited) {
     child.kill('SIGTERM');
     return {
       ready: false,
+      aborted: false,
       child,
       stderr,
       exitCode: null,
@@ -189,7 +299,7 @@ const attemptViteStart = async (
     };
   }
 
-  return { ready: false, child, stderr, exitCode, exitSignal, error: spawnError };
+  return { ready: false, aborted: false, child, stderr, exitCode, exitSignal, error: spawnError };
 };
 
 // Launch the Vite UI dev server, fall back to polling if OS file watchers are
@@ -233,6 +343,7 @@ export const startVitePage = async (opts: StartViteOptions): Promise<VitePageHan
     attemptViteStart(args, buildViteEnv(baseEnv, opts.apiPort, polling), readyUrl, {
       readyTimeoutMs,
       pollIntervalMs,
+      signal: opts.signal,
       spawnVite,
       probeUrl,
       forwardStderr,
@@ -242,7 +353,13 @@ export const startVitePage = async (opts: StartViteOptions): Promise<VitePageHan
 
   // Even if the single-file probe succeeded, Vite opens additional watchers for
   // ui/src; retry once with polling if it hits EMFILE/ENOSPC mid-startup.
-  if (!attempt.ready && !usePolling && explicitPolling === undefined && isWatcherLimitOutput(attempt.stderr)) {
+  if (
+    !attempt.ready &&
+    !attempt.aborted &&
+    !usePolling &&
+    explicitPolling === undefined &&
+    isWatcherLimitOutput(attempt.stderr)
+  ) {
     usePolling = true;
     log('Local page hit the OS file-watcher limit; retrying with polling (CHOKIDAR_USEPOLLING=1).');
     attempt = await runAttempt(true);

@@ -21,6 +21,7 @@ const main = async (): Promise<void> => {
       const child = spawn('npm', ['install', '--prefix', 'ui', '--no-audit', '--no-fund'], {
         cwd: root,
         stdio: 'inherit',
+        ...(process.platform === 'win32' ? { shell: true } : {}),
       });
       child.on('error', reject);
       child.on('close', (status) => (status === 0 ? resolve() : reject(new Error(`ui install exited ${status}`))));
@@ -34,21 +35,29 @@ const main = async (): Promise<void> => {
   // Deposits are found and registered with the signers from here, so they go through even with the page closed.
   const bridgeTimer = setInterval(() => void store.syncBridges(new Date()).catch(() => undefined), demo ? 3000 : 20_000);
 
+  const startupAbort = new AbortController();
+  let page: Awaited<ReturnType<typeof startVitePage>> | null = null;
   let shuttingDown = false;
   const cleanup = (code: number): void => {
     if (shuttingDown) return;
     shuttingDown = true;
+    startupAbort.abort();
+    page?.stop();
     clearInterval(bridgeTimer);
     server.close();
     process.exit(code);
   };
 
-  let page;
+  const shutdown = (): void => cleanup(0);
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
+
   try {
     page = await startVitePage({
       root,
       apiPort,
       pagePort,
+      signal: startupAbort.signal,
       onUnexpectedExit: (code, signal) => {
         if (shuttingDown) return;
         const detail = signal ? `signal ${signal}` : `exit code ${code ?? 'unknown'}`;
@@ -59,6 +68,7 @@ const main = async (): Promise<void> => {
   } catch (err) {
     clearInterval(bridgeTimer);
     server.close();
+    if (shuttingDown) return;
     throw err;
   }
 
@@ -67,13 +77,6 @@ const main = async (): Promise<void> => {
   console.log('Only this computer can open it. Bots started from the page stop when this process stops.');
   if (demo) console.log('Bridge demo mode: balances and transfers on the Bridge page are made up. Do not send real BTC.');
   console.log('');
-
-  const shutdown = (): void => {
-    page.stop();
-    cleanup(0);
-  };
-  process.on('SIGINT', shutdown);
-  process.on('SIGTERM', shutdown);
 };
 
 main().catch((err) => {

@@ -1,6 +1,6 @@
 import { EventEmitter } from 'events';
 import { PassThrough } from 'stream';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ViteChildLike,
   buildViteEnv,
@@ -8,6 +8,16 @@ import {
   probeNativeWatch,
   startVitePage,
 } from '../src/console/uiProcess';
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', async () => {
+    throw new Error('unexpected live network fetch in offline uiProcess test');
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 class FakeChild extends EventEmitter implements ViteChildLike {
   stderr = new PassThrough();
@@ -261,5 +271,150 @@ describe('startVitePage', () => {
     childB.emit('exit', 0, 'SIGTERM');
     expect(childB.killedWith).toEqual(['SIGTERM']);
     expect(unexpectedAfterStop).toBe(0);
+  });
+
+  it('captures late stderr flushed between exit and close before deciding whether to retry', async () => {
+    const envs: NodeJS.ProcessEnv[] = [];
+    let attempt = 0;
+
+    const handle = await startVitePage({
+      root: '/repo',
+      apiPort: 4173,
+      pagePort: 5191,
+      baseEnv: {},
+      pollIntervalMs: 5,
+      readyTimeoutMs: 1000,
+      watchFn: () => ({ close: () => undefined }),
+      spawnVite: (_args, env) => {
+        attempt += 1;
+        envs.push(env);
+        const child = new FakeChild();
+        if (attempt === 1) {
+          queueMicrotask(() => {
+            // Simulate Node firing 'exit' before buffered stderr drains and 'close' fires.
+            child.emit('exit', 1, null);
+            setTimeout(() => {
+              child.stderr.write('Error: ENOSPC: System limit for number of file watchers reached\n');
+              child.stderr.end();
+              child.emit('close', 1, null);
+            }, 15);
+          });
+        }
+        return child;
+      },
+      probeUrl: async () => attempt === 2,
+      log: () => undefined,
+      forwardStderr: () => undefined,
+    });
+
+    expect(attempt).toBe(2);
+    expect(envs[0].CHOKIDAR_USEPOLLING).toBeUndefined();
+    expect(envs[1].CHOKIDAR_USEPOLLING).toBe('1');
+    expect(handle.usedPolling).toBe(true);
+  });
+
+  it('does not treat a dead Vite child as ready if another server answers on pagePort', async () => {
+    const child = new FakeChild();
+
+    await expect(
+      startVitePage({
+        root: '/repo',
+        apiPort: 4173,
+        pagePort: 5191,
+        baseEnv: {},
+        pollIntervalMs: 5,
+        readyTimeoutMs: 1000,
+        watchFn: () => ({ close: () => undefined }),
+        spawnVite: () => child,
+        probeUrl: async () => {
+          // Our Vite child fails (--strictPort) while an unrelated server answers 200.
+          child.stderr.write('Error: Port 5191 is already in use\n');
+          child.stderr.end();
+          child.emit('exit', 1, null);
+          child.emit('close', 1, null);
+          return true;
+        },
+        log: () => undefined,
+        forwardStderr: () => undefined,
+      }),
+    ).rejects.toThrow('Local page exited before becoming ready at http://127.0.0.1:5191 (exit code 1)');
+  });
+
+  it('kills Vite and throws when readiness probe times out', async () => {
+    const child = new FakeChild();
+
+    await expect(
+      startVitePage({
+        root: '/repo',
+        apiPort: 4173,
+        pagePort: 5191,
+        baseEnv: {},
+        pollIntervalMs: 5,
+        readyTimeoutMs: 25,
+        watchFn: () => ({ close: () => undefined }),
+        spawnVite: () => child,
+        probeUrl: async () => false,
+        log: () => undefined,
+        forwardStderr: () => undefined,
+      }),
+    ).rejects.toThrow('Local page did not respond at http://127.0.0.1:5191/api/fleet');
+
+    expect(child.killedWith).toEqual(['SIGTERM']);
+  });
+
+  it('aborts startup cleanly via AbortSignal without leaving an orphan or retrying', async () => {
+    const child = new FakeChild();
+    const ac = new AbortController();
+    let attempts = 0;
+
+    await expect(
+      startVitePage({
+        root: '/repo',
+        apiPort: 4173,
+        pagePort: 5191,
+        baseEnv: {},
+        pollIntervalMs: 50,
+        readyTimeoutMs: 1000,
+        signal: ac.signal,
+        watchFn: () => ({ close: () => undefined }),
+        spawnVite: () => {
+          attempts += 1;
+          setTimeout(() => {
+            child.stderr.write('Error: EMFILE: too many open files\n');
+            ac.abort();
+          }, 10);
+          return child;
+        },
+        probeUrl: async () => false,
+        log: () => undefined,
+        forwardStderr: () => undefined,
+      }),
+    ).rejects.toThrow('Local page startup aborted');
+
+    expect(attempts).toBe(1);
+    expect(child.killedWith).toEqual(['SIGTERM']);
+  });
+
+  it('propagates child spawn errors immediately without hanging', async () => {
+    const child = new FakeChild();
+
+    await expect(
+      startVitePage({
+        root: '/repo',
+        apiPort: 4173,
+        pagePort: 5191,
+        baseEnv: {},
+        pollIntervalMs: 50,
+        readyTimeoutMs: 1000,
+        watchFn: () => ({ close: () => undefined }),
+        spawnVite: () => {
+          queueMicrotask(() => child.emit('error', errno('ENOENT', 'spawn npm ENOENT')));
+          return child;
+        },
+        probeUrl: async () => false,
+        log: () => undefined,
+        forwardStderr: () => undefined,
+      }),
+    ).rejects.toThrow('spawn npm ENOENT');
   });
 });
