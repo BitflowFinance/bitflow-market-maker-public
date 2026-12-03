@@ -1,4 +1,6 @@
 import { spawnSync } from 'child_process';
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 import { EnvSetup, drySignerNote, envSetupProblem, listEnvProfiles, signerAddressProblem } from '../src/envCheck';
@@ -159,5 +161,40 @@ describe('bot startup with a missing env file', () => {
     expect(run.status).toBe(1);
     expect(out).toContain('is on the wrong network');
     expect(out).not.toContain('BFF');
+  }, 30_000);
+});
+
+describe('npm run fees with the shipped env file', () => {
+  // The example files ship `SIGNER_ADDRESS=` blank with `SIGNER_KEY=` on the next
+  // line. The report used to read on past the blank value and query the Hiro API
+  // for a wallet named "SIGNER_KEY=". It now reads the file with dotenv, as the bot does.
+  const fees = (envText: string | null): { status: number | null; out: string } => {
+    const dir = mkdtempSync(join(tmpdir(), 'fees-env-'));
+    try {
+      if (envText === null) copyFileSync(join(process.cwd(), '.env.sbtc.example'), join(dir, '.env.sbtc'));
+      else writeFileSync(join(dir, '.env.sbtc'), envText);
+      const tsx = join(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs');
+      const run = spawnSync(process.execPath, [tsx, join(process.cwd(), 'scripts', 'fee-report.ts')], {
+        cwd: dir,
+        encoding: 'utf8',
+        env: { ...process.env, HIRO_API_URL: 'http://127.0.0.1:9' },
+        timeout: 30_000,
+      });
+      return { status: run.status, out: run.stdout + run.stderr };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+
+  it('says there is no wallet when SIGNER_ADDRESS is blank', () => {
+    const { status, out } = fees(null);
+    expect(status).toBe(1);
+    expect(out).toContain('no wallet');
+    expect(out).not.toContain('SIGNER_KEY');
+  }, 30_000);
+
+  it('reads a quoted SIGNER_ADDRESS the way the bot does', () => {
+    const { out } = fees('SIGNER_ADDRESS="SP000000000000000000002Q6VF78" # treasury\nSIGNER_KEY=\n');
+    expect(out).toContain('wallet:  SP000000000000000000002Q6VF78\n');
   }, 30_000);
 });

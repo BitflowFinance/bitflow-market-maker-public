@@ -12,7 +12,8 @@
 //   npm run fees -- --address SP..     # explicit wallet
 //   npm run fees -- --max-tx 200 --verbose
 //
-// Dependency-free (node builtins + global fetch) so it runs without a build step.
+// Node builtins + global fetch (+ dotenv, the bot's env parser) so it runs without a build step.
+import { parse } from 'dotenv';
 import { readFileSync } from 'fs';
 
 const HIRO = process.env.HIRO_API_URL || 'https://api.hiro.so';
@@ -33,13 +34,14 @@ const verbose = has('--verbose');
 const poolFilter = flag('--pool-contract');
 
 // Resolve the wallet: explicit --address wins, else SIGNER_ADDRESS from .env.<pool>.
+// Parsed with dotenv like the bot, so a blank `SIGNER_ADDRESS=` stays blank.
 const resolveAddress = (): string => {
   const explicit = flag('--address');
   if (explicit) return explicit;
   for (const file of [`.env.${pool}`, '.env']) {
     try {
-      const m = readFileSync(file, 'utf8').match(/^\s*SIGNER_ADDRESS\s*=\s*(\S+)/m);
-      if (m) return m[1];
+      const address = parse(readFileSync(file)).SIGNER_ADDRESS;
+      if (address) return address;
     } catch {
       // next
     }
