@@ -161,6 +161,34 @@ export const getBinTotalSupply = async (
   return cvToBigInt((res as { value?: unknown }).value ?? res);
 };
 
+export interface BinBalances {
+  xBalance: bigint;
+  yBalance: bigint;
+  binShares: bigint;
+}
+
+// One bin's reserves and total shares, read from the pool contract at the chain
+// tip. dlmm-core's withdraw-liquidity pays amount * balance / bin-shares from
+// exactly these values, so withdraw minimums priced from them match what the
+// core will check. Keyed by the unsigned bin id.
+export const getBinBalances = async (
+  poolContract: string,
+  binId: number,
+  sender: string,
+): Promise<BinBalances> => {
+  const res = (await callReadOnly(poolContract, 'get-bin-balances', [uintCV(binId)], sender)) as {
+    value?: { data?: Record<string, unknown> };
+    data?: Record<string, unknown>;
+  };
+  const data = res.value?.data ?? res.data;
+  if (!data) throw new Error(`get-bin-balances returned no tuple for bin ${binId}`);
+  return {
+    xBalance: cvToBigInt(data['x-balance']),
+    yBalance: cvToBigInt(data['y-balance']),
+    binShares: cvToBigInt(data['bin-shares']),
+  };
+};
+
 // Same as fetchJson but treats 404 as a legitimate "nothing here" answer rather
 // than a failure to retry, for endpoints that 404 instead of returning an empty
 // collection.
