@@ -161,7 +161,7 @@ At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and t
 ```bash
 npm install
 cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
-# Fill SIGNER_ADDRESS. For live, also SIGNER_KEY (must match).
+# Dry run works as copied: no SIGNER_ADDRESS or key needed. For live, fill SIGNER_ADDRESS and SIGNER_KEY (must match).
 # STACKS_NODE_URL and BFF_API_KEY are optional (see Prerequisites).
 # Token asset names + decimals are resolved from the BFF at startup.
 ```

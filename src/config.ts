@@ -29,7 +29,8 @@ const resolveEnvFile = (): string => {
 };
 
 const ENV_FILE = resolveEnvFile();
-dotenvConfig({ path: ENV_FILE });
+// quiet: dotenv 17 prints an "injected env" line with a rotating promo tip on every start.
+dotenvConfig({ path: ENV_FILE, quiet: true });
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
