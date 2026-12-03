@@ -1,8 +1,8 @@
 # PR #14 Fee-Bump Deadline Verification Summary
 
 **Pinned commits verified (local simulated clock, zero live signing or broadcasts):**
-- **Pre-fix (`ea8e689`):** `npx vitest run test/feeBumpDeadlineVerification.test.ts` — **8 failed, 4 passed (12 total)** (`exit 1`). Every fee-bumped broadcast re-signed the original `T0 + 120s` deadline, failing `assertSignatureInvariants` and aborting on-chain with `ERR_DEADLINE_PASSED` (`u5009`) once `chainTimeSec > T0 + 120s`.
-- **PR #14 (`49d5276`) & `main` (`a447820`):** `npx vitest run test/feeBumpDeadlineVerification.test.ts` — **12 passed (12 total)** (`exit 0`); `npm run typecheck` and `npm run build` pass.
+- **Pre-fix (`ea8e689`):** `npx vitest run test/feeBumpDeadlineVerification.test.ts` — **9 failed, 4 passed (13 total)** (`exit 1`). Every fee-bumped broadcast re-signed the original `T0 + 120s` deadline, failing `assertSignatureInvariants` and aborting on-chain with `ERR_DEADLINE_PASSED` (`u5009`) once `chainTimeSec > T0 + 120s` (only the 4 single-broadcast baseline/residual-gap tests pass because no bump is signed).
+- **PR #14 (`49d5276`) & `main` (`a447820`):** `npx vitest run test/feeBumpDeadlineVerification.test.ts` — **13 passed (13 total)** (`exit 0`); `npm run typecheck` and `npm run build` pass.
 
 ## Coverage Verified (`test/feeBumpDeadlineVerification.test.ts`)
 1. **Original + 3 RBF fee bumps (`0.05 -> 0.075 -> 0.1125 -> 0.15 STX`)** across:
@@ -12,7 +12,7 @@
    - Large withdrawal (`27` bins matching `stx-usdcx-curve` `halfWidth=13`, plus `37` bins for cap exhaustion).
 2. **Invariants across every signature:** `deadline === Math.floor(signWallMs / 1000) + TX_DEADLINE_SECONDS`, `nonce` unchanged, non-deadline `functionArgs` (amounts, slippage floors, step limits) unchanged, `postConditions` and `postConditionMode` unchanged, and `fee <= MAX_TX_FEE_USTX`.
 3. **Concurrency, failure & boundary cases (zero duplicate terminal outcomes):**
-   - Original confirming while bump 1 is in flight (`ConflictingNonceInMempool` / `BadNonce` triggers `pollOutcome` recheck -> resolves `ok: true, status: 'success'`).
+   - Original or bump 1 confirming while the next bump is in flight (`ConflictingNonceInMempool` / `BadNonce` triggers `pollOutcome` recheck -> resolves `ok: true, status: 'success'`; bump 1 confirms under PR #14's refreshed deadline whereas `ea8e689` aborts with `ERR_DEADLINE_PASSED` `u5009`).
    - Transient status lookup errors (`503` -> `getTransaction` returns `null`) across polls before recovery.
    - Moderate forward chain clock skew (`+60s < 120s` TTL) succeeds across all 3 bumps.
    - Fee cap exhaustion (`100k -> 150k` stops with `timeout_max_fee` at `bumps: 1`; `150k` base stops at `bumps: 0`; 3 bumps stop with `timeout`).

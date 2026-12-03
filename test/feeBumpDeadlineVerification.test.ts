@@ -22,7 +22,7 @@ interface SimChainState {
   pollStepMs: number;
   broadcastLatencyMs: number;
   confirmOnAttempt: number | null;
-  confirmOriginalDuringInflightBump: boolean;
+  confirmPriorDuringInflightAttempt: number | null;
   failStatusPollsRemaining: number;
   lastSigned: Omit<SignedRecord, 'txId'> | null;
   broadcasts: SignedRecord[];
@@ -35,7 +35,7 @@ const sim: SimChainState = {
   pollStepMs: 61_000,
   broadcastLatencyMs: 0,
   confirmOnAttempt: null,
-  confirmOriginalDuringInflightBump: false,
+  confirmPriorDuringInflightAttempt: null,
   failStatusPollsRemaining: 0,
   lastSigned: null,
   broadcasts: [],
@@ -80,11 +80,15 @@ const handleBroadcast = async (): Promise<{ txid: string }> => {
     vi.setSystemTime(Date.now() + sim.broadcastLatencyMs);
   }
   const attemptIdx = sim.broadcasts.length;
-  // Simulate original tx mining just before the replacement hits the mempool.
-  if (sim.confirmOriginalDuringInflightBump && attemptIdx === 1 && sim.broadcasts.length > 0) {
-    const orig = sim.broadcasts[0];
-    const okDeadline = orig.deadlineSec !== null && chainTimeSec() <= orig.deadlineSec;
-    sim.txStatuses.set(orig.txId, {
+  // Simulate the prior pending tx mining just before the replacement hits the mempool.
+  if (
+    sim.confirmPriorDuringInflightAttempt !== null &&
+    attemptIdx === sim.confirmPriorDuringInflightAttempt &&
+    sim.broadcasts.length > 0
+  ) {
+    const prior = sim.broadcasts[sim.broadcasts.length - 1];
+    const okDeadline = prior.deadlineSec !== null && chainTimeSec() <= prior.deadlineSec;
+    sim.txStatuses.set(prior.txId, {
       tx_status: okDeadline ? 'success' : 'abort_by_response',
       ...(okDeadline ? {} : { tx_result: { repr: '(err u5009)' } }),
     });
@@ -225,7 +229,7 @@ beforeEach(() => {
   sim.pollStepMs = 30_000;
   sim.broadcastLatencyMs = 0;
   sim.confirmOnAttempt = null;
-  sim.confirmOriginalDuringInflightBump = false;
+  sim.confirmPriorDuringInflightAttempt = null;
   sim.failStatusPollsRemaining = 0;
   sim.lastSigned = null;
   sim.broadcasts = [];
@@ -295,6 +299,7 @@ describe('PR #14 simulated-clock verification across add, swap, small & large wi
     );
 
     expect(sim.broadcasts).toHaveLength(4);
+    expect(sim.broadcasts.map((b) => b.fee)).toEqual([BigInt(50_000), BigInt(75_000), BigInt(112_500), BigInt(150_000)]);
     assertSignatureInvariants(sim.broadcasts, BigInt(12), BigInt(150_000));
     expect(res).toEqual({ ok: true, txId: sim.broadcasts[3].txId, status: 'success', fee: BigInt(150_000), bumps: 3 });
   });
@@ -313,6 +318,7 @@ describe('PR #14 simulated-clock verification across add, swap, small & large wi
     );
 
     expect(sim.broadcasts).toHaveLength(4);
+    expect(sim.broadcasts.map((b) => b.fee)).toEqual([BigInt(50_000), BigInt(75_000), BigInt(112_500), BigInt(150_000)]);
     assertSignatureInvariants(sim.broadcasts, BigInt(13), BigInt(150_000));
     expect(res).toEqual({ ok: true, txId: sim.broadcasts[3].txId, status: 'success', fee: BigInt(150_000), bumps: 3 });
   });
@@ -331,6 +337,7 @@ describe('PR #14 simulated-clock verification across add, swap, small & large wi
     );
 
     expect(sim.broadcasts).toHaveLength(4);
+    expect(sim.broadcasts.map((b) => b.fee)).toEqual([BigInt(50_000), BigInt(75_000), BigInt(112_500), BigInt(150_000)]);
     assertSignatureInvariants(sim.broadcasts, BigInt(14), BigInt(150_000));
     expect(res).toEqual({ ok: true, txId: sim.broadcasts[3].txId, status: 'success', fee: BigInt(150_000), bumps: 3 });
   });
@@ -338,7 +345,7 @@ describe('PR #14 simulated-clock verification across add, swap, small & large wi
 
 describe('fee-bump edge cases, race conditions, clock skew & cap exhaustion', () => {
   it('resolves cleanly when the original confirms while bump 1 is in flight (zero duplicate terminal outcomes)', async () => {
-    sim.confirmOriginalDuringInflightBump = true;
+    sim.confirmPriorDuringInflightAttempt = 1;
     const pool = poolRef(POOL, CONFIG.BASE_TOKEN_CONTRACT, CONFIG.QUOTE_TOKEN_CONTRACT);
     const call = buildWithdrawLiquidityCall(pool, makePositions(27), SIGNER, {
       deadline: expectedDeadlineAt(Date.now()),
@@ -351,10 +358,31 @@ describe('fee-bump edge cases, race conditions, clock skew & cap exhaustion', ()
     );
 
     expect(sim.broadcasts).toHaveLength(1);
+    assertSignatureInvariants(sim.broadcasts, BigInt(20), BigInt(150_000));
     expect(res.ok).toBe(true);
     expect(res.status).toBe('success');
     expect(res.txId).toBe(sim.broadcasts[0].txId);
     expect(sim.pollLog.filter((id) => sim.txStatuses.get(id)?.tx_status === 'success').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('resolves cleanly when bump 1 confirms while bump 2 is in flight (red on ea8e689, green on PR #14)', async () => {
+    sim.confirmPriorDuringInflightAttempt = 2;
+    const pool = poolRef(POOL, CONFIG.BASE_TOKEN_CONTRACT, CONFIG.QUOTE_TOKEN_CONTRACT);
+    const call = buildWithdrawLiquidityCall(pool, makePositions(27), SIGNER, {
+      deadline: expectedDeadlineAt(Date.now()),
+    });
+
+    const res = await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 28, fee }),
+      BigInt(50_000),
+      'bump1-confirms-in-flight',
+    );
+
+    expect(sim.broadcasts).toHaveLength(2);
+    assertSignatureInvariants(sim.broadcasts, BigInt(28), BigInt(150_000));
+    expect(res.ok).toBe(true);
+    expect(res.status).toBe('success');
+    expect(res.txId).toBe(sim.broadcasts[1].txId);
   });
 
   it('survives transient status lookup failures without crashing or dropping confirmation', async () => {
