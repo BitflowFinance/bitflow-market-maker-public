@@ -274,6 +274,7 @@ interface CurrentBin {
 }
 
 interface CurrentBinsResponse {
+  detail?: { error_code?: string };
   bins?: CurrentBin[];
   clean?: boolean;
   complete?: boolean;
@@ -325,6 +326,17 @@ const readCurrentBins = async (url: string, address: string): Promise<CurrentBin
     const res = await fetch(url, { headers: CONFIG.BFF_API_KEY ? { 'X-API-Key': CONFIG.BFF_API_KEY } : {} });
     const body = (await res.json().catch(() => ({}))) as CurrentBinsResponse;
     if (body.errorCode === 'NODE_POSITION_NOT_REGISTERED' && (await walletNeverAddedLiquidity(address))) return null;
+    // While its position data is degraded the engine answers 503
+    // POSITION_DATA_DEGRADED (errorCode NODE_POSITION_SELECTION_MOVED). That is a
+    // statement about the engine, not about this wallet. Name it, so an operator
+    // does not hunt for a config problem, and keep it an error: it is not an empty book.
+    if (body.detail?.error_code === 'POSITION_DATA_DEGRADED') {
+      throw new Error(
+        `${(err as Error).message} code="${body.errorCode || ''}" detail="POSITION_DATA_DEGRADED": ` +
+          `Bitflow's side reports degraded position data; this is not caused by your wallet or env file. ` +
+          `The tick freezes and will retry on the next tick`,
+      );
+    }
     throw new Error(`${(err as Error).message} code="${body.errorCode || ''}"`);
   }
 };
