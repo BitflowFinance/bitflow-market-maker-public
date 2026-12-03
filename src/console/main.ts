@@ -1,4 +1,4 @@
-import { spawn } from 'child_process';
+import { ChildProcess, SpawnOptions, spawn } from 'child_process';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { demoBridge } from './bridgeDemo';
@@ -14,10 +14,34 @@ const root = process.cwd();
 const apiPort = Number(process.env.CONSOLE_API_PORT || 4173);
 const pagePort = Number(process.env.CONSOLE_PAGE_PORT || 5191);
 
-const main = async (): Promise<void> => {
+// Windows resolves `npm` through `npm.cmd`, which Node >=20 rejects directly without cmd.exe.
+export const npmSpawnSpec = (
+  args: string[],
+  platform = process.platform,
+  comspec = process.env.ComSpec || 'cmd.exe',
+): { command: string; args: string[] } =>
+  platform === 'win32'
+    ? { command: comspec, args: ['/d', '/s', '/c', 'npm', ...args] }
+    : { command: 'npm', args };
+
+export const spawnNpm = (
+  args: string[],
+  options: SpawnOptions,
+  platform = process.platform,
+): ChildProcess => {
+  const spec = npmSpawnSpec(args, platform);
+  return spawn(spec.command, spec.args, options);
+};
+
+export const isDemoMode = (
+  env: NodeJS.ProcessEnv = process.env,
+  argv: string[] = process.argv.slice(2),
+): boolean => env.CONSOLE_BRIDGE_DEMO === '1' || argv.includes('--demo');
+
+export const main = async (): Promise<void> => {
   if (!existsSync(join(root, 'ui', 'node_modules'))) {
     await new Promise<void>((resolve, reject) => {
-      const child = spawn('npm', ['install', '--prefix', 'ui', '--no-audit', '--no-fund'], {
+      const child = spawnNpm(['install', '--prefix', 'ui', '--no-audit', '--no-fund'], {
         cwd: root,
         stdio: 'inherit',
       });
@@ -26,17 +50,24 @@ const main = async (): Promise<void> => {
     });
   }
 
-  const demo = process.env.CONSOLE_BRIDGE_DEMO === '1' ? demoBridge() : null;
+  const demo = isDemoMode() ? demoBridge() : null;
   const store = new ConsoleStore(root, processHost(root), demo || liveBridgeClient(), Date.now(), livePoolDepth(), livePoolCatalog(), liveWalletTokens());
   store.bridgeDemo = demo;
   await listenConsole(store, apiPort);
   // Deposits are found and registered with the signers from here, so they go through even with the page closed.
   setInterval(() => void store.syncBridges(new Date()).catch(() => undefined), demo ? 3000 : 20_000);
 
-  const vite = spawn('npm', ['run', 'dev', '--prefix', 'ui', '--', '--port', String(pagePort), '--strictPort', '--host', '127.0.0.1'], {
-    cwd: root,
-    stdio: 'inherit',
-    env: { ...process.env, CONSOLE_API_PORT: String(apiPort) },
+  const vite = spawnNpm(
+    ['run', 'dev', '--prefix', 'ui', '--', '--port', String(pagePort), '--strictPort', '--host', '127.0.0.1'],
+    {
+      cwd: root,
+      stdio: 'inherit',
+      env: { ...process.env, CONSOLE_API_PORT: String(apiPort) },
+    },
+  );
+  vite.on('error', (err: Error) => {
+    console.error(`Failed to start UI dev server: ${err.message}`);
+    process.exit(1);
   });
 
   console.log('');
@@ -53,7 +84,9 @@ const main = async (): Promise<void> => {
   process.on('SIGTERM', shutdown);
 };
 
-main().catch((err) => {
-  console.error((err as Error).message);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error((err as Error).message);
+    process.exit(1);
+  });
+}
