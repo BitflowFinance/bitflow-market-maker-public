@@ -31,6 +31,27 @@ const resolveEnvFile = (): string => {
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
 
+// dotenv treats a missing file as empty, and POOL_ID then falls through to
+// "unset". A one-shot tick already ends green on that (exit 0, decision
+// "no_data"), so the first command in README §Running reads as success while it
+// never contacted a pool. This names the file it looked for and the exact copy
+// command instead. argv is read directly, not process.env, because the selector
+// must resolve before any env file is loaded.
+export const poolIdUnsetHint = (
+  envFilePath: string,
+  envFileExists: boolean,
+  argv: string[] = process.argv.slice(2),
+): string => {
+  const i = argv.indexOf('--pool');
+  const flag = i !== -1 ? argv[i + 1] : undefined;
+  const profile = flag && !flag.startsWith('-') ? flag : process.env.POOL_PROFILE || '';
+  const why = envFileExists ? 'has no POOL_ID' : 'not found';
+  const next = profile
+    ? `cp .env.${profile}.example .env.${profile}`
+    : 'cp .env.sbtc.example .env.sbtc (then: npm run tick -- --pool sbtc)';
+  return `env file "${envFilePath}" ${why}; run "${next}" to fill it`;
+};
+
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
 

@@ -1,5 +1,5 @@
 import { existsSync } from 'fs';
-import { CONFIG } from './config';
+import { CONFIG, poolIdUnsetHint } from './config';
 import { logInfo, logWarn } from './logger';
 import { checkEngineTip, getPoolSnapshot, PoolSnapshot, TipCheck } from './bitflow';
 import { RebalancePlan, executePlan, logPlan } from './plan';
@@ -258,7 +258,9 @@ export const runTick = async (): Promise<TickResult> => {
   logInfo(`[${TAG}] tick_start id=${tickId} mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID}"`);
 
   if (!CONFIG.POOL_ID) {
-    logWarn(`[${TAG}] POOL_ID unset; nothing to do`);
+    logWarn(
+      `[${TAG}] POOL_ID unset; nothing to do (${poolIdUnsetHint(CONFIG.ENV_FILE, existsSync(CONFIG.ENV_FILE))})`,
+    );
     const result = emptyResult(tickId, startMs, 'no_data', 'pool_id_unset');
     logInfo(`[${TAG}] tick_end id=${tickId} decision="no_data" duration="${result.durationSeconds}s"`);
     return result;

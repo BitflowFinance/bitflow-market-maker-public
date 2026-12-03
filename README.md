@@ -172,7 +172,7 @@ Almost everything else has a mainnet-correct default in `src/config.ts`. The pai
 
 ```bash
 npm run build
-npm run tick -- --pool sbtc    # single dry-run tick
+npm run tick -- --pool sbtc    # single dry-run tick (needs .env.sbtc from Setup; exits 1 without it)
 npm run dev -- --pool sbtc     # loop with auto-reload
 npm test
 

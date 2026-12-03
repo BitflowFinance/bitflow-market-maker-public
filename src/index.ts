@@ -177,17 +177,23 @@ const resolvePool = async (): Promise<void> => {
   }
 };
 
-const safeTick = async (): Promise<void> => {
+// 'ok' = the tick traded through its guards, 'held' = a guard/reason stopped it
+// (frozen, no_data, halt), 'error' = it threw.
+type TickOutcome = 'ok' | 'held' | 'error';
+
+const safeTick = async (): Promise<TickOutcome> => {
   if (running) {
     logInfo('[index] previous tick still running, skipping');
-    return;
+    return 'held';
   }
   running = true;
   try {
     const result = await runTick();
     recordTick(result);
+    return result.decision === 'frozen' || result.decision === 'no_data' ? 'held' : 'ok';
   } catch (err) {
     logError(`[index] tick failed error="${(err as Error).message}"`);
+    return 'error';
   } finally {
     running = false;
   }
@@ -254,7 +260,10 @@ const main = async (): Promise<void> => {
   initMetrics();
 
   if (once) {
-    await safeTick();
+    // A one-shot tick has no next iteration, so its outcome IS the exit status.
+    // A green exit on a tick that never read pool 0 is how a first run looks
+    // successful without having done anything (missing env file -> "no_data").
+    if ((await safeTick()) !== 'ok') process.exitCode = 1;
     return;
   }
 
