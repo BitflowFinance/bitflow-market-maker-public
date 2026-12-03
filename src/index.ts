@@ -11,6 +11,7 @@ import { runTick } from './mm';
 import { runSbtcWithdraw } from './sbtcWithdraw';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
+import { validateStartupConfig } from './startup';
 import {
   assertSignerKeyMatchesAddress,
   preflight,
@@ -199,6 +200,27 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  // Fail fast on a missing/unfinished setup, before any network call: a tick
+  // with no pool or no signer used to burn three round-trips and then exit 0
+  // having done nothing (or plan a deploy for a wallet with no funds).
+  // Bridge withdrawals move funds out and never touch a pool, so they need a
+  // signer but no POOL_ID.
+  const needsPool =
+    !process.argv.includes('--sbtc-withdraw') && !process.argv.includes('--usdcx-withdraw');
+  const startupErrors = validateStartupConfig({
+    envFile: CONFIG.ENV_FILE,
+    poolProfile: CONFIG.POOL_PROFILE,
+    poolId: CONFIG.POOL_ID,
+    signerAddress: CONFIG.SIGNER_ADDRESS,
+    needsPool,
+  });
+  if (startupErrors.length > 0) {
+    for (const err of startupErrors) logError(`[index] startup: ${err}`);
+    logError('[index] startup: fix the env file above and re-run (see Setup in README.md)');
+    process.exitCode = 1;
+    return;
+  }
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
