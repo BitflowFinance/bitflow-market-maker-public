@@ -8,6 +8,7 @@ import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } fro
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
 import { runTick } from './mm';
+import { poolConfigError } from './poolGuard';
 import { runSbtcWithdraw } from './sbtcWithdraw';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
@@ -199,6 +200,13 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  const poolError = poolConfigError(CONFIG.POOL_ID);
+  if (poolError) {
+    logError(`[index] ${poolError}`);
+    process.exitCode = 1;
+    return;
+  }
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
