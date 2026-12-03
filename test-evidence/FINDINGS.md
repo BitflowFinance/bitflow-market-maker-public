@@ -115,5 +115,13 @@ these calls within 2 minutes, so this path was not observed in the window above.
 9. **The router reports a failed bin as `(err u5001)`.** The kit logs the abort without the bin or
    the core code, so the operator cannot tell a stale bound from anything else. On a `u5001`, re-read
    the bins and log which one failed.
+10. **`prepareWithdrawLiquidity` takes bin totals from the ladder, not the inventory.** It reads each
+   bin's shares from the `quotes/v2/bins` ladder, whose `liquidity` v2 nulls on low-liquidity bins
+   (AGENTS.md). `toBig(null)` is 0, so `calcWithdrawAmounts` returns nothing and an owned bin is left out
+   of the withdrawal without a log line, including a 100% cash-out. The v2 inventory already carries the
+   bin's `binShares` and reserves, and `deployedPositionValue` prefers them; use `ub.liquidity ??
+   pb.liquidity` (and the inventory reserves) here too. Latent today: neither pool's live ladder had a
+   null `liquidity` among its 1,001 bins at 12-03 19:35Z. Reproduced with a mocked ladder only; not part
+   of the suite.
 
 No fund-loss issue was found: an expired or bound-failed call costs only its fee.
