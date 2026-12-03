@@ -5,7 +5,7 @@ import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
 import { CONFIG, ENV_FILE_SOURCE, hydrateTokenMetadata } from './config';
-import { drySignerNote, envSetupProblem, listEnvProfiles } from './envCheck';
+import { drySignerNote, envSetupProblem, listEnvProfiles, signerAddressProblem } from './envCheck';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
@@ -214,7 +214,7 @@ const main = async (): Promise<void> => {
     cwd: process.cwd(),
     needsPool: !process.argv.includes('--sbtc-withdraw') && !process.argv.includes('--usdcx-withdraw'),
     ...listEnvProfiles(readdirSync(process.cwd())),
-  });
+  }) || signerAddressProblem(CONFIG.SIGNER_ADDRESS, CONFIG.STACKS_NETWORK_VERSION, CONFIG.ENV_FILE);
   if (envProblem) {
     logError(`[index] ${envProblem}`);
     process.exitCode = 1;

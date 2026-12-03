@@ -4,6 +4,8 @@
 // exits 0, so a person or agent reads the run as a clean dry-run tick.
 // Pure: index.ts passes in what it found on disk.
 
+import { validateStacksAddress } from '@stacks/transactions';
+
 export interface EnvSetup {
   envFile: string;
   // ENV_FILE_SOURCE from config.ts; empty when nothing picked a file and the
@@ -72,3 +74,23 @@ export const drySignerNote = (mode: string, signerAddress: string, envFile: stri
   mode === 'dry_run' && !signerAddress
     ? `dry run with SIGNER_ADDRESS unset: the plan assumes an empty wallet (no balances, no positions); set SIGNER_ADDRESS in ${envFile} to preview your own wallet`
     : null;
+
+// A SIGNER_ADDRESS that is not a wallet address on the configured network (a
+// typo, a testnet ST… address, a contract id) cost ~8 s of reads and then froze
+// the tick on a bare BFF `400`, naming nothing. Blank stays allowed: a dry run
+// then plans against an empty wallet. Same rules as checkPayoutAddress.
+export const signerAddressProblem = (address: string, network: string, envFile: string): string | null => {
+  if (!address) return null;
+  const mainnet = network.toLowerCase() === 'mainnet';
+  const want = mainnet ? 'a mainnet address (starts with SP or SM)' : 'a testnet address (starts with ST or SN)';
+  const prefix = address.slice(0, 2);
+  let why = '';
+  if (address.includes('.')) why = 'a contract id, not a wallet address';
+  else if (!validateStacksAddress(address)) why = 'not a valid Stacks address';
+  else if (mainnet ? prefix !== 'SP' && prefix !== 'SM' : prefix !== 'ST' && prefix !== 'SN') {
+    why = `on the wrong network for STACKS_NETWORK_VERSION=${network}`;
+  }
+  return why
+    ? `SIGNER_ADDRESS "${address}" is ${why}; set ${want} in ${envFile}, or leave it blank for a dry run`
+    : null;
+};

@@ -1,7 +1,7 @@
 import { spawnSync } from 'child_process';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
-import { EnvSetup, drySignerNote, envSetupProblem, listEnvProfiles } from '../src/envCheck';
+import { EnvSetup, drySignerNote, envSetupProblem, listEnvProfiles, signerAddressProblem } from '../src/envCheck';
 
 const REPO_FILES = ['.env.example', '.env.sbtc.example', '.env.stx.example', 'package.json'];
 
@@ -100,6 +100,28 @@ describe('drySignerNote', () => {
   });
 });
 
+describe('signerAddressProblem', () => {
+  const ENV = '/repo/.env.sbtc';
+
+  it('accepts a blank address (dry run) and a mainnet wallet address', () => {
+    expect(signerAddressProblem('', 'mainnet', ENV)).toBeNull();
+    expect(signerAddressProblem('SP000000000000000000002Q6VF78', 'mainnet', ENV)).toBeNull();
+    expect(signerAddressProblem('ST000000000000000000002AMW42H', 'testnet', ENV)).toBeNull();
+  });
+
+  it('names a testnet address on mainnet', () => {
+    expect(signerAddressProblem('ST000000000000000000002AMW42H', 'mainnet', ENV)).toBe(
+      'SIGNER_ADDRESS "ST000000000000000000002AMW42H" is on the wrong network for STACKS_NETWORK_VERSION=mainnet; set a mainnet address (starts with SP or SM) in /repo/.env.sbtc, or leave it blank for a dry run',
+    );
+  });
+
+  it('names a typo, stray whitespace and a contract id', () => {
+    expect(signerAddressProblem('SP000000000000000000002Q6VF79', 'mainnet', ENV)).toContain('is not a valid Stacks address');
+    expect(signerAddressProblem('SP000000000000000000002Q6VF78 ', 'mainnet', ENV)).toContain('is not a valid Stacks address');
+    expect(signerAddressProblem('SP000000000000000000002Q6VF78.pool', 'mainnet', ENV)).toContain('is a contract id');
+  });
+});
+
 describe('bot startup with a missing env file', () => {
   // Real process, no mocks: this is the run that used to log "POOL_ID unset;
   // nothing to do" and exit 0. The check runs before any network call.
@@ -116,5 +138,26 @@ describe('bot startup with a missing env file', () => {
     expect(out).toContain('env file not found');
     expect(out).toContain('profiles here:');
     expect(out).not.toContain('tick_start');
+  }, 30_000);
+  // Used to read the BFF for ~8 s and freeze on a bare `400` naming nothing.
+  it('exits 1 on a testnet SIGNER_ADDRESS before any network call', () => {
+    const tsx = join(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs');
+    const run = spawnSync(process.execPath, [tsx, 'src/index.ts', '--once', '--env', '.env.sbtc.example'], {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        SIGNER_ADDRESS: 'ST000000000000000000002AMW42H',
+        STACKS_NETWORK_VERSION: 'mainnet',
+        EXECUTION_MODE: 'dry_run',
+        BFF_API_BASE_URL: 'http://127.0.0.1:9/api',
+        LOG_PRETTY: 'false',
+      },
+      timeout: 30_000,
+    });
+    const out = run.stdout + run.stderr;
+    expect(run.status).toBe(1);
+    expect(out).toContain('is on the wrong network');
+    expect(out).not.toContain('BFF');
   }, 30_000);
 });

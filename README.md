@@ -168,7 +168,7 @@ cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
 # Token asset names + decimals are resolved from the BFF at startup.
 ```
 
-`--pool sbtc` loads `.env.sbtc` from the directory you run in, so run from the repo root. If that file is missing, the bot exits with an error naming the `cp` command instead of ticking with no pool.
+`--pool sbtc` loads `.env.sbtc` from the directory you run in, so run from the repo root. If that file is missing, the bot exits with an error naming the `cp` command instead of ticking with no pool. It also stops at startup, naming the problem, when `SIGNER_ADDRESS` is set but is not a mainnet wallet address (`SP…` or `SM…`).
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
