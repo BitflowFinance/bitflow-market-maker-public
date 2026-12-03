@@ -32,7 +32,7 @@ import {
 } from './bitflow';
 import { CONFIG } from './config';
 import { logWarn } from './logger';
-import { getBinTotalSupply, microToString, parseContract } from './stacks';
+import { BinBalances, getBinBalances, getBinTotalSupply, microToString, parseContract } from './stacks';
 import { allocateCurve, CurveLeg } from './strategy/curveShape';
 import { ExecutionContext, txDeadline, withFreshDeadline } from './wallet';
 
@@ -42,6 +42,7 @@ const TAG = 'liquidity';
 // fee scaling (fees are expressed in 1e4 units).
 const PRICE_SCALE_BPS = 1e8;
 const FEE_SCALE_BPS = 1e4;
+const WITHDRAW_READ_BATCH = 8;
 
 const toBig = (value: unknown): bigint => {
   try {
@@ -225,6 +226,14 @@ export interface WithdrawAmounts {
   minY: bigint;
 }
 
+// Mirrors dlmm-core withdraw-liquidity: it pays floor(amount * balance / bin-shares)
+// of each side and then asserts x >= min-x-amount, y >= min-y-amount and
+// min-x-amount + min-y-amount > 0 (ERR_INVALID_AMOUNT). Integer math throughout so
+// the minimums never exceed what the core computes from the same balances. A
+// position whose minimums would both round to zero gets a 1-unit floor on the
+// side it actually pays, because a 0/0 pair makes the core reject the whole
+// multi-bin withdrawal. A position that pays nothing at all comes back with
+// liquidityToRemove 0 so the caller skips it.
 export const calcWithdrawAmounts = (
   userLiquidity: bigint,
   binLiquidity: bigint,
@@ -233,21 +242,22 @@ export const calcWithdrawAmounts = (
   percentage: number,
   slippageBps: number,
 ): WithdrawAmounts => {
-  if (userLiquidity <= BigInt(0) || binLiquidity <= BigInt(0)) {
-    return { liquidityToRemove: BigInt(0), minX: BigInt(0), minY: BigInt(0) };
-  }
+  const none = { liquidityToRemove: BigInt(0), minX: BigInt(0), minY: BigInt(0) };
+  if (userLiquidity <= BigInt(0) || binLiquidity <= BigInt(0)) return none;
   const pct = Math.max(0, Math.min(100, percentage));
   const liquidityToRemove = (userLiquidity * BigInt(Math.round(pct * 100))) / BigInt(10000);
-  if (liquidityToRemove <= BigInt(0)) {
-    return { liquidityToRemove: BigInt(0), minX: BigInt(0), minY: BigInt(0) };
+  if (liquidityToRemove <= BigInt(0)) return none;
+  const x = (liquidityToRemove * reserveX) / binLiquidity;
+  const y = (liquidityToRemove * reserveY) / binLiquidity;
+  if (x + y <= BigInt(0)) return none;
+  const keep = BigInt(Math.max(0, FEE_SCALE_BPS - Math.round(slippageBps)));
+  let minX = (x * keep) / BigInt(FEE_SCALE_BPS);
+  let minY = (y * keep) / BigInt(FEE_SCALE_BPS);
+  if (minX + minY === BigInt(0)) {
+    if (x >= y) minX = BigInt(1);
+    else minY = BigInt(1);
   }
-  const fraction = Number(liquidityToRemove) / Number(binLiquidity);
-  const slippageMult = 1 - slippageBps / FEE_SCALE_BPS;
-  return {
-    liquidityToRemove,
-    minX: BigInt(Math.floor(Number(reserveX) * fraction * slippageMult)),
-    minY: BigInt(Math.floor(Number(reserveY) * fraction * slippageMult)),
-  };
+  return { liquidityToRemove, minX, minY };
 };
 
 const outflowPc = (token: TokenRef, signer: string, amount: bigint): PostCondition => {
@@ -924,28 +934,58 @@ export const prepareWithdrawLiquidity = async (
     });
   }
 
+  // Price the minimums from the pool contract, not the quote ladder. The ladder
+  // can lag the chain, and per-bin minimums priced from a lagging snapshot make
+  // dlmm-core reject the whole call (ERR_MINIMUM_X/Y_AMOUNT inside the fold, which
+  // surfaces as err u5001 / abort_by_post_condition): the active bin's mix of X
+  // and Y moves with every swap, and a bin the price has crossed holds only the
+  // other token. The more bins a withdrawal spans, the more likely one of them
+  // has moved, which is why large withdrawals kept failing after PR #14. The
+  // ladder is still used to fill in a bin the chain read can't return.
+  const candidates = userBins
+    .map((ub) => ({ binId: Number(ub.bin_id), shares: userBinLiquidity(ub) }))
+    .filter((c) => (!wanted || wanted.has(c.binId)) && c.shares > BigInt(0));
+  // A full withdrawal can span 80+ bins; read them a few at a time so the
+  // read-only endpoint isn't hit with one burst per bin.
+  const onChain: (BinBalances | null)[] = [];
+  for (let i = 0; i < candidates.length; i += WITHDRAW_READ_BATCH) {
+    const batch = candidates.slice(i, i + WITHDRAW_READ_BATCH);
+    onChain.push(
+      ...(await Promise.all(
+        batch.map((c) =>
+          getBinBalances(quotes.pool_token, c.binId, req.signer).catch((err: Error) => {
+            logWarn(`[${TAG}] withdraw could not read bin ${c.binId} on-chain, using ladder error="${err.message}"`);
+            return null;
+          }),
+        ),
+      )),
+    );
+  }
+
   const positions: WithdrawPosition[] = [];
-  for (const ub of userBins) {
-    const binId = Number(ub.bin_id);
-    if (wanted && !wanted.has(binId)) continue;
-    const pool = poolBins.get(binId);
-    if (!pool) continue;
+  candidates.forEach((c, i) => {
+    const chain = onChain[i];
+    const ladder = poolBins.get(c.binId);
+    const bin = chain
+      ? { liquidity: chain.binShares, reserveX: chain.xBalance, reserveY: chain.yBalance }
+      : ladder;
+    if (!bin) return;
     const amounts = calcWithdrawAmounts(
-      userBinLiquidity(ub),
-      pool.liquidity,
-      pool.reserveX,
-      pool.reserveY,
+      c.shares,
+      bin.liquidity,
+      bin.reserveX,
+      bin.reserveY,
       pct,
       CONFIG.LIQUIDITY_SLIPPAGE_BPS,
     );
-    if (amounts.liquidityToRemove <= BigInt(0)) continue;
+    if (amounts.liquidityToRemove <= BigInt(0)) return;
     positions.push({
-      binId,
+      binId: c.binId,
       amount: amounts.liquidityToRemove,
       minX: amounts.minX,
       minY: amounts.minY,
     });
-  }
+  });
 
   if (positions.length === 0) throw new Error('no withdrawable positions found');
 
