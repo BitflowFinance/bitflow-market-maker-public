@@ -11,6 +11,14 @@
 //   (asserts! (<= stacks-block-time deadline) ERR_DEADLINE_PASSED), which is
 //   (err u5009) in dlmm-liquidity-router-v-1-2 and (err u2012) in
 //   dlmm-swap-router-v-1-2.
+// - Optional bin balances (`binBalances`): a mined withdraw-liquidity-same-multi
+//   first folds dlmm-core's withdraw-liquidity over its positions, which the
+//   router does in its `let`, before the deadline assert. Per bin, core pays
+//   x = floor(amount * x-balance / bin-shares) and needs x >= min-x-amount
+//   (else err u1022), and likewise y >= min-y-amount (else err u1023). The fold's
+//   next step unwraps that err as ERR_NO_RESULT_DATA, so the router returns
+//   (err u5001) unless the failing bin is the last position. Mainnet reports such
+//   a tx as abort_by_post_condition (its deny-mode post-conditions also fail).
 // - One nonce: a new broadcast replaces the pending one (replace-by-fee), and once
 //   a tx of that nonce is mined every later broadcast is rejected (BadNonce).
 // - Mining is scripted per test with rules; status lookups can be delayed
@@ -34,7 +42,7 @@ export interface SignedTx {
 
 export interface TxRecord {
   tx: SignedTx;
-  status: string; // pending | success | abort_by_response | dropped_replace_by_fee
+  status: string; // pending | success | abort_by_response | abort_by_post_condition | dropped_replace_by_fee
   result?: string;
   blockTimeS?: number;
   visibleAtMs: number;
@@ -46,6 +54,35 @@ export interface MineEvent {
   visibleAtMs?: number; // when the status API starts reporting it (default: atMs)
   force?: boolean; // mine even if a replacement was broadcast (miner already had it)
 }
+
+export interface BinBalance {
+  x: bigint;
+  y: bigint;
+  shares: bigint;
+}
+
+// Reads a v6 or v7 Clarity value's fields without caring which library built it.
+const items = (cv: unknown): unknown[] => ((cv as { list?: unknown[] }).list ?? (cv as { value: unknown[] }).value);
+const field = (tuple: unknown, key: string): bigint => {
+  const t = tuple as { data?: Record<string, { value: bigint | string }>; value?: Record<string, { value: bigint | string }> };
+  return BigInt((t.data ?? t.value!)[key].value);
+};
+
+// dlmm-core's per-bin check folded by the router, for bins whose balances are given.
+export const withdrawFoldError = (tx: SignedTx, bins: Map<number, BinBalance>): string | undefined => {
+  if (tx.functionName !== 'withdraw-liquidity-same-multi') return undefined;
+  const positions = items(tx.functionArgs[0]);
+  for (const [i, p] of positions.entries()) {
+    const b = bins.get(Number(field(p, 'bin-id')));
+    if (!b) continue;
+    const amount = field(p, 'amount');
+    const x = (amount * b.x) / b.shares;
+    const y = (amount * b.y) / b.shares;
+    const code = x < field(p, 'min-x-amount') ? 'u1022' : y < field(p, 'min-y-amount') ? 'u1023' : undefined;
+    if (code) return i === positions.length - 1 ? `(err ${code})` : '(err u5001)';
+  }
+  return undefined;
+};
 
 export type MineRule = (chain: SimChain) => MineEvent | undefined;
 
@@ -79,6 +116,7 @@ export class SimChain {
   unexpectedCalls: string[] = [];
   lookupFails: (nowMs: number) => boolean = () => false;
   rejectBroadcast: (tx: SignedTx) => string | undefined = () => undefined;
+  binBalances = new Map<number, BinBalance>(); // signed bin id -> balances at mining time
 
   reset(): void {
     this.skewMs = 0;
@@ -93,6 +131,7 @@ export class SimChain {
     this.unexpectedCalls = [];
     this.lookupFails = () => false;
     this.rejectBroadcast = () => undefined;
+    this.binBalances = new Map();
   }
 
   chainTimeS(wallMs: number): number {
@@ -161,8 +200,9 @@ export class SimChain {
     const blockTimeS = this.chainTimeS(ev.atMs);
     const deadline = deadlineOf(ev.tx.functionArgs);
     const expired = deadline !== undefined && blockTimeS > deadline;
-    rec.status = expired ? 'abort_by_response' : 'success';
-    rec.result = expired ? deadlineError(ev.tx.contract) : '(ok true)';
+    const foldError = withdrawFoldError(ev.tx, this.binBalances);
+    rec.status = foldError ? 'abort_by_post_condition' : expired ? 'abort_by_response' : 'success';
+    rec.result = foldError ?? (expired ? deadlineError(ev.tx.contract) : '(ok true)');
     rec.blockTimeS = blockTimeS;
     rec.visibleAtMs = ev.visibleAtMs ?? ev.atMs;
     for (const other of this.txs.values()) {

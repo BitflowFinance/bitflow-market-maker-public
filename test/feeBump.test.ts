@@ -524,6 +524,35 @@ describe('small vs large withdrawal: does the failure recur on a larger withdraw
     expect(chain.mined?.result).toBe('(ok true)');
   });
 
+  // What mainnet shows instead (test-evidence/onchain-withdrawals.txt, read-only):
+  // in 27 h of router calls no tx failed with u5009; 9 of 19 kit-shaped 41-81-bin
+  // withdrawals failed with (err u5001), each mined 49-118 s before its deadline
+  // at the base fee. Replaying dlmm-core at the parent block, 8 of the 9 hold a bin
+  // near the active bin that no longer pays the prepare-time min-x/min-y. Here the
+  // price moves 3 bins up after prepare: bins 500-503 now hold only Y, so a
+  // position there pays x = 0 against its min-x > 0.
+  const flipBins = () => {
+    for (const signed of [0, 1, 2, 3]) {
+      chain.binBalances.set(signed, { x: BigInt(0), y: BigInt(19_000_000_000), shares: BigInt(38_000_000_000_000) });
+    }
+  };
+
+  it.each<[string, string, Kind]>([
+    ['small withdrawal (bin 503 only) shows dlmm-core\'s own error', '(err u1022)', 'withdraw-small'],
+    ['large withdrawal (31 bins): the router\'s fold masks bin 500\'s u1022 as', '(err u5001)', 'withdraw-large'],
+  ])('price moves 3 bins after prepare: %s %s, although mined 100 s before a fresh deadline', async (_label, result, kind) => {
+    flipBins();
+    chain.rules.push(mineSignature(0, 20_000));
+    const { res, call } = await drive(kind);
+
+    expectFreshDeadlines();
+    expect(res).toMatchObject({ ok: false, status: 'abort_by_post_condition', bumps: 0, fee: BASE_FEE });
+    expectTermsUnchanged(call, 1);
+    expectSingleOutcome(res);
+    expect(chain.mined?.result).toBe(result);
+    expect((deadlineOf(chain.mined!.tx.functionArgs) as number) - chain.mined!.blockTimeS!).toBe(100);
+  });
+
   it('tick path (primitives.withdrawLiquidity, 31 bins): fresh deadline per bump and exactly one outcome line', async () => {
     chain.rules.push(mineSignature(3, 30_000));
     const result = await (async () => {
