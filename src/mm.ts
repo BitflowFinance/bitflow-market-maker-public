@@ -258,7 +258,17 @@ export const runTick = async (): Promise<TickResult> => {
   logInfo(`[${TAG}] tick_start id=${tickId} mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID}"`);
 
   if (!CONFIG.POOL_ID) {
-    logWarn(`[${TAG}] POOL_ID unset; nothing to do`);
+    // A fresh clone has no .env.<profile> (only the .example files), so the
+    // documented first tick ends here with no reason and no remedy. Say which
+    // file is missing and what to run next.
+    const profile = process.argv.find((a) => a === 'sbtc' || a === 'stx') || '<profile>';
+    logWarn(
+      `[${TAG}] POOL_ID unset in the pool's env file, so there is nothing to do and no ` +
+        `transaction is planned. A new clone ships only .env.<profile>.example. Set it up with:\n` +
+        `  cp .env.${profile}.example .env.${profile}   # sBTC / USDCx when the flag is --pool sbtc\n` +
+        `  npm run tick -- --pool ${profile}\n` +
+        `An existing .env.${profile} that lost POOL_ID must have it set to the pool contract id.`,
+    );
     const result = emptyResult(tickId, startMs, 'no_data', 'pool_id_unset');
     logInfo(`[${TAG}] tick_end id=${tickId} decision="no_data" duration="${result.durationSeconds}s"`);
     return result;
