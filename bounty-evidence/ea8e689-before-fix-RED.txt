@@ -1,0 +1,452 @@
+# commit: ea8e689 (ea8e6895fa8d88f4e21ea78dc51cdebbc79e66ee)
+# test file: test/feeBumpDeadline.sim.test.ts sha256=47e3d7c512f3089faaa757af9446e42aa1f3b16bfa3cee1f20b1322598762798
+# node: v24.22.1  vitest: vitest/4.1.12 linux-x64 node-v24.22.1
+# command: LOG_LEVEL=silent npx vitest run test/feeBumpDeadline.sim.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 /tmp/tmp.SwxrZ9DbN6/ea8e689
+
+stdout | test/feeBumpDeadline.sim.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > add: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+   → attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > swap: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+   → attempt 1 (swap) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-small: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-large: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+   → attempt 1 (withdraw-large) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > add: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+   → chain: [["abort_by_response","(err u5009)",1796212920,1796213190]]: expected { ok: false, …(5) } to match object { ok: true, status: 'success' }
+(4 matching properties omitted from actual)
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > swap: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+   → chain: [["abort_by_response","(err u5009)",1796212920,1796213190]]: expected { ok: false, …(5) } to match object { ok: true, status: 'success' }
+(4 matching properties omitted from actual)
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-small: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+   → chain: [["abort_by_response","(err u5009)",1796212920,1796213190]]: expected { ok: false, …(5) } to match object { ok: true, status: 'success' }
+(4 matching properties omitted from actual)
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-large: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+   → chain: [["abort_by_response","(err u5009)",1796212920,1796213190]]: expected { ok: false, …(5) } to match object { ok: true, status: 'success' }
+(4 matching properties omitted from actual)
+ × test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > configured TTL is honoured (TX_DEADLINE_SECONDS=300 and 45)
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":300},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":180},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":60},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-60}]: expected 1796213100 to be 1796213220 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > TTL == confirmation timeout (defaults): the original lands 5s after bump 1 and is past its own deadline -> one u5009 outcome, bump never reported
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > TTL 300 > confirmation timeout: the same race now confirms the original once
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":300},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":180}]: expected 1796213100 to be 1796213220 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > original confirms in the gap before bump 2 is accepted: broadcast rejected (BadNonce), recheck reports bump 1 once
+   → expected { ok: false, …(5) } to match object { ok: true, status: 'success', …(1) }
+(3 matching properties omitted from actual)
+ × test/feeBumpDeadline.sim.test.ts > status lookup failure > transient outage while bump 1 is mined: reported success once lookups recover (u5009 before the fix)
+   → expected { ok: false, …(5) } to match object { ok: true, status: 'success', …(1) }
+(3 matching properties omitted from actual)
+ × test/feeBumpDeadline.sim.test.ts > status lookup failure > outage that hides a confirmed original: loop keeps bumping, resubmit is rejected and the run is reported rbf_resubmit_failed although the chain says success
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain 30s ahead of wall: bump 1 confirms at the last good second and aborts one second later
+   → attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > no skew: bump 1 confirms at the last good second and aborts one second later
+   → attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain 30s behind wall: bump 1 confirms at the last good second and aborts one second later
+   → attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain clock ahead of the bot by more than the TTL: every attempt is dead on arrival even with the fix
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > base 0.1 STX, cap 0.15: one bump to the cap, then timeout_max_fee; fee never exceeds the cap
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > base fee above the cap is clamped and never re-signed
+   → attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > after timeout_max_fee the last tx is still in the mempool but already past its deadline: if it is mined later it can only abort u5009
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > after timeout (bump budget spent) the last tx is still in the mempool but already past its deadline: if it is mined later it can only abort u5009
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+ × test/feeBumpDeadline.sim.test.ts > the larger-withdrawal report > deadline stamping is size-independent, but a 60-bin withdrawal on the same flat fee ladder is priced out and lands after its last deadline (u5009 at 0.15 STX)
+   → attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > add: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+AssertionError: attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:536:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > swap: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+AssertionError: attempt 1 (swap) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:536:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-small: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:536:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-large: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+AssertionError: attempt 1 (withdraw-large) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:536:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > add: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > swap: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-small: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-large: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+AssertionError: chain: [["abort_by_response","(err u5009)",1796212920,1796213190]]: expected { ok: false, …(5) } to match object { ok: true, status: 'success' }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpDeadline.sim.test.ts:544:122
+    542|     c.policy = mineAttemptAfter(3, 30_000);
+    543|     const res = await run(op);
+    544|     expect(res, `chain: ${JSON.stringify(c.terminal().map((a) => [a.st…
+       |                                                                                                                          ^
+    545|       ok: true,
+    546|       status: 'success',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > configured TTL is honoured (TX_DEADLINE_SECONDS=300 and 45)
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":300},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":180},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":60},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-60}]: expected 1796213100 to be 1796213220 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213220
++ 1796213100
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:562:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > TTL == confirmation timeout (defaults): the original lands 5s after bump 1 and is past its own deadline -> one u5009 outcome, bump never reported
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:580:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > TTL 300 > confirmation timeout: the same race now confirms the original once
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":300},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":180}]: expected 1796213100 to be 1796213220 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213220
++ 1796213100
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:591:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > original confirms in the gap before bump 2 is accepted: broadcast rejected (BadNonce), recheck reports bump 1 once
+AssertionError: expected { ok: false, …(5) } to match object { ok: true, status: 'success', …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+    "txId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+  }
+
+ ❯ test/feeBumpDeadline.sim.test.ts:603:17
+    601|     c.lookupDown = (t) => t > 230_000 && t <= 240_000;
+    602|     const res = await run('swap');
+    603|     expect(res).toMatchObject({ ok: true, status: 'success', txId: `0x…
+       |                 ^
+    604|     expect(c.signs).toHaveLength(3); // bump 2 was signed, then reject…
+    605|     expect(c.attempts).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > status lookup failure > transient outage while bump 1 is mined: reported success once lookups recover (u5009 before the fix)
+AssertionError: expected { ok: false, …(5) } to match object { ok: true, status: 'success', …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+    "txId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+  }
+
+ ❯ test/feeBumpDeadline.sim.test.ts:618:17
+    616|     const res = await run('withdraw-large');
+    617|     expect(c.failedLookups).toBeGreaterThan(0);
+    618|     expect(res).toMatchObject({ ok: true, status: 'success', txId: `0x…
+       |                 ^
+    619|     expect(c.signs).toHaveLength(2);
+    620|     await expectSignatureInvariants(c, 'withdraw-large');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > status lookup failure > outage that hides a confirmed original: loop keeps bumping, resubmit is rejected and the run is reported rbf_resubmit_failed although the chain says success
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:635:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain 30s ahead of wall: bump 1 confirms at the last good second and aborts one second later
+ FAIL  test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > no skew: bump 1 confirms at the last good second and aborts one second later
+ FAIL  test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain 30s behind wall: bump 1 confirms at the last good second and aborts one second later
+AssertionError: attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:662:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain clock ahead of the bot by more than the TTL: every attempt is dead on arrival even with the fix
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:674:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > base 0.1 STX, cap 0.15: one bump to the cap, then timeout_max_fee; fee never exceeds the cap
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:684:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > base fee above the cap is clamped and never re-signed
+AssertionError: attempt 1 (add) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:702:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > after timeout_max_fee the last tx is still in the mempool but already past its deadline: if it is mined later it can only abort u5009
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:723:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > after timeout (bump budget spent) the last tx is still in the mempool but already past its deadline: if it is mined later it can only abort u5009
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0},{"attempt":2,"signedAtS":240,"deadlineMinusSignS":-120},{"attempt":3,"signedAtS":360,"deadlineMinusSignS":-240}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:723:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  test/feeBumpDeadline.sim.test.ts > the larger-withdrawal report > deadline stamping is size-independent, but a 60-bin withdrawal on the same flat fee ladder is priced out and lands after its last deadline (u5009 at 0.15 STX)
+AssertionError: attempt 1 (withdraw-small) deadline vs sign time; per-attempt: [{"attempt":0,"signedAtS":0,"deadlineMinusSignS":120},{"attempt":1,"signedAtS":120,"deadlineMinusSignS":0}]: expected 1796212920 to be 1796213040 // Object.is equality
+
+- Expected
++ Received
+
+- 1796213040
++ 1796212920
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.sim.test.ts:456:107
+    454|     const last = s.argHex.length - 1;
+    455|     const stamped = deadlineFromHex(s.argHex[last]);
+    456|     expect(stamped, `attempt ${i} (${op}) deadline vs sign time; per-a…
+       |                                                                                                           ^
+    457|       Math.floor(s.signMs / 1000) + ttl,
+    458|     );
+ ❯ test/feeBumpDeadline.sim.test.ts:753:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  23 failed (23)
+   Start at  19:20:36
+   Duration  2.83s (transform , setup , import , tests 2.40s, environment )
+
+# exit code: 1

@@ -1,0 +1,44 @@
+# commit: 49d5276 (49d52760286fdbe1725341ee55279c40aab4f696)
+# test file: test/feeBumpDeadline.sim.test.ts sha256=47e3d7c512f3089faaa757af9446e42aa1f3b16bfa3cee1f20b1322598762798
+# node: v24.22.1  vitest: vitest/4.1.12 linux-x64 node-v24.22.1
+# command: LOG_LEVEL=silent npx vitest run test/feeBumpDeadline.sim.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 /tmp/tmp.SwxrZ9DbN6/49d5276
+
+stdout | test/feeBumpDeadline.sim.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > add: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > swap: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-small: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-large: stuck tx is re-signed 3 times, each with a fresh deadline and nothing else changed
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > add: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > swap: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-small: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > withdraw-large: the final 0.15 STX bump mined 30s after broadcast succeeds (u5009 before the fix)
+ ✓ test/feeBumpDeadline.sim.test.ts > original + all three fee bumps, per operation > configured TTL is honoured (TX_DEADLINE_SECONDS=300 and 45)
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > TTL == confirmation timeout (defaults): the original lands 5s after bump 1 and is past its own deadline -> one u5009 outcome, bump never reported
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > TTL 300 > confirmation timeout: the same race now confirms the original once
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirming while a bump is in flight > original confirms in the gap before bump 2 is accepted: broadcast rejected (BadNonce), recheck reports bump 1 once
+ ✓ test/feeBumpDeadline.sim.test.ts > status lookup failure > transient outage while bump 1 is mined: reported success once lookups recover (u5009 before the fix)
+ ✓ test/feeBumpDeadline.sim.test.ts > status lookup failure > outage that hides a confirmed original: loop keeps bumping, resubmit is rejected and the run is reported rbf_resubmit_failed although the chain says success
+ ✓ test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain 30s ahead of wall: bump 1 confirms at the last good second and aborts one second later
+ ✓ test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > no skew: bump 1 confirms at the last good second and aborts one second later
+ ✓ test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain 30s behind wall: bump 1 confirms at the last good second and aborts one second later
+ ✓ test/feeBumpDeadline.sim.test.ts > clock skew between wall time (deadline source) and chain time (router check) > chain clock ahead of the bot by more than the TTL: every attempt is dead on arrival even with the fix
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > base 0.1 STX, cap 0.15: one bump to the cap, then timeout_max_fee; fee never exceeds the cap
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > base fee above the cap is clamped and never re-signed
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > after timeout_max_fee the last tx is still in the mempool but already past its deadline: if it is mined later it can only abort u5009
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > after timeout (bump budget spent) the last tx is still in the mempool but already past its deadline: if it is mined later it can only abort u5009
+stdout | test/feeBumpDeadline.sim.test.ts > the larger-withdrawal report > deadline stamping is size-independent, but a 60-bin withdrawal on the same flat fee ladder is priced out and lands after its last deadline (u5009 at 0.15 STX)
+[large-withdrawal] bytes 1-bin=988 60-bin=20340 market=60.7 uSTX/B {"1":{"reported":"success","chain":"success (ok true) attempt=1","fee":"75000","uStxPerByteAtCap":151.8},"60":{"reported":"timeout","chain":"abort_by_response (err u5009) attempt=3","fee":"150000","uStxPerByteAtCap":7.4}}
+
+ ✓ test/feeBumpDeadline.sim.test.ts > the larger-withdrawal report > deadline stamping is size-independent, but a 60-bin withdrawal on the same flat fee ladder is priced out and lands after its last deadline (u5009 at 0.15 STX)
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  19:20:40
+   Duration  4.25s (transform , setup , import , tests 3.83s, environment )
+
+# exit code: 0

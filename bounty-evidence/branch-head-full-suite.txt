@@ -1,0 +1,28 @@
+# branch head on main a447820: npm test, npm run typecheck, npm run build
+
+
+> bitflow-market-maker-public@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /workspace/bounty-work/kb1-feebump
+
+
+ Test Files  19 passed (19)
+      Tests  253 passed (253)
+   Start at  19:20:49
+   Duration  4.46s (transform 1.97s, setup , import 4.63s, tests 4.98s, environment )
+
+# npm test exit code: 0
+
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+# typecheck exit code: 0
+
+
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+
+# build exit code: 0
