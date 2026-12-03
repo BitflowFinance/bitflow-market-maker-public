@@ -156,6 +156,8 @@ No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay
 
 At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and the network error. If it says unreachable, every tick holds as `frozen` with `snapshot_fetch_failed` until the BFF answers. An SSL error such as `ERR_SSL_WRONG_VERSION_NUMBER` usually means something on your network answered in place of the real host. The preview bots on the local page use made-up data, so they keep running even when the BFF is blocked.
 
+A tick that freezes with `snapshot_fetch_failed: 503 Service Unavailable (…/current-bins) code="NODE_POSITION_SELECTION_MOVED"` and `detail="POSITION_DATA_DEGRADED"` means the BFF is up but Bitflow's position data is degraded. It is not caused by your wallet or env file, the answer is the same for every address, and it usually clears on its own. In dry run, wait a minute and tick again; a live bot keeps its bins in the pool and retries on the next tick.
+
 ## Setup
 
 ```bash

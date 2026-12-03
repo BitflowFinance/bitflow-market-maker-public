@@ -312,6 +312,22 @@ describe('a wallet with no position yet', () => {
     json: async () => ({ errorCode: 'NODE_POSITION_NOT_REGISTERED' }),
   };
 
+  const degraded = {
+    ok: false,
+    status: 503,
+    statusText: 'Service Unavailable',
+    json: async () => ({ detail: { error_code: 'POSITION_DATA_DEGRADED' }, errorCode: 'NODE_POSITION_SELECTION_MOVED' }),
+  };
+
+  it('says Bitflow position data is degraded, not just a bare 503, and never reads it as an empty book', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    vi.stubGlobal('fetch', route({ '/current-bins': degraded }));
+    // The wallet-history lookup must not even be needed: degraded data says nothing about the wallet.
+    await expect(fetchUserBins(POOL, SIGNER)).rejects.toThrow(
+      /POSITION_DATA_DEGRADED.*Bitflow's side.*retry on the next tick/,
+    );
+  });
+
   const nonces = { possible_next_nonce: 1, last_executed_tx_nonce: 0, last_mempool_tx_nonce: null };
   const history = (functions: string[], sender = SIGNER) => ({
     total: functions.length + 1,
