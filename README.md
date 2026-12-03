@@ -233,6 +233,8 @@ npm run backtest
 npm run fees
 ```
 
+`npm run backtest -- --pool stx` replays the recorded active-bin path against other curve half-widths. It marks the half-width of the latest recorded tick as current (6 for sBTC, 13 for STX with the pair files; `--current N` overrides it), skips ticks that never read the pool, and shows reps/day only once there is at least an hour of history.
+
 ## Pre-flight (before the first live tick)
 
 Tick every box. Any `no` means do not go live yet.
