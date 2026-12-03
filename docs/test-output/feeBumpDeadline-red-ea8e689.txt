@@ -1,0 +1,149 @@
+ea8e689
+ RUN  v4.1.12 <repo @ ea8e689>
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 0 27ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 1 14ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 2 6ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 3 6ms
+ × test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 0 13ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 1 12ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 2 8ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 3 7ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 0 12ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 1 10ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 2 9ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 3 9ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 0 9ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 1 10ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 2 9ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 3 13ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 0: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 12ms
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 1: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 10ms
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 2: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 11ms
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 3: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 13ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 0: reported once, as the original's success, with no second terminal outcome 7ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 1: reported once, as the original's success, with no second terminal outcome 7ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 2: reported once, as the original's success, with no second terminal outcome 7ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 3: reported once, as the original's success, with no second terminal outcome 5ms
+ × test/feeBumpDeadline.test.ts > status lookup failure > case 0: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 7ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > status lookup failure > case 1: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 7ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > status lookup failure > case 2: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 7ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ × test/feeBumpDeadline.test.ts > status lookup failure > case 3: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 7ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ ✓ test/feeBumpDeadline.test.ts > fee cap exhaustion > stops after TX_MAX_FEE_BUMPS with status "timeout" and never signs above the cap 11ms
+ × test/feeBumpDeadline.test.ts > fee cap exhaustion > stops with "timeout_max_fee" when the cap leaves no room for a higher fee 9ms
+   → expected 1795089720 to be 1795089842 // Object.is equality
+ ✓ test/feeBumpDeadline.test.ts > fee cap exhaustion > a base fee above the cap is clamped to the cap 3ms
+ × test/feeBumpDeadline.test.ts > clock skew between wall time and chain time > a chain clock that runs behind the wall clock only widens the window: fixed code still succeeds 9ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ ✓ test/feeBumpDeadline.test.ts > clock skew between wall time and chain time > a chain clock ahead of the wall clock shrinks the window by the skew; skew below TTL minus mining delay is survivable 3ms
+ ✓ test/feeBumpDeadline.test.ts > clock skew between wall time and chain time > KNOWN GAP: a deadline stamped from the wall clock has no skew margin; skew >= TTL aborts every attempt, bumps cannot help 4ms
+ × test/feeBumpDeadline.test.ts > the original bug, stated directly > the deadline stamped at prepare time is already in the past when the first replacement is signed 6ms
+   → expected 1795089720 to be greater than 1795089720
+ ✓ test/feeBumpDeadline.test.ts > KNOWN GAP: confirmation timeout equals the deadline window > a tx that finally mines just after its own deadline aborts and ends the run; no bump is sent 4ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 0
+ FAIL  test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 1
+ FAIL  test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 2
+ FAIL  test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 3
+ FAIL  test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 0
+ FAIL  test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 1
+ FAIL  test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 2
+ FAIL  test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 3
+ FAIL  test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 0
+ FAIL  test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 1
+ FAIL  test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 2
+ FAIL  test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 3
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+- Expected
++ Received
+- 1795089842
++ 1795089720
+ ❯ test/feeBumpDeadline.test.ts:229:54
+    227|
+    228|       expect(sim.txs.length).toBe(bumpsNeeded + 1);
+    229|       for (const t of sim.txs) expect(t.deadlineSec).toBe(deadlineAt(t…
+       |                                                      ^
+    230|       // the tx that finally mines must be a success: its deadline was…
+    231|       expect(res).toMatchObject({ ok: true, status: 'success', bumps: …
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+ FAIL  test/feeBumpDeadline.test.ts > status lookup failure > case 0: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines
+ FAIL  test/feeBumpDeadline.test.ts > status lookup failure > case 1: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines
+ FAIL  test/feeBumpDeadline.test.ts > status lookup failure > case 2: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines
+ FAIL  test/feeBumpDeadline.test.ts > status lookup failure > case 3: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+- Expected
++ Received
+- 1795089842
++ 1795089720
+ ❯ test/feeBumpDeadline.test.ts:297:54
+    295|       sim.failStatusLookups = new Set([1, 2, 3, 4]); // every lookup i…
+    296|       const res = await submitWithConfirmation(c.submit, BASE_FEE, c.n…
+    297|       for (const t of sim.txs) expect(t.deadlineSec).toBe(deadlineAt(t…
+       |                                                      ^
+    298|       expect(res).toMatchObject({ ok: true, status: 'success' });
+    299|       expect(sim.terminal()).toHaveLength(1);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+ FAIL  test/feeBumpDeadline.test.ts > fee cap exhaustion > stops with "timeout_max_fee" when the cap leaves no room for a higher fee
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+- Expected
++ Received
+- 1795089842
++ 1795089720
+ ❯ test/feeBumpDeadline.test.ts:323:52
+    321|     expect(res).toMatchObject({ ok: false, status: 'timeout_max_fee' }…
+    322|     expect(sim.txs.map((t) => Number(t.fee))).toEqual([50_000, 60_000]…
+    323|     for (const t of sim.txs) expect(t.deadlineSec).toBe(deadlineAt(t.s…
+       |                                                    ^
+    324|   });
+    325|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+ FAIL  test/feeBumpDeadline.test.ts > clock skew between wall time and chain time > a chain clock that runs behind the wall clock only widens the window: fixed code still succeeds
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+- Expected
++ Received
+  {
+    "bumps": 2,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+ ❯ test/feeBumpDeadline.test.ts:341:17
+    339|     const c = makeCases()[2];
+    340|     const res = await submitWithConfirmation(c.submit, BASE_FEE, c.nam…
+    341|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 2 …
+       |                 ^
+    342|   });
+    343|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+ FAIL  test/feeBumpDeadline.test.ts > the original bug, stated directly > the deadline stamped at prepare time is already in the past when the first replacement is signed
+AssertionError: expected 1795089720 to be greater than 1795089720
+ ❯ test/feeBumpDeadline.test.ts:377:36
+    375|     // Fixed: the replacement carries its own window and succeeds.
+    376|     // Before the fix it carried preparedDeadline and the router abort…
+    377|     expect(sim.txs[1].deadlineSec).toBeGreaterThan(preparedDeadline);
+       |                                    ^
+    378|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 1 …
+    379|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+ Test Files  1 failed (1)
+      Tests  19 failed | 17 passed (36)
+   Start at  20:50:32
+   Duration  1.23s (transform 296ms, setup 0ms, import 682ms, tests 326ms, environment 0ms)

@@ -1,0 +1,42 @@
+a447820
+ RUN  v4.1.12 <repo @ a447820>
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 0 27ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 1 17ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 2 6ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 0 fee bump(s): every signature carries sign time + TTL > case 3 8ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 0 7ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 1 7ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 2 7ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 1 fee bump(s): every signature carries sign time + TTL > case 3 7ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 0 11ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 1 6ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 2 7ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 2 fee bump(s): every signature carries sign time + TTL > case 3 7ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 0 11ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 1 9ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 2 8ms
+ ✓ test/feeBumpDeadline.test.ts > mined after 3 fee bump(s): every signature carries sign time + TTL > case 3 10ms
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 0: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 13ms
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 1: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 12ms
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 2: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 11ms
+ ✓ test/feeBumpDeadline.test.ts > replacement txs differ from the original only in fee and deadline > case 3: nonce, args, post-conditions and mode are identical; fee only rises, never above the cap 13ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 0: reported once, as the original's success, with no second terminal outcome 7ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 1: reported once, as the original's success, with no second terminal outcome 6ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 2: reported once, as the original's success, with no second terminal outcome 5ms
+ ✓ test/feeBumpDeadline.test.ts > original confirms while a bump is in flight > case 3: reported once, as the original's success, with no second terminal outcome 6ms
+ ✓ test/feeBumpDeadline.test.ts > status lookup failure > case 0: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 8ms
+ ✓ test/feeBumpDeadline.test.ts > status lookup failure > case 1: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 8ms
+ ✓ test/feeBumpDeadline.test.ts > status lookup failure > case 2: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 9ms
+ ✓ test/feeBumpDeadline.test.ts > status lookup failure > case 3: failed lookups are treated as "pending"; the next bump still carries a fresh deadline and the tx mines 7ms
+ ✓ test/feeBumpDeadline.test.ts > fee cap exhaustion > stops after TX_MAX_FEE_BUMPS with status "timeout" and never signs above the cap 9ms
+ ✓ test/feeBumpDeadline.test.ts > fee cap exhaustion > stops with "timeout_max_fee" when the cap leaves no room for a higher fee 7ms
+ ✓ test/feeBumpDeadline.test.ts > fee cap exhaustion > a base fee above the cap is clamped to the cap 3ms
+ ✓ test/feeBumpDeadline.test.ts > clock skew between wall time and chain time > a chain clock that runs behind the wall clock only widens the window: fixed code still succeeds 6ms
+ ✓ test/feeBumpDeadline.test.ts > clock skew between wall time and chain time > a chain clock ahead of the wall clock shrinks the window by the skew; skew below TTL minus mining delay is survivable 4ms
+ ✓ test/feeBumpDeadline.test.ts > clock skew between wall time and chain time > KNOWN GAP: a deadline stamped from the wall clock has no skew margin; skew >= TTL aborts every attempt, bumps cannot help 4ms
+ ✓ test/feeBumpDeadline.test.ts > the original bug, stated directly > the deadline stamped at prepare time is already in the past when the first replacement is signed 10ms
+ ✓ test/feeBumpDeadline.test.ts > KNOWN GAP: confirmation timeout equals the deadline window > a tx that finally mines just after its own deadline aborts and ends the run; no bump is sent 5ms
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  20:50:34
+   Duration  1.15s (transform 266ms, setup 0ms, import 619ms, tests 310ms, environment 0ms)
