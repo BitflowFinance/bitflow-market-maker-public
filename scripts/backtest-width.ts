@@ -11,12 +11,26 @@
 //   npm run backtest -- --pool stx           # data/metrics.<pool>.jsonl
 //   npm run backtest -- --hours 24           # rolling window only
 //   npm run backtest -- data/metrics.jsonl --widths 3,4,6,8,10
+//   npm run backtest -- --current 6        # compare against this half-width
 //
-// Dependency-free (node builtins only) so it runs without a build step.
+// "current" is the half-width of the latest recorded tick (signals.width), so it
+// follows the pair file (6 for sBTC, 13 for STX) and is always in the table.
+// Ticks with no pool read (decision "no_data", activeBinId -1) are skipped.
+// Below one hour of history reps/day is shown as "-" rather than extrapolated.
+//
+// Runs with tsx and no build step; the pure logic lives in src/backtestWidth.ts.
 
 import { readFileSync } from 'fs';
+import {
+  BacktestRow,
+  MIN_RATE_SPAN_HOURS,
+  parseRows,
+  resolveCurrentWidth,
+  spanHours,
+  widthTable,
+} from '../src/backtestWidth';
 
-const BIN_STEP_BPS = 10; // sBTC/USDCx pool bin step (10 bps per bin).
+const BIN_STEP_BPS = 10; // Both competition pools use a 10 bps bin step.
 
 const args = process.argv.slice(2);
 const flag = (name: string): string | undefined => {
@@ -29,14 +43,9 @@ const file =
   (pool ? `data/metrics.${pool}.jsonl` : 'data/metrics.sbtc.jsonl');
 const hoursArg = flag('--hours') ? Number(flag('--hours')) : undefined;
 const widths = (flag('--widths') || '3,4,5,6,8,10,12').split(',').map((s) => Math.max(1, Math.floor(Number(s))));
+const currentArg = flag('--current') ? Number(flag('--current')) : undefined;
 
-interface Row {
-  t: string;
-  activeBinId?: number;
-  signals?: Record<string, number>;
-}
-
-const parse = (path: string): Row[] => {
+const load = (path: string): BacktestRow[] => {
   let raw: string;
   try {
     raw = readFileSync(path, 'utf8');
@@ -44,68 +53,35 @@ const parse = (path: string): Row[] => {
     console.error(`cannot read ${path}: ${(err as Error).message}`);
     process.exit(1);
   }
-  const rows: Row[] = [];
-  for (const line of raw.split('\n')) {
-    const s = line.trim();
-    if (!s) continue;
-    try {
-      const r = JSON.parse(s) as Row;
-      if (typeof r.activeBinId === 'number' && Number.isFinite(r.activeBinId)) rows.push(r);
-    } catch {
-      // skip malformed
-    }
-  }
-  return rows;
+  return parseRows(raw);
 };
 
-// Replay the reposition rule for half-width W over a bin path; return reposition count.
-const repositions = (rows: Row[], w: number): number => {
-  if (rows.length === 0) return 0;
-  let center = rows[0].activeBinId as number;
-  let reps = 0;
-  for (const r of rows) {
-    const b = r.activeBinId as number;
-    if (Math.abs(b - center) > w) {
-      reps += 1;
-      center = b;
-    }
-  }
-  return reps;
-};
+const rows = load(file);
+if (rows.length === 0) {
+  console.error(`no bin rows in ${file} (ticks without a pool read are skipped; run a tick with --pool first)`);
+  process.exit(1);
+}
+const current = resolveCurrentWidth(rows, widths, currentArg);
+const sourceLabel =
+  current.source === 'recorded' ? 'from the last tick' : current.source === 'flag' ? 'from --current' : 'assumed: no width recorded';
+console.log(`file: ${file}   bin-path ticks: ${rows.length}   current half-width: ${current.width} (${sourceLabel})`);
 
-const spanHours = (rows: Row[]): number =>
-  rows.length < 2
-    ? 0
-    : (new Date(rows[rows.length - 1].t).getTime() - new Date(rows[0].t).getTime()) / 3_600_000;
-
-const currentWidth = Math.min(...widths);
-
-const report = (rows: Row[], label: string): void => {
-  const h = spanHours(rows);
-  const base = repositions(rows, currentWidth) || 1;
-  console.log(`\n== ${label}: ${rows.length} ticks over ${h.toFixed(1)}h ==`);
+const report = (slice: BacktestRow[], label: string): void => {
+  const h = spanHours(slice);
+  console.log(`\n== ${label}: ${slice.length} ticks over ${h.toFixed(1)}h ==`);
   console.log(
     `${'W(±bins)'.padStart(9)} ${'range'.padStart(7)} | ${'reps'.padStart(6)} ${'reps/day'.padStart(9)} | ${'vs cur'.padStart(7)} | ${'LVR~1/W'.padStart(8)}`,
   );
-  for (const w of widths) {
-    const reps = repositions(rows, w);
-    const perDay = h > 0 ? (reps / h) * 24 : 0;
-    const rangePct = ((2 * w + 1) * BIN_STEP_BPS) / 100;
-    const vsCur = base > 0 ? `${(((reps - base) / base) * 100).toFixed(0)}%` : '-';
-    const lvr = `${(currentWidth / w).toFixed(2)}x`;
-    const cur = w === currentWidth ? '  <- current' : '';
+  for (const r of widthTable(slice, widths, current.width, BIN_STEP_BPS)) {
+    const perDay = r.perDay === null ? '-' : r.perDay.toFixed(1);
     console.log(
-      `${String(w).padStart(9)} ${(`±${rangePct.toFixed(1)}%`).padStart(7)} | ${String(reps).padStart(6)} ${perDay.toFixed(1).padStart(9)} | ${vsCur.padStart(7)} | ${lvr.padStart(8)}${cur}`,
+      `${String(r.width).padStart(9)} ${(`±${r.rangePct.toFixed(1)}%`).padStart(7)} | ${String(r.reps).padStart(6)} ${perDay.padStart(9)} | ${r.vsCurrent.padStart(7)} | ${`${r.lvr.toFixed(2)}x`.padStart(8)}${r.current ? '  <- current' : ''}`,
     );
   }
+  if (h < MIN_RATE_SPAN_HOURS) {
+    console.log(`(under ${MIN_RATE_SPAN_HOURS}h of history: reps/day not extrapolated)`);
+  }
 };
-
-const rows = parse(file);
-if (rows.length === 0) {
-  console.error(`no bin rows in ${file}`);
-  process.exit(1);
-}
-console.log(`file: ${file}   bin-path ticks: ${rows.length}`);
 
 if (hoursArg && hoursArg > 0) {
   const cutoff = new Date(rows[rows.length - 1].t).getTime() - hoursArg * 3_600_000;
