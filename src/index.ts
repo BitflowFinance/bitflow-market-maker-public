@@ -1,13 +1,16 @@
+import { existsSync, readdirSync } from 'fs';
 import { Server } from 'http';
 import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
-import { CONFIG, hydrateTokenMetadata } from './config';
+import { CONFIG, ENV_FILE_SOURCE, hydrateTokenMetadata } from './config';
+import { drySignerNote, envSetupProblem, listEnvProfiles, signerAddressProblem } from './envCheck';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
-import { runTick } from './mm';
+import { TickResult, runTick } from './mm';
+import { onceExitCode } from './onceExit';
 import { runSbtcWithdraw } from './sbtcWithdraw';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
@@ -177,17 +180,19 @@ const resolvePool = async (): Promise<void> => {
   }
 };
 
-const safeTick = async (): Promise<void> => {
+const safeTick = async (): Promise<TickResult | null> => {
   if (running) {
     logInfo('[index] previous tick still running, skipping');
-    return;
+    return null;
   }
   running = true;
   try {
     const result = await runTick();
     recordTick(result);
+    return result;
   } catch (err) {
     logError(`[index] tick failed error="${(err as Error).message}"`);
+    return null;
   } finally {
     running = false;
   }
@@ -199,6 +204,24 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  const envProblem = envSetupProblem({
+    envFile: CONFIG.ENV_FILE,
+    source: ENV_FILE_SOURCE,
+    profile: CONFIG.POOL_PROFILE,
+    envFileExists: existsSync(CONFIG.ENV_FILE),
+    poolId: CONFIG.POOL_ID,
+    cwd: process.cwd(),
+    needsPool: !process.argv.includes('--sbtc-withdraw') && !process.argv.includes('--usdcx-withdraw'),
+    ...listEnvProfiles(readdirSync(process.cwd())),
+  }) || signerAddressProblem(CONFIG.SIGNER_ADDRESS, CONFIG.STACKS_NETWORK_VERSION, CONFIG.ENV_FILE);
+  if (envProblem) {
+    logError(`[index] ${envProblem}`);
+    process.exitCode = 1;
+    return;
+  }
+  const signerNote = drySignerNote(CONFIG.EXECUTION_MODE, CONFIG.SIGNER_ADDRESS, CONFIG.ENV_FILE);
+  if (signerNote) logWarn(`[index] ${signerNote}`);
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
@@ -254,7 +277,13 @@ const main = async (): Promise<void> => {
   initMetrics();
 
   if (once) {
-    await safeTick();
+    const result = await safeTick();
+    process.exitCode = onceExitCode(result ? result.decision : null);
+    if (process.exitCode !== 0) {
+      logWarn(
+        `[index] --once tick did not complete decision="${result ? result.decision : 'error'}" reason="${result?.reason || ''}" exit=${process.exitCode}`,
+      );
+    }
     return;
   }
 

@@ -144,7 +144,7 @@ What you need before `npm install`. Facts only; how much to fund is your decisio
 
    Whichever route you use, verify the contract address of the token you receive matches the contract address of the token in the pair file (`BASE_TOKEN_CONTRACT` / `QUOTE_TOKEN_CONTRACT`).
 
-No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay blank too; the bot then uses the public Hiro API, which is rate limited. Set your own node or a paid endpoint if you see `429` errors in the log.
+No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay blank too; the bot then uses the public Hiro API, which is rate limited. Set your own node or a paid endpoint if you see `429` errors in the log. The reference price comes from CoinGecko's keyless API, which also answers `429` after about ten ticks in a few minutes; the tick then freezes with `coingecko 429` in the reason. Wait a minute, or set `COINGECKO_API_KEY` (a free demo key also needs `COINGECKO_BASE_URL=https://api.coingecko.com/api/v3`).
 
 **Network access.** The bot makes outbound HTTPS calls to these hosts, so a VPN, corporate proxy, firewall or web filter must let them through:
 
@@ -161,10 +161,14 @@ At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and t
 ```bash
 npm install
 cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
-# Fill SIGNER_ADDRESS. For live, also SIGNER_KEY (must match).
+# Dry run needs no wallet: with SIGNER_ADDRESS blank the tick plans against
+# empty balances. Fill SIGNER_ADDRESS to plan against a real wallet's balances.
+# For live, also SIGNER_KEY (must match).
 # STACKS_NODE_URL and BFF_API_KEY are optional (see Prerequisites).
 # Token asset names + decimals are resolved from the BFF at startup.
 ```
+
+`--pool sbtc` loads `.env.sbtc` from the directory you run in, so run from the repo root. If that file is missing, the bot exits with an error naming the `cp` command instead of ticking with no pool. It also stops at startup, naming the problem, when `SIGNER_ADDRESS` is set but is not a mainnet wallet address (`SP…` or `SM…`).
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
@@ -183,6 +187,8 @@ node dist/index.js --pool stx
 ```
 
 `EXECUTION_MODE=dry_run` (default) logs the plan and does not sign. Set `live` in the pair env file to broadcast.
+
+`--once` (and so `npm run tick`) exits `0` only when the tick ends in `hold` or `rebalance`. It exits `2` when the tick froze (a guardrail, the BFF or CoinGecko answering errors), had no data, or threw; the last log line says why, and a transient cause often clears on a retry. It exits `1` when startup fails, for example a missing env file.
 
 **Stopping:** `Ctrl+C` shuts down cleanly. `Ctrl+Z` is converted to a clean shutdown (a suspended bot would freeze mid-tick and keep the metrics port bound). A parent-death watchdog also exits if the process is orphaned.
 
@@ -239,7 +245,7 @@ Tick every box. Any `no` means do not go live yet.
 
 ```
 [ ] npm test and npm run build pass
-[ ] Dry-run tick clean: npm run tick -- --pool sbtc ends with decision="hold" or
+[ ] Dry-run tick clean: npm run tick -- --pool sbtc exits 0 and ends with decision="hold" or
     "rebalance" plus "dry_run: plan logged", not "frozen" or an error
 [ ] The tick's `wallet` line shows both tokens and the `active_bin` line shows a price
 [ ] The tick's `ref price` line shows d_bps below DIVERGENCE_WARN_BPS
