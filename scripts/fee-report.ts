@@ -13,42 +13,109 @@
 //   npm run fees -- --max-tx 200 --verbose
 //
 // Dependency-free (node builtins + global fetch) so it runs without a build step.
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
+import { resolve } from 'path';
 
 const HIRO = process.env.HIRO_API_URL || 'https://api.hiro.so';
 const HIRO_KEY = process.env.HIRO_API_KEY || '';
 
 const args = process.argv.slice(2);
-const flag = (name: string): string | undefined => {
-  const i = args.indexOf(name);
-  return i >= 0 ? args[i + 1] : undefined;
+const flagFrom = (argv: string[], name: string): string | undefined => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : undefined;
 };
+const flag = (name: string): string | undefined => flagFrom(args, name);
 const has = (name: string): boolean => args.includes(name);
 
-const pool = flag('--pool') || 'sbtc';
+const pool = flag('--pool') || process.env.POOL_PROFILE || 'sbtc';
 const maxTx = Math.max(1, Number(flag('--max-tx') || 500));
 const verbose = has('--verbose');
 // Optional: restrict to one pool contract (this wallet may have traded several).
 // Accepts a full contract or any substring, e.g. --pool-contract sbtc-usdcx.
 const poolFilter = flag('--pool-contract');
 
-// Resolve the wallet: explicit --address wins, else SIGNER_ADDRESS from .env.<pool>.
-const resolveAddress = (): string => {
-  const explicit = flag('--address');
-  if (explicit) return explicit;
-  for (const file of [`.env.${pool}`, '.env']) {
-    try {
-      const m = readFileSync(file, 'utf8').match(/^\s*SIGNER_ADDRESS\s*=\s*(\S+)/m);
-      if (m) return m[1];
-    } catch {
-      // next
+// c32 alphabet used by Stacks mainnet/testnet principals (excludes I, L, O, U).
+const STACKS_PRINCIPAL_RE = /^S[PMTN][0-9A-HJ-NP-Z]{33,45}$/;
+
+export const isValidStacksPrincipal = (value: string): boolean => STACKS_PRINCIPAL_RE.test(value);
+
+// Match horizontal whitespace only (`[ \t]*`) so an empty `SIGNER_ADDRESS=` line
+// in `.env.<pool>` never crosses `\r?\n` and swallows the next key (`SIGNER_KEY=`).
+export const parseEnvAddress = (content: string): string | null => {
+  for (const rawLine of content.split(/\r?\n/)) {
+    const m = rawLine.match(/^[ \t]*SIGNER_ADDRESS[ \t]*=[ \t]*(.*)$/);
+    if (!m) continue;
+    let val = m[1].trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1).trim();
+    } else {
+      const commentIdx = val.indexOf('#');
+      if (commentIdx >= 0) val = val.slice(0, commentIdx).trim();
     }
+    return val || null;
   }
-  console.error('no wallet: pass --address SP... or set SIGNER_ADDRESS in .env.' + pool);
-  process.exit(1);
+  return null;
 };
 
-const address = resolveAddress();
+export type ResolvedAddress =
+  | { ok: true; address: string }
+  | { ok: false; message: string };
+
+// Resolve the wallet: explicit --address wins, then --env / ENV_FILE / .env.<pool> / .env.
+export const resolveFeeReportAddress = (
+  argv: string[],
+  env: NodeJS.ProcessEnv = process.env,
+  cwd: string = process.cwd(),
+): ResolvedAddress => {
+  const explicit = flagFrom(argv, '--address')?.trim();
+  if (explicit) {
+    if (!isValidStacksPrincipal(explicit)) {
+      return {
+        ok: false,
+        message: `invalid Stacks address "${explicit}": pass a valid SP.../SM... principal via --address`,
+      };
+    }
+    return { ok: true, address: explicit };
+  }
+
+  const chosenPool = flagFrom(argv, '--pool') || env.POOL_PROFILE || 'sbtc';
+  const explicitEnv = flagFrom(argv, '--env') || env.ENV_FILE;
+  const candidates = explicitEnv ? [explicitEnv] : [`.env.${chosenPool}`, '.env'];
+
+  let sawEnvFile = false;
+  let lastEnvLabel = candidates[0];
+  for (const rel of candidates) {
+    const full = resolve(cwd, rel);
+    if (!existsSync(full)) continue;
+    sawEnvFile = true;
+    lastEnvLabel = rel;
+    try {
+      const candidate = parseEnvAddress(readFileSync(full, 'utf8'));
+      if (!candidate) continue;
+      if (!isValidStacksPrincipal(candidate)) {
+        return {
+          ok: false,
+          message: `invalid SIGNER_ADDRESS "${candidate}" in ${rel}: set a valid SP.../SM... principal or pass --address`,
+        };
+      }
+      return { ok: true, address: candidate };
+    } catch {
+      // try next candidate
+    }
+  }
+
+  if (sawEnvFile) {
+    return {
+      ok: false,
+      message: `SIGNER_ADDRESS is empty in ${lastEnvLabel} (expected in wallet-less dry_run); pass --address SP... or set SIGNER_ADDRESS to inspect on-chain fees`,
+    };
+  }
+  return {
+    ok: false,
+    message: `no wallet: pass --address SP... or set SIGNER_ADDRESS in .env.${chosenPool}`,
+  };
+};
+
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 const getJson = async <T>(url: string): Promise<T> => {
@@ -159,6 +226,13 @@ const scanTx = async (txId: string): Promise<{ [k in FeeKind]: bigint } | null> 
 };
 
 const main = async (): Promise<void> => {
+  const resolved = resolveFeeReportAddress(args);
+  if (!resolved.ok) {
+    console.error(resolved.message);
+    process.exitCode = 1;
+    return;
+  }
+  const address = resolved.address;
   console.log(`wallet:  ${address}`);
   console.log(`api:     ${HIRO}${HIRO_KEY ? ' (keyed)' : ''}`);
   if (poolFilter) console.log(`pool:    only legs matching "${poolFilter}"`);
@@ -215,7 +289,9 @@ const main = async (): Promise<void> => {
   console.log('LP share. liquidity = add-liquidity composition fee. variable = dynamic (off).');
 };
 
-main().catch((err) => {
-  console.error(`fee-report failed: ${(err as Error).message}`);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(`fee-report failed: ${(err as Error).message}`);
+    process.exitCode = 1;
+  });
+}
