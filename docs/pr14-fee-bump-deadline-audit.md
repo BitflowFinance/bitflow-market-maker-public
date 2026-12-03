@@ -1,8 +1,8 @@
 # Independent Verification of PR #14 (Fee-Bump Deadline Fix)
 
 - **Commits verified:** `ea8e689` (pre-PR #14), `49d5276` (PR #14 merge), `a447820` (`main` HEAD)
-- **Verification suite:** [`test/feeBumpDeadline.verify.test.ts`](../test/feeBumpDeadline.verify.test.ts) (16 simulated-clock / simulated-chain tests; zero network calls, zero live signing)
-- **Red / Green proof:** **16/16 FAIL** on `ea8e689` (all genuine deadline/`u5009` assertion failures, no missing-export crashes) → **16/16 PASS** on `49d5276` and `a447820`; full repo check passes (`npm test`: 246/246, `npm run typecheck`, `npm run build`).
+- **Verification suite:** [`test/feeBumpDeadline.verify.test.ts`](../test/feeBumpDeadline.verify.test.ts) (20 simulated-clock / simulated-chain tests covering builders and end-to-end `primitives.*` paths; `globalThis.fetch` stubbed to guarantee zero live network calls and zero live signing)
+- **Red / Green proof:** **20/20 FAIL** on `ea8e689` (all genuine deadline/`u5009` assertion failures, no missing-export crashes) → **20/20 PASS** on `49d5276` and `a447820`; full repo check passes (`npm test`: 250/250, `npm run typecheck`, `npm run build`).
 
 ---
 
@@ -37,7 +37,7 @@ The recurrence on large withdrawals is **not** a bug in PR #14's re-stamping log
    Even at bump #3's `0.15 STX` cap, a 37-bin withdrawal pays **`5.6×` less fee-per-byte** than an unbumped 1-bin withdrawal at `0.05 STX`, while also consuming far more Clarity read/write/runtime budget. Under normal congestion it queues past 120s across every bump.
 
 2. **Zero slack (`TX_DEADLINE_SECONDS === TX_CONFIRMATION_TIMEOUT_MS === 120s`) + poll overshoot.**
-   Defaults set both windows to 120s (`src/config.ts:215,263`). A tx signed at $t$ expires at $t + 120\text{s}$ — the exact moment `pollOutcome` (`src/wallet.ts:229,267`) gives up. Because `pollOutcome` queries all candidate `txIds` sequentially (`src/wallet.ts:230-235`, including already-superseded `dropped_replace_by_fee` txs) and `fetchJson` has no `AbortController` timeout (`src/stacks.ts:132-138`) with 3 exponential retries (`1s + 2s + 4s = 7s` per failed lookup, `src/stacks.ts:15-27`), the loop overshoots 120s. Once bump #3 (or an unrevoked earlier bump still in a miner's block template) is mined after $t + 120\text{s}$, the router aborts with `ERR_DEADLINE_PASSED (u5009)` while charging the bumped fee.
+   Defaults set both windows to 120s (`src/config.ts:215,263`). A tx signed at $t$ expires at $t + 120\text{s}$ — the exact moment `pollOutcome` (`src/wallet.ts:229,267`) gives up. Because `pollOutcome` queries all candidate `txIds` sequentially (`src/wallet.ts:230-235`, including already-superseded `dropped_replace_by_fee` txs) and `fetchJson` has no `AbortController` timeout (`src/stacks.ts:132-151`) with 3 exponential retries (`1s + 2s + 4s = 7s` per failed lookup, `src/stacks.ts:15-27`), the loop overshoots 120s. Once bump #3 (or an unrevoked earlier bump still in a miner's block template) is mined after $t + 120\text{s}$, the router aborts with `ERR_DEADLINE_PASSED (u5009)` while charging the bumped fee.
 
 ---
 
@@ -58,20 +58,20 @@ The recurrence on large withdrawals is **not** a bug in PR #14's re-stamping log
 
 1. **Decouple deadline from confirmation timeout:** Give `TX_DEADLINE_SECONDS` positive slack over `TX_CONFIRMATION_TIMEOUT_MS` (e.g. `240s`–`300s` vs. `120s` timeout) and anchor deadlines to `Math.max(Math.floor(Date.now() / 1000), lastKnownChainBlockTimeSec) + TX_DEADLINE_SECONDS`.
 2. **Scale fees or chunk large withdrawals:** Scale `estimateFee()` (and raise/scale the withdraw fee ceiling) by serialized tx byte length / bin count, or batch withdrawals to `<= 10–12` bins per call.
-3. **Fix per-tx fee tracking & poll hygiene in `src/wallet.ts`:** Map `txId -> fee` so `SubmitResult.fee` reflects the tx that actually confirmed; stop re-polling txIds once `dropped_replace_by_fee` is seen; add an `AbortController` timeout to `fetchJson` (`src/stacks.ts:132-138`); distinguish RPC errors from `pending` in `getTransaction`.
+3. **Fix per-tx fee tracking & poll hygiene in `src/wallet.ts`:** Map `txId -> fee` so `SubmitResult.fee` reflects the tx that actually confirmed; stop re-polling txIds once `dropped_replace_by_fee` is seen; add an `AbortController` timeout to `fetchJson` (`src/stacks.ts:132-151`); distinguish RPC errors from `pending` in `getTransaction`.
 
 ---
 
 ## 5. Verification Coverage & Reproducibility
 
 ```bash
-# Against main (a447820) or PR #14 merge (49d5276): 16/16 PASS
+# Against main (a447820) or PR #14 merge (49d5276): 20/20 PASS
 npx vitest run test/feeBumpDeadline.verify.test.ts --reporter=verbose
 
-# Full repo checks on main (a447820): 246/246 PASS
+# Full repo checks on main (a447820): 250/250 PASS
 npm test && npm run typecheck && npm run build
 
-# Red-before proof on ea8e689 (exact same test file, unmodified): 16/16 FAIL
+# Red-before proof on ea8e689 (exact same test file, unmodified): 20/20 FAIL
 git worktree add --detach /tmp/check-ea8e689 ea8e689
 cp test/feeBumpDeadline.verify.test.ts /tmp/check-ea8e689/test/
 (cd /tmp/check-ea8e689 && npx vitest run test/feeBumpDeadline.verify.test.ts --reporter=verbose)

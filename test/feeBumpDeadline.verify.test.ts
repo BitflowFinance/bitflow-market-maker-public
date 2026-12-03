@@ -11,6 +11,7 @@ import {
   poolRef,
 } from '../src/liquidity';
 import { buildSwapCall } from '../src/swap';
+import { swap as swapPrimitive, withdrawLiquidity as withdrawLiquidityPrimitive } from '../src/primitives';
 import { signAndBroadcast, submitWithConfirmation } from '../src/wallet';
 
 // ---------------------------------------------------------------------------
@@ -237,6 +238,7 @@ class SimulatedChain {
 }
 
 const chain = new SimulatedChain();
+let mockHttpHandler: ((url: string) => unknown) | null = null;
 
 vi.mock('stacks-tx-v7', async () => {
   const actual = await vi.importActual<typeof import('stacks-tx-v7')>('stacks-tx-v7');
@@ -315,7 +317,15 @@ vi.mock('../src/stacks', async () => {
   const actual = await vi.importActual<typeof import('../src/stacks')>('../src/stacks');
   return {
     ...actual,
-    fetchJson: async (url: string) => chain.pollTxStatus(url),
+    fetchJson: async (url: string) => {
+      if (/\/extended\/v1\/tx\/0x[0-9a-fA-F]{64}$/.test(url)) {
+        return chain.pollTxStatus(url);
+      }
+      if (mockHttpHandler) {
+        return mockHttpHandler(url);
+      }
+      throw new Error(`unexpected fetchJson URL in simulated-clock test: ${url}`);
+    },
   };
 });
 
@@ -379,15 +389,20 @@ const assertSignatureInvariants = (
 
     // 1. Fresh deadline = floor(signTime / 1000) + configured TX_DEADLINE_SECONDS
     expect(rec.deadline).toBe(expectedDeadline);
+    expect(rec.deadline).toBeGreaterThan(Math.floor(rec.signTimeMs / 1000));
     if (i > 0) {
       expect(rec.deadline).toBeGreaterThan(records[i - 1].deadline);
       expect(rec.fee).toBeGreaterThan(records[i - 1].fee);
+      expect(rec.contractAddress).toBe(records[0].contractAddress);
+      expect(rec.contractName).toBe(records[0].contractName);
+      expect(rec.functionName).toBe(records[0].functionName);
     }
 
-    // 2. Fixed nonce and bounded geometric fee schedule
+    // 2. Fixed nonce, bounded geometric fee schedule, and invariant fee cap
     expect(rec.nonce).toBe(expected.nonce);
     expect(rec.fee).toBe(expected.fees[i]);
     expect(rec.fee <= maxFee).toBe(true);
+    expect(BigInt(CONFIG.MAX_TX_FEE_USTX)).toBe(maxFee);
 
     // 3. Every non-deadline arg (amounts, bins, slippage, min-out, tolerance) is byte-identical
     expect(rec.argsHex.slice(0, -1)).toEqual(expected.initialArgsHex.slice(0, -1));
@@ -406,9 +421,18 @@ const assertZeroDuplicateTerminalOutcomes = (nonce: number, expectedTerminalCoun
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(T0);
+  vi.stubGlobal('fetch', async (url: unknown) => {
+    throw new Error(`unexpected live network fetch in offline verification test: ${String(url)}`);
+  });
+  mockHttpHandler = null;
   chain.reset();
   Object.assign(CONFIG, {
     SIGNER_KEY: 'stubbed-key-no-live-signing',
+    BFF_API_BASE_URL: 'https://bff.offline.test',
+    BFF_API_VERSION: 'v2',
+    BFF_MAX_TIP_LAG: 0,
+    ENABLE_WITHDRAW_LIQUIDITY: true,
+    ENABLE_SWAP: true,
     TX_DEADLINE_SECONDS: 120,
     TX_CONFIRMATION_TIMEOUT_MS: 120_000,
     TX_POLL_INTERVAL_MS: 1,
@@ -422,7 +446,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.useRealTimers();
+  mockHttpHandler = null;
   Object.assign(CONFIG, savedConfig);
 });
 
@@ -1119,5 +1145,224 @@ describe('fee-cap exhaustion and configured TTL behavior', () => {
       postConditionMode: call.postConditionMode,
     });
     assertZeroDuplicateTerminalOutcomes(72, 1);
+  });
+
+  it('re-stamps even the original submit after prepare-to-sign delay and stops at bump 0 when already at fee cap', async () => {
+    const call = buildWithdrawLiquidityCall(testPool(), makeWithdrawPositions(2), SIGNER, {
+      deadline: makeDeadline(T0),
+    });
+    const snapshotArgsHex = serializeV7Args(call.functionArgs);
+    const snapshotPcsHex = serializeV7PostConditions(call.postConditions);
+
+    // Simulate 20s spent in preflight/prepare between call construction and first sign.
+    chain.advanceWallMs(20_000);
+
+    const res = await submitWithConfirmation(
+      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 73, fee }),
+      BigInt(150_000),
+      'verify cap exhaustion at bump 0 after prep delay',
+    );
+
+    expect(res).toMatchObject({
+      ok: false,
+      status: 'timeout_max_fee',
+      fee: BigInt(150_000),
+      bumps: 0,
+    });
+    // Original tx MUST carry floor((T0 + 20s) / 1000) + 120, not stale prepare-time T0 + 120.
+    assertSignatureInvariants(chain.signs, {
+      nonce: 73,
+      fees: [BigInt(150_000)],
+      initialArgsHex: snapshotArgsHex,
+      initialPostConditionsHex: snapshotPcsHex,
+      postConditionMode: call.postConditionMode,
+      maxFeeUstx: BigInt(150_000),
+    });
+    assertZeroDuplicateTerminalOutcomes(73, 0);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 8. End-to-end primitive paths (BFF snapshot -> prepare* -> submitWithConfirmation)
+// ---------------------------------------------------------------------------
+
+const installMockBffFixture = (binCount: number, shareScale = BigInt(1_000_000)): number[] => {
+  const half = Math.floor(binCount / 2);
+  const signedIds = Array.from({ length: binCount }, (_, i) => i - half);
+  const unsignedIds = signedIds.map((s) => s + 500);
+  const totalShares = shareScale * BigInt(2);
+
+  mockHttpHandler = (url: string) => {
+    if (url.includes(`/quotes/v2/pools/${POOL}`)) {
+      return {
+        pool_id: POOL,
+        pool_token: POOL,
+        token_x: CONFIG.BASE_TOKEN_CONTRACT,
+        token_y: CONFIG.QUOTE_TOKEN_CONTRACT,
+        bin_step: 10,
+        active_bin: 0,
+        pool_status: true,
+        active: true,
+        quotable: true,
+        x_protocol_fee: 100,
+        x_provider_fee: 900,
+        x_variable_fee: 0,
+        y_protocol_fee: 100,
+        y_provider_fee: 900,
+        y_variable_fee: 0,
+        core_address: 'SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-core-v-1-1',
+      };
+    }
+    if (url.includes(`/quotes/v2/bins/${POOL}`)) {
+      return {
+        success: true,
+        pool_id: POOL,
+        bins: signedIds.map((signed) => ({
+          bin_id: signed,
+          reserve_x: signed >= 0 ? '2000000' : '0',
+          reserve_y: signed <= 0 ? '1200000000' : '0',
+          price: String(Math.round(600 * (1 + signed * 0.001) * 1e8)),
+          liquidity: totalShares.toString(),
+        })),
+      };
+    }
+    if (url.includes(`/app/v2/users/${SIGNER}/positions/${POOL}/current-bins`)) {
+      return {
+        clean: true,
+        complete: true,
+        reservesComplete: true,
+        tipLag: 0,
+        bins: signedIds.map((signed) => ({
+          binIdUnsigned: signed + 500,
+          binIdSigned: signed,
+          userShares: shareScale.toString(),
+          binShares: totalShares.toString(),
+          reserveX: signed >= 0 ? '2000000' : '0',
+          reserveY: signed <= 0 ? '1200000000' : '0',
+        })),
+      };
+    }
+    if (url.includes(`/extended/v1/address/${SIGNER}/balances`)) {
+      return {
+        stx: { balance: '10000000' },
+        fungible_tokens: {
+          [`${CONFIG.BASE_TOKEN_CONTRACT}::${CONFIG.BASE_ASSET_NAME}`]: { balance: '5000000' },
+          [`${CONFIG.QUOTE_TOKEN_CONTRACT}::${CONFIG.QUOTE_ASSET_NAME}`]: { balance: '5000000000' },
+        },
+      };
+    }
+    throw new Error(`unexpected mocked BFF/API URL: ${url}`);
+  };
+  return unsignedIds;
+};
+
+describe('end-to-end primitives (BFF snapshot -> prepare* -> RBF confirmation)', () => {
+  it('primitives.withdrawLiquidity drives a small 1-bin withdrawal through original + 3 bumps to success', async () => {
+    const binIds = installMockBffFixture(1);
+
+    chain.reset({
+      roundStepMs: 30_000,
+      onPoll: (txId, _pollIdx, c) => {
+        const txs = c.txsByNonce.get(81) ?? [];
+        if (txs.length === 4 && txId === txs[3].txId && !c.minedByNonce.has(81)) {
+          c.mineTx(txId);
+        }
+      },
+    });
+
+    const res = await withdrawLiquidityPrimitive(POOL, binIds, {
+      address: SIGNER,
+      nonce: 81,
+      fee: BigInt(50_000),
+    });
+
+    expect(res).toMatchObject({
+      ok: true,
+      submitted: true,
+      note: 'success',
+      feeUstx: BigInt(150_000),
+    });
+    expect(chain.signs).toHaveLength(4);
+    assertSignatureInvariants(chain.signs, {
+      nonce: 81,
+      fees: [BigInt(50_000), BigInt(75_000), BigInt(112_500), BigInt(150_000)],
+      initialArgsHex: chain.signs[0].argsHex,
+      initialPostConditionsHex: chain.signs[0].postConditionsHex,
+      postConditionMode: chain.signs[0].postConditionMode,
+    });
+    assertZeroDuplicateTerminalOutcomes(81, 1);
+  });
+
+  it('primitives.withdrawLiquidity drives a large 37-bin withdrawal (1e12 shares/bin) through original + 3 bumps to success', async () => {
+    const binIds = installMockBffFixture(37, BigInt(1_000_000_000_000));
+
+    chain.reset({
+      roundStepMs: 35_000,
+      onPoll: (txId, _pollIdx, c) => {
+        const txs = c.txsByNonce.get(82) ?? [];
+        if (txs.length === 4 && txId === txs[3].txId && !c.minedByNonce.has(82)) {
+          c.mineTx(txId);
+        }
+      },
+    });
+
+    const res = await withdrawLiquidityPrimitive(POOL, binIds, {
+      address: SIGNER,
+      nonce: 82,
+      fee: BigInt(50_000),
+    });
+
+    expect(res).toMatchObject({
+      ok: true,
+      submitted: true,
+      note: 'success',
+      feeUstx: BigInt(150_000),
+    });
+    expect(chain.signs).toHaveLength(4);
+    expect(chain.signs[0].postConditionsHex).toHaveLength(40);
+    assertSignatureInvariants(chain.signs, {
+      nonce: 82,
+      fees: [BigInt(50_000), BigInt(75_000), BigInt(112_500), BigInt(150_000)],
+      initialArgsHex: chain.signs[0].argsHex,
+      initialPostConditionsHex: chain.signs[0].postConditionsHex,
+      postConditionMode: chain.signs[0].postConditionMode,
+    });
+    assertZeroDuplicateTerminalOutcomes(82, 1);
+  });
+
+  it('primitives.swap drives BFF-prepared swap through original + 3 bumps to success', async () => {
+    installMockBffFixture(5);
+
+    chain.reset({
+      roundStepMs: 35_000,
+      onPoll: (txId, _pollIdx, c) => {
+        const txs = c.txsByNonce.get(83) ?? [];
+        if (txs.length === 4 && txId === txs[3].txId && !c.minedByNonce.has(83)) {
+          c.mineTx(txId);
+        }
+      },
+    });
+
+    const res = await swapPrimitive(POOL, 'base', BigInt(500_000), {
+      address: SIGNER,
+      nonce: 83,
+      fee: BigInt(50_000),
+    });
+
+    expect(res).toMatchObject({
+      ok: true,
+      submitted: true,
+      note: 'success',
+      feeUstx: BigInt(150_000),
+    });
+    expect(chain.signs).toHaveLength(4);
+    assertSignatureInvariants(chain.signs, {
+      nonce: 83,
+      fees: [BigInt(50_000), BigInt(75_000), BigInt(112_500), BigInt(150_000)],
+      initialArgsHex: chain.signs[0].argsHex,
+      initialPostConditionsHex: chain.signs[0].postConditionsHex,
+      postConditionMode: chain.signs[0].postConditionMode,
+    });
+    assertZeroDuplicateTerminalOutcomes(83, 1);
   });
 });
