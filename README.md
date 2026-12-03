@@ -168,6 +168,8 @@ cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
+The tick exits 1 before any network call if the pair env file is missing, `POOL_ID` is unset, or `SIGNER_ADDRESS` is unset or invalid, and names the exact fix. Bridge withdrawals (`--sbtc-withdraw` / `--usdcx-withdraw`) need a signer but no `POOL_ID`.
+
 ## Running
 
 ```bash
