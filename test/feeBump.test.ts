@@ -31,7 +31,10 @@ vi.mock('stacks-tx-v7', async () => {
   const sim = await import('./helpers/simChain');
   return {
     ...actual,
-    makeContractCall: async (opts: Record<string, unknown>) => sim.chain.sign('v7', opts),
+    makeContractCall: async ({ senderKey: _key, ...opts }: Record<string, unknown>) => {
+      const unsigned = await actual.makeUnsignedContractCall({ ...opts, publicKey: sim.SIZING_PUBLIC_KEY } as never);
+      return sim.chain.sign('v7', opts, unsigned.serializeBytes().length);
+    },
     broadcastTransaction: async (opts: { transaction: unknown }) =>
       sim.chain.broadcast(opts.transaction as SignedTx),
   };
@@ -42,7 +45,10 @@ vi.mock('@stacks/transactions', async () => {
   const sim = await import('./helpers/simChain');
   return {
     ...actual,
-    makeContractCall: async (opts: Record<string, unknown>) => sim.chain.sign('v6', opts),
+    makeContractCall: async ({ senderKey: _key, ...opts }: Record<string, unknown>) => {
+      const unsigned = await actual.makeUnsignedContractCall({ ...opts, publicKey: sim.SIZING_PUBLIC_KEY } as never);
+      return sim.chain.sign('v6', opts, unsigned.serialize().length);
+    },
     broadcastTransaction: async (tx: unknown) => sim.chain.broadcast(tx as SignedTx),
   };
 });
@@ -264,6 +270,17 @@ afterEach(() => {
   Object.assign(CONFIG, saved);
 });
 
+// Serialized size of each call, measured from an unsigned copy built by the real
+// library (see SIZING_PUBLIC_KEY in test/helpers/simChain.ts). Re-stamping the
+// deadline never changes it: the deadline is a fixed-width uint.
+const WIRE_BYTES: Record<Kind, number> = {
+  add: 901,
+  swap: 558,
+  'swap-quote': 558,
+  'withdraw-small': 848,
+  'withdraw-large': 10_791,
+};
+
 describe('original + 3 fee bumps, last bump mined inside its own window', () => {
   // Nothing confirms for three windows; bump 3 is mined 30 s after it is signed.
   // On the fix its deadline is 90 s away and it succeeds. On ea8e689 every
@@ -282,6 +299,7 @@ describe('original + 3 fee bumps, last bump mined inside its own window', () => 
     expect.soft(chain.mined?.result, 'on-chain result of bump 3').toBe('(ok true)');
     expect.soft(res).toMatchObject({ ok: true, status: 'success', bumps: 3, fee: LADDER[3] });
     expect(chain.signatures.map((s) => s.fee)).toEqual(LADDER);
+    expect(chain.signatures.map((s) => s.bytes), 'wire size (B) per signature').toEqual(Array(4).fill(WIRE_BYTES[kind]));
     expect(chain.signatures.map((s) => s.atMs - chain.signatures[0].atMs)).toEqual([0, 1, 2, 3].map((k) => k * WINDOW_MS));
     expectTermsUnchanged(call, 4);
     expectSingleOutcome(res);
@@ -447,34 +465,47 @@ describe('fee cap exhaustion', () => {
 });
 
 describe('small vs large withdrawal: does the failure recur on a larger withdrawal after the fix?', () => {
-  // Fee-rate miner: a call is picked up once fee / cost >= 5,000 uSTX per bin
-  // touched, 20 s after broadcast. The kit's fee is flat (estimateFee does not
-  // look at the call), so 0.05 STX clears a 1-bin withdrawal at once, while a
-  // 31-bin one needs 0.155 STX, above the 0.15 STX cap. The fee market clears
-  // 30 s after the kit stops watching, and the pending tx is mined then.
-  const marketRules = (bins: number) => [
-    mineAtFeeRate(5_000, bins, 20_000),
+  // Every signature's wire size is measured with the real library (simChain:
+  // SIZING_PUBLIC_KEY): 848 B for the 1-bin withdrawal, 10,791 B for the 31-bin
+  // one (+331 B per bin: a position tuple and a maybe-sent NFT post-condition).
+  // The kit's fee is flat (estimateFee never looks at the call), so the 31-bin
+  // withdrawal at the 0.15 STX cap pays 13.9 uSTX/B, under a quarter of what the
+  // 1-bin pays on its opening 0.05 STX (59.0 uSTX/B). Miners rank by fee per unit
+  // of cost, and size is only part of that cost; bin count drives execution cost
+  // too. Fee-rate miner: a market clearing at 50 uSTX/B, 20 s after broadcast.
+  // It takes the 1-bin withdrawal at once and would need 0.54 STX for the 31-bin
+  // one. The market clears 30 s after the kit stops watching, and the pending tx
+  // is mined then.
+  const MARKET_USTX_PER_BYTE = 50;
+  const marketRules = () => [
+    mineAtFeeRate(MARKET_USTX_PER_BYTE, 20_000),
     mineHeadAt(() => (chain.signatures[3] ? chain.signatures[3].atMs + WINDOW_MS + 30_000 : undefined)),
   ];
+  const feePerByte = (s: SignedTx) => Number(s.fee) / s.bytes;
 
-  it('small withdrawal: mined on the original, no bumps', async () => {
-    chain.rules.push(...marketRules(1));
+  it('small withdrawal (848 B): 59.0 uSTX/B on the original clears the market, no bumps', async () => {
+    chain.rules.push(...marketRules());
     const { res, call } = await drive('withdraw-small');
 
     expectFreshDeadlines();
     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 0 });
     expectTermsUnchanged(call, 1);
     expectSingleOutcome(res);
+    expect(chain.signatures[0].bytes).toBe(848);
+    expect(feePerByte(chain.signatures[0])).toBeCloseTo(58.96, 2);
   });
 
-  it('large withdrawal, TTL 120 s: all 3 bumps are stamped correctly, yet the capped last bump is mined after its window as u5009', async () => {
-    chain.rules.push(...marketRules(31));
+  it('large withdrawal (10,791 B), TTL 120 s: all 3 bumps are stamped correctly, yet the capped last bump (13.9 uSTX/B) is mined after its window as u5009', async () => {
+    chain.rules.push(...marketRules());
     const { res, call } = await drive('withdraw-large');
 
     expectFreshDeadlines();
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(CAP) });
     expectTermsUnchanged(call, 4);
     expectSingleOutcome(res);
+    expect(chain.signatures.map((s) => s.bytes)).toEqual([10_791, 10_791, 10_791, 10_791]);
+    expect(feePerByte(chain.signatures[3])).toBeCloseTo(13.9, 1);
+    expect(feePerByte(chain.signatures[3])).toBeLessThan(MARKET_USTX_PER_BYTE / 3);
     expect(chain.mined?.tx.index).toBe(3);
     expect(chain.mined?.tx.fee).toBe(BigInt(CAP));
     expect(chain.mined?.result).toBe('(err u5009)');
@@ -482,7 +513,7 @@ describe('small vs large withdrawal: does the failure recur on a larger withdraw
 
   it('large withdrawal, TTL 600 s (> confirmation window): the same late inclusion succeeds', async () => {
     Object.assign(CONFIG, { TX_DEADLINE_SECONDS: 600 });
-    chain.rules.push(...marketRules(31));
+    chain.rules.push(...marketRules());
     const { res, call } = await drive('withdraw-large');
 
     expectFreshDeadlines(600);

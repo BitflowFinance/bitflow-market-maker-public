@@ -27,6 +27,7 @@ export interface SignedTx {
   postConditionMode: unknown;
   nonce: bigint;
   fee: bigint;
+  bytes: number; // wire size of the transaction, measured with the real library (see SIZING_PUBLIC_KEY)
   txid?: string; // set once a broadcast is accepted
   broadcastAtMs?: number;
 }
@@ -47,6 +48,12 @@ export interface MineEvent {
 }
 
 export type MineRule = (chain: SimChain) => MineEvent | undefined;
+
+// The compressed secp256k1 generator point, used only as the public key of an
+// unsigned copy of each call so the real library can serialize it and give its
+// wire size. A single-sig spending condition reserves the 65-byte signature, so
+// the unsigned size equals the signed size. No private key is involved.
+export const SIZING_PUBLIC_KEY = '0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798';
 
 export const deadlineError = (contract: string): string =>
   contract.includes('swap-router') ? '(err u2012)' : '(err u5009)';
@@ -92,7 +99,7 @@ export class SimChain {
     return Math.floor((wallMs + this.skewMs) / 1000);
   }
 
-  sign(lib: 'v6' | 'v7', opts: Record<string, unknown>): SignedTx {
+  sign(lib: 'v6' | 'v7', opts: Record<string, unknown>, bytes: number): SignedTx {
     const tx: SignedTx = {
       index: this.signatures.length,
       lib,
@@ -104,6 +111,7 @@ export class SimChain {
       postConditionMode: opts.postConditionMode,
       nonce: BigInt(opts.nonce as number | bigint),
       fee: BigInt(opts.fee as number | bigint),
+      bytes,
     };
     this.signatures.push(tx);
     return tx;
@@ -199,14 +207,14 @@ export const mineSignature =
     return { tx, atMs, visibleAtMs: atMs + (opts.visibleAfterMs ?? 0), force: opts.force };
   };
 
-// A fee-rate miner: it includes the pending tx once fee / costUnits reaches
-// `rate`, `delayMs` after the tx was broadcast. Stacks miners rank by fee per
-// unit of estimated cost, so a call that touches more bins needs a larger fee
-// to be picked up at the same market rate.
+// A fee-rate miner: it includes the pending tx once its fee per byte of wire
+// size reaches `ustxPerByte`, `delayMs` after the tx was broadcast. Stacks
+// miners rank by fee per unit of estimated cost, so a larger call needs a
+// larger fee to be picked up at the same market rate.
 export const mineAtFeeRate =
-  (rate: number, costUnits: number, delayMs: number): MineRule =>
+  (ustxPerByte: number, delayMs: number): MineRule =>
   (c) => {
-    const tx = c.signatures.find((s) => s.txid && Number(s.fee) / costUnits >= rate);
+    const tx = c.signatures.find((s) => s.txid && Number(s.fee) / s.bytes >= ustxPerByte);
     return tx ? { tx, atMs: tx.broadcastAtMs! + delayMs } : undefined;
   };
 
