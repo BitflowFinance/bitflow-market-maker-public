@@ -1,0 +1,45 @@
+# 1998 router contract calls, 2026-12-02T15:53:35.000Z .. 2026-12-03T18:53:13.000Z (read 2026-12-03T18:57:45.412Z)
+
+## Failures by function and result (u5009 = ERR_DEADLINE_PASSED)
+  43  withdraw-liquidity-multi (err u5001)
+  29  add-relative-liquidity-same-multi (err u5008)
+  21  add-liquidity-multi (err u5001)
+  13  add-relative-liquidity-same-multi (err u1024)
+   9  withdraw-liquidity-same-multi (err u5001)
+   4  add-relative-liquidity-same-multi (err u5001)
+   1  withdraw-liquidity-same-multi (err u1023)
+u5009 count: 0
+
+## withdraw-liquidity-same-multi with 5+ bins
+sender      nonce bins status                   result      mined s before deadline  fee uSTX
+SP1DHNEB08    450   61 success                  (ok ...)       111                  50000
+SP1DHNEB08    452   61 success                  (ok ...)       113                  60000
+SP1DHNEB08    455   81 success                  (ok ...)       111                  50000
+SP1DHNEB08    457   77 abort_by_post_condition  (err u5001)    109                  60000
+SP1DHNEB08    458   77 abort_by_post_condition  (err u5001)    118                  50000
+SP1DHNEB08    459   77 abort_by_post_condition  (err u5001)    112                  50000
+SP1DHNEB08    460   77 abort_by_post_condition  (err u5001)     49                  50000
+SP1DHNEB08    461   77 abort_by_post_condition  (err u5001)     98                  50000
+SP1DHNEB08    462   77 abort_by_post_condition  (err u5001)     99                  50000
+SP1DHNEB08    463   77 abort_by_post_condition  (err u5001)     91                  60000
+SP1DHNEB08    464   77 success                  (ok ...)        94                  50000
+SP1DHNEB08    466   73 success                  (ok ...)       111                  60000
+SP1DHNEB08    468   41 success                  (ok ...)       116                  50000
+SP1DHNEB08    470   81 success                  (ok ...)       116                  60000
+SP1DHNEB08    472   81 abort_by_post_condition  (err u5001)     98                  60000
+SP1DHNEB08    473   81 success                  (ok ...)       104                  60000
+SP1DHNEB08    475   81 success                  (ok ...)       115                  60000
+SP1DHNEB08    478   81 abort_by_post_condition  (err u5001)    106                  50000
+SP1DHNEB08    479   81 success                  (ok ...)        56                  50000
+total 19, failed 9, failed after the deadline 0
+
+## Failed ones: dlmm-core per-bin check at the parent block, bins within 4 of the active bin
+0x9b5b63784e nonce 457, active bin -188 at parent block 9641499: bin -188: pays y 7600 < min-y 124407 (u1023)
+0xa928f25d4a nonce 458, active bin -195 at parent block 9641502: bin -195: pays y 231207 < min-y 243916 (u1023); bin -194: pays y 0 < min-y 262275 (u1023); bin -193: pays y 0 < min-y 282017 (u1023); bin -192: pays y 0 < min-y 303243 (u1023); bin -191: pays y 0 < min-y 326068 (u1023)
+0xebb2d89d6d nonce 459, active bin -195 at parent block 9641506: bin -195: pays y 161712 < min-y 170965 (u1023)
+0xc385e00bc2 nonce 460, active bin -198 at parent block 9641513: bin -202: pays x 0 < min-x 272 (u1022); bin -201: pays x 0 < min-x 292 (u1022); bin -200: pays x 0 < min-x 313 (u1022); bin -199: pays x 0 < min-x 337 (u1022); bin -198: pays x 182 < min-x 362 (u1022)
+0x5810e6d5de nonce 461, active bin -189 at parent block 9641517: bin -193: pays x 0 < min-x 517 (u1022); bin -192: pays x 0 < min-x 556 (u1022); bin -191: pays x 0 < min-x 597 (u1022); bin -190: pays x 0 < min-x 642 (u1022); bin -189: pays x 566 < min-x 689 (u1022)
+0xfd6a9fb4ec nonce 462, active bin -200 at parent block 9641520: no failing bin among 9 near-active positions (state may have moved inside the block)
+0x29d99d1369 nonce 463, active bin -201 at parent block 9641529: bin -200: pays y 0 < min-y 171402 (u1023); bin -199: pays y 0 < min-y 184302 (u1023); bin -198: pays y 0 < min-y 38149 (u1023)
+0xee138e3112 nonce 472, active bin -236 at parent block 9643051: bin -237: pays x 0 < min-x 551839 (u1022); bin -236: pays x 233597 < min-x 623763 (u1022)
+0xec4deacd27 nonce 478, active bin -231 at parent block 9643849: bin -231: pays x 319223 < min-x 435687 (u1022)
