@@ -13,6 +13,9 @@ export interface EnvSetup {
   envFileExists: boolean;
   poolId: string;
   cwd: string;
+  // False for bridge withdrawals (--sbtc-withdraw / --usdcx-withdraw): they
+  // move tokens out of the wallet and never read POOL_ID.
+  needsPool: boolean;
   // `<name>` of every `.env.<name>` and `.env.<name>.example` in cwd.
   profiles: string[];
   exampleProfiles: string[];
@@ -50,7 +53,7 @@ export const envSetupProblem = (s: EnvSetup): string | null => {
       : `check the path (relative paths resolve from ${s.cwd})`;
     return `env file not found: ${s.envFile} (from ${s.source}); ${fix}`;
   }
-  if (!s.poolId) {
+  if (!s.poolId && s.needsPool) {
     const choices = s.exampleProfiles.map((p) => `--pool ${p}`).join(' or ') || '--pool <name>';
     if (!s.source && !s.envFileExists) {
       const first = s.exampleProfiles[0];

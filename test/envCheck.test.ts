@@ -12,6 +12,7 @@ const setup = (over: Partial<EnvSetup>): EnvSetup => ({
   envFileExists: true,
   poolId: 'SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10',
   cwd: '/repo',
+  needsPool: true,
   ...listEnvProfiles(REPO_FILES),
   ...over,
 });
@@ -77,6 +78,12 @@ describe('envSetupProblem', () => {
 
   it('flags an env file that exists but has no POOL_ID', () => {
     expect(envSetupProblem(setup({ poolId: '' }))).toContain('POOL_ID is not set in /repo/.env.sbtc');
+  });
+
+  it('does not ask a bridge withdrawal for POOL_ID, but still for a missing env file', () => {
+    expect(envSetupProblem(setup({ poolId: '', needsPool: false }))).toBeNull();
+    expect(envSetupProblem(setup({ envFile: '/repo/.env', source: '', profile: '', envFileExists: false, poolId: '', needsPool: false }))).toBeNull();
+    expect(envSetupProblem(setup({ envFileExists: false, poolId: '', needsPool: false }))).toContain('env file not found');
   });
 });
 

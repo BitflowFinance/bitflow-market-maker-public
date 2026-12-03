@@ -212,6 +212,7 @@ const main = async (): Promise<void> => {
     envFileExists: existsSync(CONFIG.ENV_FILE),
     poolId: CONFIG.POOL_ID,
     cwd: process.cwd(),
+    needsPool: !process.argv.includes('--sbtc-withdraw') && !process.argv.includes('--usdcx-withdraw'),
     ...listEnvProfiles(readdirSync(process.cwd())),
   });
   if (envProblem) {
