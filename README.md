@@ -156,14 +156,13 @@ No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay
 
 At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and the network error. If it says unreachable, every tick holds as `frozen` with `snapshot_fetch_failed` until the BFF answers. An SSL error such as `ERR_SSL_WRONG_VERSION_NUMBER` usually means something on your network answered in place of the real host. The preview bots on the local page use made-up data, so they keep running even when the BFF is blocked.
 
-**If curl works but the bot cannot reach the BFF behind an HTTPS proxy.** From the same shell, compare the two clients against the endpoint the bot probes at startup:
+**If curl works but the bot cannot reach the BFF behind an HTTPS proxy.** From the same shell, compare curl and Node against the startup status endpoint. This read-only check can run before npm install. If you use a custom BFF, pass its API base URL as the last argument.
 
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' https://bff.bitflowapis.finance/api/quotes/v2/status
-node -e "fetch('https://bff.bitflowapis.finance/api/quotes/v2/status').then(r => console.log(r.status)).catch(e => { console.error(e.cause?.code ?? e.message); process.exitCode = 1 })"
+node scripts/check-bff.mjs
 ```
 
-Any HTTP status shows that the client reached the host. If curl prints a status and Node reports a connection error, check whether your shell uses `HTTPS_PROXY`. On a Node release that lists `--use-env-proxy` in `node --help`, opt the bot into those existing proxy settings when starting each process:
+The check prints each HTTP status or transport error. An HTTP error can come from an intermediary. A status alone does not establish that the API is healthy. If Node cannot connect, the script retries once in a fresh process with environment proxy support on Node versions that have it. If only that Node attempt succeeds, use the same opt-in for each dry run:
 
 ```bash
 NODE_USE_ENV_PROXY=1 EXECUTION_MODE=dry_run npm run tick -- --pool sbtc
