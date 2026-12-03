@@ -27,6 +27,7 @@ import {
   fetchUserBins,
   userBinLiquidity,
 } from '../src/bitflow';
+import { formatBinPrice } from '../src/binPrice';
 
 const PRICE_SCALE = 1e8;
 
@@ -209,13 +210,13 @@ const render = async (): Promise<void> => {
     `── curve shape · ${poolId} · ${pair} ──────────────────────────────────`,
   );
   out.push(
-    `active bin ${activeBin} · price ${activeBin && rows.find((r) => r.active) ? rows.find((r) => r.active)!.priceWhole.toFixed(2) : '?'} · ` +
+    `active bin ${activeBin} · price ${formatBinPrice(rows.find((r) => r.active)?.priceWhole ?? 0)} · ` +
       `our bins ${ownedBinIds.length} · our value ${fmtUsd(ourTotalUsd)} ` +
       `(${fmtTok(ourTotalBase)} ${baseSym} + ${fmtTok(ourTotalQuote)} ${quoteSym}) · pool TVL ${fmtUsd(poolTvlUsd)}`,
   );
   out.push('');
   const binCol = (r: BinView): string =>
-    ` ${String(r.binId).padStart(4)} ${String(r.offset >= 0 ? '+' + r.offset : r.offset).padStart(3)} ${r.active ? '◄A' : '  '} ${r.priceWhole.toFixed(1).padStart(10)}`;
+    ` ${String(r.binId).padStart(4)} ${String(r.offset >= 0 ? '+' + r.offset : r.offset).padStart(3)} ${r.active ? '◄A' : '  '} ${formatBinPrice(r.priceWhole).padStart(10)}`;
   const oursLbl = (r: BinView): string => (r.ourValueUsd > 0 ? fmtUsd(r.ourValueUsd) : '·').padStart(9);
   const shareLbl = (r: BinView): string => (r.sharePct > 0 ? r.sharePct.toFixed(2) + '%' : '·');
   // Per-bin base/quote amounts: shows which asset a bin holds (asks are pure base
