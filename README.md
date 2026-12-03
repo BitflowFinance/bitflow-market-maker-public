@@ -156,6 +156,21 @@ No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay
 
 At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and the network error. If it says unreachable, every tick holds as `frozen` with `snapshot_fetch_failed` until the BFF answers. An SSL error such as `ERR_SSL_WRONG_VERSION_NUMBER` usually means something on your network answered in place of the real host. The preview bots on the local page use made-up data, so they keep running even when the BFF is blocked.
 
+**If curl works but the bot cannot reach the BFF behind an HTTPS proxy.** From the same shell, compare curl and Node against the startup status endpoint. This read-only check can run before npm install. If you use a custom BFF, pass its API base URL as the last argument.
+
+```bash
+node scripts/check-bff.mjs
+```
+
+The check prints each HTTP status or transport error. An HTTP error can come from an intermediary. A status alone does not establish that the API is healthy. If Node cannot connect, the script retries once in a fresh process with environment proxy support on Node versions that have it. If only that Node attempt succeeds, use the same opt-in for each dry run:
+
+```bash
+NODE_USE_ENV_PROXY=1 EXECUTION_MODE=dry_run npm run tick -- --pool sbtc
+NODE_USE_ENV_PROXY=1 EXECUTION_MODE=dry_run npm run tick -- --pool stx
+```
+
+Run these after copying the two pair files as described below. Set the option in the shell before starting Node. Look for `BFF reachable` followed by `tick_end` to see how far the tick got. On a Node version without the option, use a supported release with native proxy support, such as Node 24 LTS.
+
 ## Setup
 
 ```bash
