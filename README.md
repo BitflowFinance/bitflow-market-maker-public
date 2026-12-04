@@ -168,6 +168,8 @@ cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
+If a tick logs `POOL_ID unset`, the pair env file was not loaded (the `cp` above was skipped or the wrong `--pool` name was passed). If the STX pool instead logs `base_token_mismatch` or a huge `broken_market` divergence, the sbtc-oriented defaults are in effect because `.env.stx` is missing; copy the template and re-run.
+
 ## Running
 
 ```bash
