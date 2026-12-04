@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as v6 from '@stacks/transactions';
 import * as v7 from 'stacks-tx-v7';
 import { CONFIG } from '../src/config';
-import { buildAddLiquidityCall, buildWithdrawLiquidityCall, poolRef } from '../src/liquidity';
+import { broadcastLiquidity, buildAddLiquidityCall, buildWithdrawLiquidityCall, poolRef } from '../src/liquidity';
 import { buildSwapCall } from '../src/swap';
 import { signAndBroadcast, submitWithConfirmation } from '../src/wallet';
 
@@ -153,12 +153,12 @@ describe('replace-by-fee re-signs a fresh router deadline on every broadcast', (
     const call = addCall(deadlineAt(T0));
     const idx = deadlineIdx(call);
 
-    const res = await submitWithConfirmation((fee) => signAndBroadcast(call, { address: SIGNER, nonce: 7, fee }), BigInt(50_000), 'add');
+    const res = await submitWithConfirmation((fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }), BigInt(50_000), 'add');
 
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(150_000) });
     expect(signs).toHaveLength(4);
     for (const s of signs) {
-      expect(s.args[idx]).toEqual(v6.someCV(v6.uintCV(deadlineAt(s.atMs))));
+      expect(s.args[idx]).toEqual(v7.someCV(v7.uintCV(deadlineAt(s.atMs))));
       expect(deadlineAt(s.atMs)).toBeGreaterThan(s.atMs / 1000);
     }
   });
@@ -185,12 +185,12 @@ describe('replace-by-fee re-signs a fresh router deadline on every broadcast', (
     const idx = deadlineIdx(call);
     const baseline = withoutDeadline(call, idx);
 
-    const res = await submitWithConfirmation((fee) => signAndBroadcast(call, { address: SIGNER, nonce: 11, fee }), BigInt(50_000), 'withdraw small');
+    const res = await submitWithConfirmation((fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 11, fee }), BigInt(50_000), 'withdraw small');
 
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3 });
     expect(signs).toHaveLength(4);
     for (const s of signs) {
-      expect(s.args[idx]).toEqual(v6.someCV(v6.uintCV(deadlineAt(s.atMs))));
+      expect(s.args[idx]).toEqual(v7.someCV(v7.uintCV(deadlineAt(s.atMs))));
       expect(withoutSlot(s.args, idx)).toBe(baseline); // min-x/min-y (slippage) frozen at prepare time
       expect(s.nonce).toBe(BigInt(11));
     }
@@ -201,12 +201,12 @@ describe('replace-by-fee re-signs a fresh router deadline on every broadcast', (
     const idx = deadlineIdx(call);
     const baseline = withoutDeadline(call, idx);
 
-    const res = await submitWithConfirmation((fee) => signAndBroadcast(call, { address: SIGNER, nonce: 11, fee }), BigInt(50_000), 'withdraw large');
+    const res = await submitWithConfirmation((fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 11, fee }), BigInt(50_000), 'withdraw large');
 
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3 });
     expect(signs).toHaveLength(4);
     for (const s of signs) {
-      expect(s.args[idx]).toEqual(v6.someCV(v6.uintCV(deadlineAt(s.atMs))));
+      expect(s.args[idx]).toEqual(v7.someCV(v7.uintCV(deadlineAt(s.atMs))));
       expect(withoutSlot(s.args, idx)).toBe(baseline);
       expect(s.nonce).toBe(BigInt(11));
       expect(s.fee).toBeLessThanOrEqual(BigInt(CONFIG.MAX_TX_FEE_USTX));
@@ -219,7 +219,7 @@ describe('terminal-outcome correctness of submitWithConfirmation', () => {
     const call = addCall(deadlineAt(T0));
     poll.successFromFetch = 2; // second status lookup reports success
 
-    const res = await submitWithConfirmation((fee) => signAndBroadcast(call, { address: SIGNER, nonce: 7, fee }), BigInt(50_000), 'add');
+    const res = await submitWithConfirmation((fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }), BigInt(50_000), 'add');
 
     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 0 });
     expect(signs).toHaveLength(1);
@@ -232,7 +232,7 @@ describe('terminal-outcome correctness of submitWithConfirmation', () => {
     const res = await submitWithConfirmation(
       (fee) => {
         if (fee > BigInt(50_000)) throw new Error('Nonce used (replaced tx already mined)');
-        return signAndBroadcast(call, { address: SIGNER, nonce: 7, fee });
+        return broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee });
       },
       BigInt(50_000),
       'add',
@@ -249,7 +249,7 @@ describe('terminal-outcome correctness of submitWithConfirmation', () => {
     const call = addCall(deadlineAt(T0));
     poll.failEveryOther = true; // every other node query throws
 
-    const res = await submitWithConfirmation((fee) => signAndBroadcast(call, { address: SIGNER, nonce: 7, fee }), BigInt(50_000), 'add');
+    const res = await submitWithConfirmation((fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }), BigInt(50_000), 'add');
 
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3 });
     expect(signs).toHaveLength(4);
@@ -260,7 +260,7 @@ describe('residual gaps the deadline fix does not close', () => {
   it('fee-cap exhaustion: a bump that would exceed MAX_TX_FEE_USTX stops with timeout_max_fee', async () => {
     const call = addCall(deadlineAt(T0));
 
-    const res = await submitWithConfirmation((fee) => signAndBroadcast(call, { address: SIGNER, nonce: 7, fee }), BigInt(120_000), 'add');
+    const res = await submitWithConfirmation((fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }), BigInt(120_000), 'add');
 
     // 120k -> ceil(180k) capped to 150k; the next bump would cap back to 150k,
     // which does not exceed the current fee, so RBF gives up after one bump.
@@ -271,7 +271,7 @@ describe('residual gaps the deadline fix does not close', () => {
   it('a large tx whose base fee already equals the cap gets zero effective replacements', async () => {
     const call = withdrawCall(24, deadlineAt(T0)); // large withdrawal
 
-    const res = await submitWithConfirmation((fee) => signAndBroadcast(call, { address: SIGNER, nonce: 11, fee }), BigInt(150_000), 'withdraw large');
+    const res = await submitWithConfirmation((fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 11, fee }), BigInt(150_000), 'withdraw large');
 
     // baseFee == cap: the first bump computes ceil(150k*1.5)=225k, caps back to
     // 150k and is not larger than the current fee, so no replacement is ever
