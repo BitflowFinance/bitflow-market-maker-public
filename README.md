@@ -120,7 +120,12 @@ Safety halts: `broken_market` (peg break or divergence past `DIVERGENCE_HALT_BPS
 
 What you need before `npm install`. Facts only; how much to fund is your decision.
 
-1. **Node.js 20 or newer.**
+1. **Node.js 20 or newer and npm on your PATH.** Run `node --version` and
+   `npm --version` in the same terminal you will use for setup. Some coding
+   tools bundle a standalone Node executable without npm. If only the first
+   command works, use a full Node.js installation from
+   [nodejs.org](https://nodejs.org/en/download) or your version manager, open a
+   new terminal, and check both commands again before continuing.
 2. **A dedicated Stacks account.** Create a fresh account in a Stacks wallet (Leather, Xverse or similar) and use it only for this bot. Never point the bot at a wallet that holds anything else. Its `SP...` address is `SIGNER_ADDRESS`.
 3. **Its private key as hex** for `SIGNER_KEY`. Some wallet apps can show or copy an account's private key directly. If yours only shows the seed phrase, the page's **Recovery phrase** option derives the account's key for you and stores only that key. For the command line, derive it on a machine that is offline and never paste the seed phrase anywhere else:
 
