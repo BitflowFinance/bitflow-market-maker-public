@@ -12,6 +12,7 @@
 // Dependency-free (node builtins only) so it runs without a build step.
 
 import { readFileSync } from 'fs';
+import { defensiveHoldTag } from '../src/defensiveHoldTag';
 
 interface Row {
   t: string;
@@ -56,7 +57,11 @@ const parse = (path: string): Row[] => {
     const s = line.trim();
     if (!s) continue;
     try {
-      rows.push(JSON.parse(s) as Row);
+      const row = JSON.parse(s) as Row;
+      if (row.reasonTag === 'other' || row.reasonTag == null) {
+        row.reasonTag = defensiveHoldTag(row.decision, row.reason) ?? row.reasonTag;
+      }
+      rows.push(row);
     } catch {
       // skip malformed line
     }

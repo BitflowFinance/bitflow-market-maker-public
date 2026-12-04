@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { dirname } from 'path';
 import { CONFIG } from './config';
+import { defensiveHoldTag } from './defensiveHoldTag';
 import { logWarn } from './logger';
 import { Decision, RuntimeState, TickResult, getRuntimeState } from './mm';
 
@@ -140,7 +141,7 @@ export const classifyReason = (decision: Decision, reason?: string): string => {
   if (r.includes('gas reserve') || r.includes('cover')) return 'low_gas';
   if (r.includes('parking off-active') || r.includes('unreachable without swap')) return 'off_active';
   if (r.includes('avoid churn') || r.includes('already balanced')) return 'churn';
-  return 'other';
+  return defensiveHoldTag(decision, r) ?? 'other';
 };
 
 const loadBaseline = (): void => {

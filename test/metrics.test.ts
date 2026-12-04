@@ -35,6 +35,14 @@ const tick = (over: Partial<TickResult>): TickResult => ({
 const stx = (n: number): bigint => BigInt(Math.round(n * 1_000_000));
 
 describe('classifyReason', () => {
+  it.each([
+    ['defensive (divergence 153bps); hold, no reposition', 'defensive_divergence'],
+    ['defensive (feed_stale 90001ms); hold, no reposition', 'defensive_feed_stale'],
+    ['defensive (feed_stale 90001ms, divergence 97bps); hold, no reposition', 'defensive_feed_stale_and_divergence'],
+  ])('classifies a defensive hold without embedding measurements: %s', (reason, expected) => {
+    expect(classifyReason('hold', reason)).toBe(expected);
+  });
+
   it('maps rebalance regardless of reason', () => {
     expect(classifyReason('rebalance', 'whatever')).toBe('rebalance');
   });
