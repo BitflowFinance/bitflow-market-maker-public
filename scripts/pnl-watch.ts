@@ -189,7 +189,9 @@ const render = (): void => {
   const cutoff = nowMs - hours * 3_600_000;
   const win = valued.filter((r) => new Date(r.t).getTime() >= cutoff);
   const wFirst = win[0];
-  const spanH = (nowMs - new Date(wFirst.t).getTime()) / 3_600_000 || hours;
+  const spanH = (nowMs - new Date(wFirst.t).getTime()) / 3_600_000;
+  const moneyRates = (change: number): string =>
+    spanH > 0 ? `   (${usd(change / spanH)}/h, ${usd((change / spanH) * 24)}/day)` : '';
 
   const vNow = pvOf(last) as number;
   const vThen = pvOf(wFirst) as number;
@@ -245,15 +247,16 @@ const render = (): void => {
   const out: string[] = [];
   if (watch) out.push('\x1b[2J\x1b[H'); // clear screen
   out.push(`── pnl-watch  ${file}  @ ${last.t} ──`);
-  out.push(`window: last ${spanH.toFixed(1)}h (${win.length} ticks)`);
+  out.push(`window: last ${hours}h requested, ${spanH.toFixed(1)}h observed (${win.length} ${win.length === 1 ? 'tick' : 'ticks'})`);
+  if (spanH === 0) out.push('Hourly and daily rates need two distinct tick times.');
   out.push('');
   out.push(`${pad('portfolio value', 22)} $${vNow.toFixed(2)}  (quote / ~USD)`);
   if (pNow !== null) out.push(`${pad('pnl vs hodl (all)', 22)} ${usd(pNow)}`);
   out.push('');
   out.push(`── rolling ${spanH.toFixed(0)}h ──`);
-  out.push(`${pad('nominal change', 22)} ${usd(nominal)}   (${usd(nominal / spanH)}/h, ${usd((nominal / spanH) * 24)}/day)`);
+  out.push(`${pad('nominal change', 22)} ${usd(nominal)}${moneyRates(nominal)}`);
   if (vsHodl !== null)
-    out.push(`${pad('vs hodl (bot cost)', 22)} ${usd(vsHodl)}   (${usd(vsHodl / spanH)}/h, ${usd((vsHodl / spanH) * 24)}/day)`);
+    out.push(`${pad('vs hodl (bot cost)', 22)} ${usd(vsHodl)}${moneyRates(vsHodl)}`);
   if (refPct !== null)
     out.push(`${pad('ref price move', 22)} ${refPct >= 0 ? '+' : ''}${refPct.toFixed(2)}%  ($${px(refThen)} -> $${px(refNow)})`);
   out.push(`${pad('gas spent', 22)} ${gas.toFixed(4)} STX`);
@@ -272,7 +275,8 @@ const render = (): void => {
     out.push('');
   }
   out.push(`── activity (${spanH.toFixed(0)}h) ──`);
-  out.push(`${pad('repositions', 22)} ${repos}   (${(repos / spanH * 24).toFixed(1)}/day)`);
+  const repositionRate = spanH > 0 ? `   (${(repos / spanH * 24).toFixed(1)}/day)` : '';
+  out.push(`${pad('repositions', 22)} ${repos}${repositionRate}`);
   out.push(`${pad('de-risk swaps', 22)} ${derisks}`);
   out.push(`${pad('executed txs', 22)} ${execRows.length}   frozen ticks: ${frozen}`);
   out.push('');
