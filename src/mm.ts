@@ -142,6 +142,13 @@ export const isBreakerTripped = (count: number, max: number): boolean =>
 export const wouldParkOffActive = (binOffset: number | null, hasSwap: boolean): boolean =>
   binOffset !== null && binOffset !== 0 && !hasSwap;
 
+// `--once` is what scripts and agents use to check a setup. A tick that never
+// read the pool (frozen/no_data) or threw must not look successful just because
+// the process happened to exit 0: hold and rebalance are real decisions, the
+// other two are failures to decide.
+export const oneShotExitCode = (decision: Decision | undefined): number =>
+  decision === 'hold' || decision === 'rebalance' ? 0 : 1;
+
 /** What a strategy halt actually does. Withdraw runs only when the flag is on and mode is live. */
 export const strategyHaltAction = (withdrawAll: boolean, live: boolean): string =>
   withdrawAll && live ? 'withdraw all + frozen' : 'frozen, liquidity left in place';

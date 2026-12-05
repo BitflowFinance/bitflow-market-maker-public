@@ -184,6 +184,8 @@ node dist/index.js --pool stx
 
 `EXECUTION_MODE=dry_run` (default) logs the plan and does not sign. Set `live` in the pair env file to broadcast.
 
+`--once` exits `1` when the tick ends `frozen` or `no_data` (an unreachable feed, a failed snapshot, a strategy halt, `POOL_ID` unset) and `0` for `hold` or `rebalance`. Scripts and agents can use the exit code to tell a completed check from a tick that never read the pool.
+
 **Stopping:** `Ctrl+C` shuts down cleanly. `Ctrl+Z` is converted to a clean shutdown (a suspended bot would freeze mid-tick and keep the metrics port bound). A parent-death watchdog also exits if the process is orphaned.
 
 ### Manual CLI (live only)

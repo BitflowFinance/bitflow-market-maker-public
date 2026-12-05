@@ -4,6 +4,7 @@ import {
   driftBps,
   isBreakerTripped,
   nextBreakerCount,
+  oneShotExitCode,
   strategyHaltAction,
   wouldParkOffActive,
 } from '../src/mm';
@@ -98,5 +99,21 @@ describe('strategyHaltAction', () => {
   it('leaves liquidity in place otherwise', () => {
     expect(strategyHaltAction(false, true)).toBe('frozen, liquidity left in place');
     expect(strategyHaltAction(true, false)).toBe('frozen, liquidity left in place');
+  });
+});
+
+describe('one-shot exit code', () => {
+  it('treats hold and rebalance as a completed check', () => {
+    expect(oneShotExitCode('hold')).toBe(0);
+    expect(oneShotExitCode('rebalance')).toBe(0);
+  });
+
+  it('fails the command when the tick was frozen or never read the pool', () => {
+    expect(oneShotExitCode('frozen')).toBe(1);
+    expect(oneShotExitCode('no_data')).toBe(1);
+  });
+
+  it('fails when the tick threw and there is no decision', () => {
+    expect(oneShotExitCode(undefined)).toBe(1);
   });
 });
