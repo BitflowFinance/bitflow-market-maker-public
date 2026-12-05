@@ -1,9 +1,11 @@
 import { Server } from 'http';
+import fs from 'fs';
+import path from 'path';
 import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
-import { CONFIG, hydrateTokenMetadata } from './config';
+import { CONFIG, envFileExists, hydrateTokenMetadata, missingEnvFileMessage } from './config';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
@@ -199,6 +201,27 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  // A missing env file loads nothing (dotenv stays silent), so POOL_ID is
+  // unset and every tick would no-op with decision="no_data" and exit code 0.
+  // Name the file and the fix instead of looking like a successful run.
+  if (!envFileExists()) {
+    const example = CONFIG.POOL_PROFILE ? `.env.${CONFIG.POOL_PROFILE}.example` : '';
+    logError(
+      `[index] ${missingEnvFileMessage(CONFIG.ENV_FILE, CONFIG.POOL_PROFILE, Boolean(example && fs.existsSync(path.join(process.cwd(), example))))}`,
+    );
+    process.exit(1);
+  }
+
+  // With no signer address the tick reads balances and positions as empty and
+  // plans against a zero wallet. That preview is useful, but only the startup
+  // line above hints at it; say it plainly so a dry run is not mistaken for a
+  // simulation of the operator's own wallet.
+  if (!CONFIG.SIGNER_ADDRESS) {
+    logWarn(
+      '[index] SIGNER_ADDRESS unset: balances and pool positions read as empty, so ticks are a market preview only; set SIGNER_ADDRESS in the env file to simulate your own wallet',
+    );
+  }
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
