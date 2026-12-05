@@ -277,6 +277,8 @@ export const runTick = async (): Promise<TickResult> => {
     .then((reading) => ({ ok: true as const, reading }))
     .catch((err) => ({ ok: false as const, error: (err as Error).message }));
 
+  logInfo(`[${TAG}] fetching pool snapshot, reference feed and chain tip`);
+
   let snapshot: PoolSnapshot;
   let feedRes: Awaited<typeof feedOutcome>;
   let tip: TipCheck;
