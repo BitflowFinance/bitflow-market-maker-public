@@ -1,0 +1,237 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/aibtc-work/verify-bitflow-fee-bump-pr14/repo-ea8e689[39m
+
+[90mstdout[2m | test/feeBumpDeadlineVerification.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-inclusion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-inclusion still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-inclusion still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] swap-lookup broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] swap-lookup still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] swap-lookup still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-skew still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] add-cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-clearing broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-clearing still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3523,"hostname":"htch-runtime","msg":"[wallet] withdraw-clearing still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ [31m❯[39m test/feeBumpDeadlineVerification.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[32m 173[2mms[22m[39m
+[31m     [31m×[31m add-liquidity: every bump signs deadline = sign time + TTL, nothing else changes[39m[32m 35[2mms[22m[39m
+[31m     [31m×[31m swap: every bump signs deadline = sign time + TTL, nothing else changes[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m small withdrawal (1 bin): every bump signs deadline = sign time + TTL, nothing else changes[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m large withdrawal (40 bins): every bump signs deadline = sign time + TTL, nothing else changes[39m[32m 21[2mms[22m[39m
+[31m     [31m×[31m a bump that finally pays enough is mined as a success, exactly once[39m[32m 9[2mms[22m[39m
+     [32m✓[39m the original confirming while a bump is in flight is the single terminal outcome[32m 8[2mms[22m[39m
+[31m     [31m×[31m status lookup failures are tolerated and the bump still lands[39m[32m 15[2mms[22m[39m
+[31m     [31m×[31m clock skew: deadlines are stamped from wall time, so a chain running ahead eats the window[39m[32m 10[2mms[22m[39m
+     [32m✓[39m fee cap already reached: one broadcast, timeout_max_fee, no duplicates[32m 6[2mms[22m[39m
+[31m     [31m×[31m large withdrawal under congestion: the fix keeps every attempt alive, the fee cap is what fails[39m[32m 21[2mms[22m[39m
+[31m     [31m×[31m large withdrawal: if congestion clears mid-flight, a bump executes the withdrawal[39m[32m 18[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 9 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22madd-liquidity: every bump signs deadline = sign time + TTL, nothing else changes
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089840 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089840[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshAndUnchanged test/feeBumpDeadlineVerification.test.ts:[2m254:32[22m[39m
+    [90m252|[39m   [35mconst[39m preparedPc [33m=[39m [34mstable[39m(preparedPostConditions)[33m;[39m
+    [90m253|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m signs) {
+    [90m254|[39m     [34mexpect[39m([34mdeadlineOf[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mwallDeadlineAt[39m(s[33m.[39matWallMs))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m255|[39m     [34mexpect[39m(s[33m.[39mnonce)[33m.[39m[34mtoBe[39m(signs[[34m0[39m][33m.[39mnonce)[33m;[39m
+    [90m256|[39m     [34mexpect[39m(s[33m.[39mpostConditionsSnapshot)[33m.[39m[34mtoBe[39m(preparedPc)[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m270:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22mswap: every bump signs deadline = sign time + TTL, nothing else changes
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089840 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089840[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshAndUnchanged test/feeBumpDeadlineVerification.test.ts:[2m254:32[22m[39m
+    [90m252|[39m   [35mconst[39m preparedPc [33m=[39m [34mstable[39m(preparedPostConditions)[33m;[39m
+    [90m253|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m signs) {
+    [90m254|[39m     [34mexpect[39m([34mdeadlineOf[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mwallDeadlineAt[39m(s[33m.[39matWallMs))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m255|[39m     [34mexpect[39m(s[33m.[39mnonce)[33m.[39m[34mtoBe[39m(signs[[34m0[39m][33m.[39mnonce)[33m;[39m
+    [90m256|[39m     [34mexpect[39m(s[33m.[39mpostConditionsSnapshot)[33m.[39m[34mtoBe[39m(preparedPc)[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m279:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22msmall withdrawal (1 bin): every bump signs deadline = sign time + TTL, nothing else changes
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089840 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089840[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshAndUnchanged test/feeBumpDeadlineVerification.test.ts:[2m254:32[22m[39m
+    [90m252|[39m   [35mconst[39m preparedPc [33m=[39m [34mstable[39m(preparedPostConditions)[33m;[39m
+    [90m253|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m signs) {
+    [90m254|[39m     [34mexpect[39m([34mdeadlineOf[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mwallDeadlineAt[39m(s[33m.[39matWallMs))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m255|[39m     [34mexpect[39m(s[33m.[39mnonce)[33m.[39m[34mtoBe[39m(signs[[34m0[39m][33m.[39mnonce)[33m;[39m
+    [90m256|[39m     [34mexpect[39m(s[33m.[39mpostConditionsSnapshot)[33m.[39m[34mtoBe[39m(preparedPc)[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m288:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22mlarge withdrawal (40 bins): every bump signs deadline = sign time + TTL, nothing else changes
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089840 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089840[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshAndUnchanged test/feeBumpDeadlineVerification.test.ts:[2m254:32[22m[39m
+    [90m252|[39m   [35mconst[39m preparedPc [33m=[39m [34mstable[39m(preparedPostConditions)[33m;[39m
+    [90m253|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m signs) {
+    [90m254|[39m     [34mexpect[39m([34mdeadlineOf[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mwallDeadlineAt[39m(s[33m.[39matWallMs))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m255|[39m     [34mexpect[39m(s[33m.[39mnonce)[33m.[39m[34mtoBe[39m(signs[[34m0[39m][33m.[39mnonce)[33m;[39m
+    [90m256|[39m     [34mexpect[39m(s[33m.[39mpostConditionsSnapshot)[33m.[39m[34mtoBe[39m(preparedPc)[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m297:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22ma bump that finally pays enough is mined as a success, exactly once
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m305:20[22m[39m
+    [90m303|[39m     [35mconst[39m call [33m=[39m [34maddCall[39m()[33m;[39m
+    [90m304|[39m     const res = await submitWithConfirmation((fee) => broadcastLiquidi…
+    [90m305|[39m     [34mexpect[39m(res[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m306|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'success'[39m)[33m;[39m
+    [90m307|[39m     [34mexpect[39m(res[33m.[39mbumps)[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22mstatus lookup failures are tolerated and the bump still lands
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m338:20[22m[39m
+    [90m336|[39m     [35mconst[39m call [33m=[39m [34mswapCall[39m()[33m;[39m
+    [90m337|[39m     const res = await submitWithConfirmation((fee) => signAndBroadcast…
+    [90m338|[39m     [34mexpect[39m(res[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m339|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'success'[39m)[33m;[39m
+    [90m340|[39m     [34mexpect[39m(res[33m.[39mbumps)[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22mclock skew: deadlines are stamped from wall time, so a chain running ahead eats the window
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089840 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089840[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m360:34[22m[39m
+    [90m358|[39m     [34mexpect[39m(signs[33m.[39mlength)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m3[39m)[33m;[39m
+    [90m359|[39m     [35mfor[39m ([35mconst[39m s [35mof[39m signs) {
+    [90m360|[39m       [34mexpect[39m([34mdeadlineOf[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mwallDeadlineAt[39m(s[33m.[39matWallMs))[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m361|[39m     }
+    [90m362|[39m     [35mconst[39m bumpSigns [33m=[39m signs[33m.[39m[34mslice[39m([34m1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22mlarge withdrawal under congestion: the fix keeps every attempt alive, the fee cap is what fails
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089840 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089840[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m398:34[22m[39m
+    [90m396|[39m     [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m([34m4[39m)[33m;[39m
+    [90m397|[39m     [35mfor[39m ([35mconst[39m s [35mof[39m signs) {
+    [90m398|[39m       [34mexpect[39m([34mdeadlineOf[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mwallDeadlineAt[39m(s[33m.[39matWallMs))[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m399|[39m       [35mconst[39m chainTx [33m=[39m chain[33m.[39mtxs[signs[33m.[39m[34mindexOf[39m(s)][33m;[39m
+    [90m400|[39m       expect(deadlineOf(s.args) as number).toBeGreaterThan(Math.floor(…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadlineVerification.test.ts[2m > [22mfee-bump deadline verification on a simulated chain[2m > [22mlarge withdrawal: if congestion clears mid-flight, a bump executes the withdrawal
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m test/feeBumpDeadlineVerification.test.ts:[2m423:20[22m[39m
+    [90m421|[39m     }[33m;[39m
+    [90m422|[39m     const res = await submitWithConfirmation(submit, BigInt(50_000), '…
+    [90m423|[39m     [34mexpect[39m(res[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m424|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m'success'[39m)[33m;[39m
+    [90m425|[39m     [34mexpect[39m(res[33m.[39mbumps)[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 10:46:06
+[2m   Duration [22m 1.07s[2m (transform 325ms, setup 0ms, import 602ms, tests 173ms, environment 0ms)[22m
+

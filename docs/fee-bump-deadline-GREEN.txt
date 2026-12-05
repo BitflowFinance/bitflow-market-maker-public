@@ -1,0 +1,48 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/aibtc-work/verify-bitflow-fee-bump-pr14/bitflow-market-maker-public[39m
+
+[90mstdout[2m | test/feeBumpDeadlineVerification.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-small broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-small still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-small still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-small still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-large broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-large still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-large still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-large still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-inclusion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-inclusion still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-inclusion still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] swap-lookup broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] swap-lookup still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] swap-lookup still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-skew still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] add-cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090020000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-congested still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-clearing broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-clearing still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":3244,"hostname":"htch-runtime","msg":"[wallet] withdraw-clearing still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ [32m✓[39m test/feeBumpDeadlineVerification.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 179[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 10:45:53
+[2m   Duration [22m 1.36s[2m (transform 424ms, setup 0ms, import 872ms, tests 179ms, environment 0ms)[22m
+
