@@ -7,7 +7,7 @@ import { CONFIG, hydrateTokenMetadata } from './config';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
-import { runTick } from './mm';
+import { runTick, oneShotExitCode, TickResult } from './mm';
 import { runSbtcWithdraw } from './sbtcWithdraw';
 import { SwapSide, prepareSwap } from './swap';
 import { runUsdcxWithdraw } from './usdcxWithdraw';
@@ -177,17 +177,19 @@ const resolvePool = async (): Promise<void> => {
   }
 };
 
-const safeTick = async (): Promise<void> => {
+const safeTick = async (): Promise<TickResult | undefined> => {
   if (running) {
     logInfo('[index] previous tick still running, skipping');
-    return;
+    return undefined;
   }
   running = true;
   try {
     const result = await runTick();
     recordTick(result);
+    return result;
   } catch (err) {
     logError(`[index] tick failed error="${(err as Error).message}"`);
+    return undefined;
   } finally {
     running = false;
   }
@@ -254,7 +256,15 @@ const main = async (): Promise<void> => {
   initMetrics();
 
   if (once) {
-    await safeTick();
+    const result = await safeTick();
+    const code = oneShotExitCode(result?.decision);
+    if (code !== 0) {
+      logWarn(
+        `[index] once: decision="${result?.decision ?? 'error'}" -> exit ${code}; ` +
+          'this tick did not complete cleanly (see the guardrail above)',
+      );
+    }
+    process.exitCode = code;
     return;
   }
 
