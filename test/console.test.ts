@@ -1,3 +1,4 @@
+import { execFileSync } from 'child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -17,6 +18,20 @@ import { checkMemo, checkPayoutAddress, stxSweepAmount } from '../src/payout';
 
 const LOCAL = { host: '127.0.0.1:4173', contentType: 'application/json' };
 const PAGE = { host: '127.0.0.1:5191', origin: 'http://127.0.0.1:5191', secFetchSite: 'same-origin', contentType: 'application/json' };
+
+// Windows has no POSIX mode bits (stat always reports 0666/0444), so the
+// privacy check there is that the file has no inherited ACEs left. The console
+// replaces them with explicit grants for the current account, SYSTEM and
+// Administrators.
+const expectPrivateFile = (file: string): void => {
+  if (process.platform === 'win32') {
+    const acl = execFileSync('icacls', [file], { encoding: 'utf8' });
+    expect(acl).not.toMatch(/\(I\)/);
+    expect(acl).toMatch(new RegExp(process.env.USERNAME || '', 'i'));
+  } else {
+    expect(statSync(file).mode & 0o777).toBe(0o600);
+  }
+};
 
 class MemHost implements ConsoleHost {
   aliveIds = new Set<number>();
@@ -768,11 +783,11 @@ describe('local console', () => {
     const { call, root, host } = boot();
     const wallet = createWallet();
     await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
-    expect(statSync(join(root, '.env.sbtc')).mode & 0o777).toBe(0o600);
+    expectPrivateFile(join(root, '.env.sbtc'));
 
     writeFileSync(join(root, '.env.stx'), `SIGNER_KEY=${wallet.key}\n`, { mode: 0o644 });
     new ConsoleStore(root, host, fakeBridge().client, Date.now());
-    expect(statSync(join(root, '.env.stx')).mode & 0o777).toBe(0o600);
+    expectPrivateFile(join(root, '.env.stx'));
   });
 
   it('shows the app phrase only to the page, and records the backup once the user proves they have it', async () => {
@@ -816,7 +831,7 @@ describe('local console', () => {
     const { call, root } = boot();
     await call('POST', '/api/bots', { profile: 'stx', wallet: 'create' });
     const file = join(root, '.mm-wallet');
-    expect(statSync(file).mode & 0o777).toBe(0o600);
+    expectPrivateFile(file);
     const saved = readFileSync(file, 'utf8');
     writeFileSync(file, 'not json');
     const res = await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'create' });
