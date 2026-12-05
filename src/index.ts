@@ -186,6 +186,10 @@ const safeTick = async (): Promise<void> => {
   try {
     const result = await runTick();
     recordTick(result);
+    // A one-shot tick that couldn't even see a pool is an error for scripts
+    // and agents: exit non-zero so `npm run tick -- --once` surfaces it
+    // instead of ending silently.
+    if (result.reason === 'pool_id_unset') process.exitCode = 1;
   } catch (err) {
     logError(`[index] tick failed error="${(err as Error).message}"`);
   } finally {
