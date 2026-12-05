@@ -222,6 +222,9 @@ export class ConsoleStore {
       PROFILE_IDS.map((id) => PROFILES[id]),
       nowMs,
     );
+    // The phrase file predates this process; tighten it too so an upgrade also
+    // fixes the ACL on Windows, not just files this run writes.
+    tightenSecretFile(join(this.root, APP_WALLET_FILE));
     for (const id of this.botIds()) {
       const file = this.envPath(id);
       tightenSecretFile(file);

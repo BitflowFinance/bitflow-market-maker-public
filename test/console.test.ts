@@ -29,6 +29,20 @@ import { checkMemo, checkPayoutAddress, stxSweepAmount } from '../src/payout';
 const LOCAL = { host: '127.0.0.1:4173', contentType: 'application/json' };
 const PAGE = { host: '127.0.0.1:5191', origin: 'http://127.0.0.1:5191', secFetchSite: 'same-origin', contentType: 'application/json' };
 
+// Windows has no POSIX mode bits (stat always reports 0666/0444), so the
+// privacy check there is that the file has no inherited ACEs left. The console
+// replaces them with explicit grants for the current account, SYSTEM and
+// Administrators.
+const expectPrivateFile = (file: string): void => {
+  if (process.platform === 'win32') {
+    const acl = execFileSync('icacls', [file], { encoding: 'utf8' });
+    expect(acl).not.toMatch(/\(I\)/);
+    expect(acl).toMatch(new RegExp(process.env.USERNAME || '', 'i'));
+  } else {
+    expect(statSync(file).mode & 0o777).toBe(0o600);
+  }
+};
+
 class MemHost implements ConsoleHost {
   aliveIds = new Set<number>();
   seq = 1000;
