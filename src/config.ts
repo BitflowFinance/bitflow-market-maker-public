@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from 'fs';
 import path from 'path';
 import { config as dotenvConfig } from 'dotenv';
 
@@ -29,7 +30,43 @@ const resolveEnvFile = (): string => {
 };
 
 const ENV_FILE = resolveEnvFile();
+const ENV_FILE_EXISTS = existsSync(ENV_FILE);
 dotenvConfig({ path: ENV_FILE });
+
+// Actionable startup hint when the selected env file is absent (e.g. a fresh
+// clone running `npm run tick -- --pool sbtc` before copying `.env.sbtc.example`,
+// or a typo like `--pool btc`). Returns null once the file exists.
+export const missingEnvHint = (
+  envFile: string,
+  poolProfile: string,
+  searchDir = path.dirname(envFile),
+): string | null => {
+  if (existsSync(envFile)) return null;
+  const base = path.basename(envFile);
+  const example = `${envFile}.example`;
+  if (existsSync(example)) {
+    return `env file "${envFile}" not found; create it first: cp ${base}.example ${base}`;
+  }
+  let profiles: string[] = [];
+  try {
+    profiles = readdirSync(searchDir)
+      .map((name) => /^(\.env\.([^.]+)\.example)$/.exec(name)?.[2] || '')
+      .filter(Boolean)
+      .sort();
+  } catch {
+    profiles = [];
+  }
+  if (poolProfile && profiles.length > 0) {
+    return (
+      `env file "${envFile}" not found (unknown --pool "${poolProfile}"? ` +
+      `available templates: ${profiles.join(', ')}; run: cp .env.<pool>.example .env.<pool>)`
+    );
+  }
+  if (profiles.length > 0) {
+    return `env file "${envFile}" not found; copy a template first (available: ${profiles.join(', ')}): cp .env.<pool>.example .env.<pool>`;
+  }
+  return `env file "${envFile}" not found; copy .env.example or pass --env <path>`;
+};
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
@@ -43,6 +80,7 @@ export interface AppConfig {
   // Empty for the default single-pool `.env`. ENV_FILE is the resolved path.
   POOL_PROFILE: string;
   ENV_FILE: string;
+  ENV_FILE_EXISTS: boolean;
   POOL_ID: string;
   // Selects the feed+strategy pair from the registry (src/registry.ts).
   POOL_STRATEGY: string;
@@ -171,6 +209,7 @@ export const CONFIG: AppConfig = {
 
   POOL_PROFILE,
   ENV_FILE,
+  ENV_FILE_EXISTS,
   POOL_ID: process.env.POOL_ID || '',
   POOL_STRATEGY: process.env.POOL_STRATEGY || 'curve',
   SIGNER_ADDRESS: process.env.SIGNER_ADDRESS || '',
