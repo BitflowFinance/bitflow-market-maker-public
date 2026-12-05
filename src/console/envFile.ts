@@ -1,4 +1,6 @@
+import { execFileSync } from 'child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import { userInfo } from 'os';
 import { dirname, isAbsolute, resolve, sep } from 'path';
 
 export const readEnv = (text: string): Record<string, string> => {
@@ -38,15 +40,52 @@ export const readEnvFile = (file: string): Record<string, string> => {
   return readEnv(readFileSync(file, 'utf8'));
 };
 
+// Windows ignores POSIX mode bits: chmod only toggles the read-only flag, so a
+// key file there keeps whatever read access the directory ACL grants. Replace
+// the inherited ACL with explicit grants for this account, SYSTEM and
+// Administrators (both can take ownership anyway), matching the 0600 intent.
+// Without this, `npm test` fails on Windows and the "readable only by your
+// user" promise in SECURITY.md is false on a shared machine.
+const restrictWindowsAcl = (file: string): void => {
+  const user = process.env.USERNAME || userInfo().username;
+  const domain = process.env.USERDOMAIN;
+  const account = domain ? `${domain}\\${user}` : user;
+  try {
+    execFileSync(
+      'icacls',
+      [
+        file,
+        '/inheritance:r',
+        '/grant:r',
+        `${account}:F`,
+        '/grant:r',
+        '*S-1-5-18:F',
+        '/grant:r',
+        '*S-1-5-32-544:F',
+      ],
+      { stdio: 'ignore', windowsHide: true },
+    );
+  } catch (err) {
+    throw new Error(
+      `could not restrict ${file} to ${account}; move the repo to an NTFS drive: ${(err as Error).message}`,
+    );
+  }
+};
+
+const restrictToUser = (file: string): void => {
+  if (process.platform === 'win32') restrictWindowsAcl(file);
+  else chmodSync(file, 0o600);
+};
+
 // Env files hold SIGNER_KEY. `mode` only applies when the file is created, so
-// chmod as well to tighten a file that already existed with the default 0644.
+// restrict as well to tighten a file that already existed with looser access.
 export const writeSecretFile = (file: string, text: string): void => {
   writeFileSync(file, text, { mode: 0o600 });
-  chmodSync(file, 0o600);
+  restrictToUser(file);
 };
 
 export const tightenSecretFile = (file: string): void => {
-  if (existsSync(file)) chmodSync(file, 0o600);
+  if (existsSync(file)) restrictToUser(file);
 };
 
 export const writeEnvUpdates = (file: string, updates: Record<string, string>): void => {

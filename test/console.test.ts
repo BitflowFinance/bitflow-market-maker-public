@@ -1,8 +1,19 @@
+import { execFileSync } from 'child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 import { BridgeClient, EmilyRecord, EthDeposit, btcToSats, reclaimKeyOf, withdrawFeeOf, xOnlyKey } from '../src/console/bridge';
+
+const expectPrivateFile = (file: string): void => {
+  if (process.platform === 'win32') {
+    const acl = execFileSync('icacls', [file], { encoding: 'utf8' });
+    expect(acl).not.toMatch(/\(I\)/);
+    expect(acl).toMatch(new RegExp(process.env.USERNAME || '', 'i'));
+  } else {
+    expect(statSync(file).mode & 0o777).toBe(0o600);
+  }
+};
 import { depositOfLogs } from '../src/console/usdcLive';
 import { ethAddressOf, ethRecipientOf, stacksRecipientOf, usdcToMicro } from '../src/usdcx';
 import { btcRecipientOf } from '../src/sbtc';
@@ -768,11 +779,11 @@ describe('local console', () => {
     const { call, root, host } = boot();
     const wallet = createWallet();
     await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
-    expect(statSync(join(root, '.env.sbtc')).mode & 0o777).toBe(0o600);
+    expectPrivateFile(join(root, '.env.sbtc'));
 
     writeFileSync(join(root, '.env.stx'), `SIGNER_KEY=${wallet.key}\n`, { mode: 0o644 });
     new ConsoleStore(root, host, fakeBridge().client, Date.now());
-    expect(statSync(join(root, '.env.stx')).mode & 0o777).toBe(0o600);
+    expectPrivateFile(join(root, '.env.stx'));
   });
 
   it('shows the app phrase only to the page, and records the backup once the user proves they have it', async () => {
@@ -816,7 +827,7 @@ describe('local console', () => {
     const { call, root } = boot();
     await call('POST', '/api/bots', { profile: 'stx', wallet: 'create' });
     const file = join(root, '.mm-wallet');
-    expect(statSync(file).mode & 0o777).toBe(0o600);
+    expectPrivateFile(file);
     const saved = readFileSync(file, 'utf8');
     writeFileSync(file, 'not json');
     const res = await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'create' });
