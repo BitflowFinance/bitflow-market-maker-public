@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import { config as dotenvConfig } from 'dotenv';
 
@@ -30,6 +31,26 @@ const resolveEnvFile = (): string => {
 
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
+
+// dotenv treats a missing file as "no variables set", so a mistyped --pool
+// profile (or a pair file that was never copied from its example) silently
+// leaves every value unset: POOL_ID is empty and each tick no-ops with
+// decision="no_data" and exit code 0, indistinguishable from a good run.
+// index.ts checks this at startup and fails fast; it is exported (not thrown
+// here) because the console and the tests import this module without needing
+// an env file on disk.
+export const envFileExists = (file: string = ENV_FILE): boolean => fs.existsSync(file);
+
+export const missingEnvFileMessage = (file: string, profile: string, exampleExists: boolean): string => {
+  const base = `env file not found: ${file} -- nothing was loaded, so every setting is unset`;
+  if (profile && exampleExists) {
+    return `${base}. Create it with: cp .env.${profile}.example .env.${profile} (then fill in your wallet), or pass --env <path>`;
+  }
+  if (profile) {
+    return `${base}. Copy .env.example or a pair example to .env.${profile}, or pass --env <path>`;
+  }
+  return `${base}. Copy a pair example (cp .env.sbtc.example .env.sbtc) and run with --pool <name>, or pass --env <path>`;
+};
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
