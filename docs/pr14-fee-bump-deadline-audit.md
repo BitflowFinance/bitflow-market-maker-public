@@ -1,8 +1,8 @@
 # Independent Verification of PR #14 (Fee-Bump Deadline Fix)
 
 - **Commits verified:** `ea8e689` (pre-PR #14), `49d5276` (PR #14 merge), `a447820` (`main` HEAD)
-- **Verification suite:** [`test/feeBumpDeadline.verify.test.ts`](../test/feeBumpDeadline.verify.test.ts) (20 simulated-clock / simulated-chain tests covering builders and end-to-end `primitives.*` paths; `globalThis.fetch` stubbed to guarantee zero live network calls and zero live signing)
-- **Red / Green proof:** **20/20 FAIL** on `ea8e689` (all genuine deadline/`u5009` assertion failures, no missing-export crashes) → **20/20 PASS** on `49d5276` and `a447820`; full repo check passes (`npm test`: 250/250, `npm run typecheck`, `npm run build`).
+- **Verification suite:** [`test/feeBumpDeadline.verify.test.ts`](../test/feeBumpDeadline.verify.test.ts) (21 simulated-clock / simulated-chain tests covering builders and all end-to-end `primitives.*` router paths; `globalThis.fetch` stubbed to guarantee zero live network calls and zero live signing)
+- **Red / Green proof:** **21/21 FAIL** on `ea8e689` (all genuine deadline/`u5009` assertion failures, no missing-export crashes) → **21/21 PASS** on `49d5276` and `a447820`; full repo check passes (`npm test`: 251/251, `npm run typecheck`, `npm run build`).
 
 ---
 
@@ -65,14 +65,16 @@ The recurrence on large withdrawals is **not** a bug in PR #14's re-stamping log
 ## 5. Verification Coverage & Reproducibility
 
 ```bash
-# Against main (a447820) or PR #14 merge (49d5276): 20/20 PASS
+# Against main (a447820) or PR #14 merge (49d5276): 21/21 PASS
 npx vitest run test/feeBumpDeadline.verify.test.ts --reporter=verbose
 
-# Full repo checks on main (a447820): 250/250 PASS
+# Full repo checks on main (a447820): 251/251 PASS
 npm test && npm run typecheck && npm run build
 
-# Red-before proof on ea8e689 (exact same test file, unmodified): 20/20 FAIL
+# Red-before proof on ea8e689 (exact same test file, unmodified, fully offline): 21/21 FAIL
 git worktree add --detach /tmp/check-ea8e689 ea8e689
+ln -s "$PWD/node_modules" /tmp/check-ea8e689/node_modules
 cp test/feeBumpDeadline.verify.test.ts /tmp/check-ea8e689/test/
-(cd /tmp/check-ea8e689 && npx vitest run test/feeBumpDeadline.verify.test.ts --reporter=verbose)
+(cd /tmp/check-ea8e689 && ./node_modules/.bin/vitest run test/feeBumpDeadline.verify.test.ts --reporter=verbose)
+git worktree remove --force /tmp/check-ea8e689
 ```

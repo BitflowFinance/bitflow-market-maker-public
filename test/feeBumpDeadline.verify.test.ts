@@ -11,7 +11,11 @@ import {
   poolRef,
 } from '../src/liquidity';
 import { buildSwapCall } from '../src/swap';
-import { swap as swapPrimitive, withdrawLiquidity as withdrawLiquidityPrimitive } from '../src/primitives';
+import {
+  addShapedLiquidity as addShapedLiquidityPrimitive,
+  swap as swapPrimitive,
+  withdrawLiquidity as withdrawLiquidityPrimitive,
+} from '../src/primitives';
 import { signAndBroadcast, submitWithConfirmation } from '../src/wallet';
 
 // ---------------------------------------------------------------------------
@@ -431,8 +435,10 @@ beforeEach(() => {
     BFF_API_BASE_URL: 'https://bff.offline.test',
     BFF_API_VERSION: 'v2',
     BFF_MAX_TIP_LAG: 0,
+    ENABLE_ADD_LIQUIDITY: true,
     ENABLE_WITHDRAW_LIQUIDITY: true,
     ENABLE_SWAP: true,
+    MAX_POSITION_USTX: 0,
     TX_DEADLINE_SECONDS: 120,
     TX_CONFIRMATION_TIMEOUT_MS: 120_000,
     TX_POLL_INTERVAL_MS: 1,
@@ -1364,5 +1370,41 @@ describe('end-to-end primitives (BFF snapshot -> prepare* -> RBF confirmation)',
       postConditionMode: chain.signs[0].postConditionMode,
     });
     assertZeroDuplicateTerminalOutcomes(83, 1);
+  });
+
+  it('primitives.addShapedLiquidity drives BFF-prepared 5-bin shaped add through original + 3 bumps to success', async () => {
+    installMockBffFixture(5);
+
+    chain.reset({
+      roundStepMs: 35_000,
+      onPoll: (txId, _pollIdx, c) => {
+        const txs = c.txsByNonce.get(84) ?? [];
+        if (txs.length === 4 && txId === txs[3].txId && !c.minedByNonce.has(84)) {
+          c.mineTx(txId);
+        }
+      },
+    });
+
+    const res = await addShapedLiquidityPrimitive(POOL, [-2, -1, 0, 1, 2], [1, 2, 4, 2, 1], 0.6, 1.0, {
+      address: SIGNER,
+      nonce: 84,
+      fee: BigInt(50_000),
+    });
+
+    expect(res).toMatchObject({
+      ok: true,
+      submitted: true,
+      note: 'success',
+      feeUstx: BigInt(150_000),
+    });
+    expect(chain.signs).toHaveLength(4);
+    assertSignatureInvariants(chain.signs, {
+      nonce: 84,
+      fees: [BigInt(50_000), BigInt(75_000), BigInt(112_500), BigInt(150_000)],
+      initialArgsHex: chain.signs[0].argsHex,
+      initialPostConditionsHex: chain.signs[0].postConditionsHex,
+      postConditionMode: chain.signs[0].postConditionMode,
+    });
+    assertZeroDuplicateTerminalOutcomes(84, 1);
   });
 });
