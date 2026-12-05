@@ -156,6 +156,15 @@ No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay
 
 At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and the network error. If it says unreachable, every tick holds as `frozen` with `snapshot_fetch_failed` until the BFF answers. An SSL error such as `ERR_SSL_WRONG_VERSION_NUMBER` usually means something on your network answered in place of the real host. The preview bots on the local page use made-up data, so they keep running even when the BFF is blocked.
 
+`BFF reachable` only checks Bitflow. If a first tick instead freezes with
+`peg_unavailable`, check the CoinGecko host named in that error. For example,
+`coingecko request timed out after 10000ms host="api.coingecko.com"` means the
+reference-price request did not finish within `REFERENCE_FEED_TIMEOUT_MS`
+(10 seconds by default, including the response body). Check access to that host
+and your `COINGECKO_BASE_URL`; changing wallet keys or pool ids will not fix it.
+A completed HTTP error retains its status (for example `429 Too Many Requests`),
+while a transport failure includes the underlying DNS/TLS cause when available.
+
 ## Setup
 
 ```bash

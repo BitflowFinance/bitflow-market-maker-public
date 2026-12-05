@@ -1,5 +1,6 @@
 import { CONFIG } from '../config';
 import { swapOnly } from '../conversion';
+import { describeFetchError } from '../stacks';
 import { MarketReading, PegStatus, PriceFeed } from './priceFeed';
 
 // External reference price for a market-follower pool (sBTC/USDCx or STX/USDCx),
@@ -61,25 +62,31 @@ const httpFetchQuote = async (referenceId: string, pegId?: string): Promise<Refe
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), CONFIG.REFERENCE_FEED_TIMEOUT_MS);
-  let res: Response;
+  const timeoutMs = CONFIG.REFERENCE_FEED_TIMEOUT_MS;
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    res = await fetch(url, { headers, signal: controller.signal });
+    const res = await fetch(url, { headers, signal: controller.signal });
+    // fetch resolves at the headers; the response body can still stall.
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      throw new Error(`coingecko ${res.status} ${res.statusText}: ${body.slice(0, 200)}`);
+    }
+
+    const json = (await res.json()) as Record<string, Record<string, number>>;
+    const reference = json?.[referenceId]?.[vs];
+    if (typeof reference !== 'number' || !(reference > 0)) {
+      throw new Error(`coingecko returned no ${vs} price for "${referenceId}"`);
+    }
+    const pegPrice = pegId ? json?.[pegId]?.[vs] : undefined;
+    return { reference, peg: typeof pegPrice === 'number' ? pegPrice : undefined };
+  } catch (err) {
+    const error = controller.signal.aborted
+      ? new Error(`coingecko request timed out after ${timeoutMs}ms`)
+      : err as Error;
+    throw describeFetchError(error, url);
   } finally {
     clearTimeout(timeoutId);
   }
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`coingecko ${res.status} ${res.statusText}: ${body.slice(0, 200)}`);
-  }
-
-  const json = (await res.json()) as Record<string, Record<string, number>>;
-  const reference = json?.[referenceId]?.[vs];
-  if (typeof reference !== 'number' || !(reference > 0)) {
-    throw new Error(`coingecko returned no ${vs} price for "${referenceId}"`);
-  }
-  const pegPrice = pegId ? json?.[pegId]?.[vs] : undefined;
-  return { reference, peg: typeof pegPrice === 'number' ? pegPrice : undefined };
 };
 
 export const createCoingeckoFeed = (opts: CoingeckoFeedOptions): PriceFeed => {
