@@ -4,16 +4,6 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 import { BridgeClient, EmilyRecord, EthDeposit, btcToSats, reclaimKeyOf, withdrawFeeOf, xOnlyKey } from '../src/console/bridge';
-
-const expectPrivateFile = (file: string): void => {
-  if (process.platform === 'win32') {
-    const acl = execFileSync('icacls', [file], { encoding: 'utf8' });
-    expect(acl).not.toMatch(/\(I\)/);
-    expect(acl).toMatch(new RegExp(process.env.USERNAME || '', 'i'));
-  } else {
-    expect(statSync(file).mode & 0o777).toBe(0o600);
-  }
-};
 import { depositOfLogs } from '../src/console/usdcLive';
 import { ethAddressOf, ethRecipientOf, stacksRecipientOf, usdcToMicro } from '../src/usdcx';
 import { btcRecipientOf } from '../src/sbtc';
