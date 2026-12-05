@@ -168,6 +168,8 @@ cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
 
+**Trying it first?** A dry-run tick needs no wallet and no funds. Leave `SIGNER_ADDRESS` and `SIGNER_KEY` blank, keep `EXECUTION_MODE=dry_run` (the default in the pair files), and run `npm run tick -- --pool sbtc`: the bot reads the live pool, logs the plan it would execute, and signs nothing. The wallet steps in Prerequisites are only for going live.
+
 ## Running
 
 ```bash
