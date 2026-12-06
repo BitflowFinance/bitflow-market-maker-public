@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from 'fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
@@ -63,6 +63,31 @@ describe('classifyReason', () => {
   it('falls back to other for unknown hold reasons', () => {
     expect(classifyReason('hold', 'something novel')).toBe('other');
   });
+});
+
+it('records the execution mode in each persisted tick even when neither tick executed a plan', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'mm-mode-'));
+  const previousLog = CONFIG.METRICS_LOG_FILE;
+  const previousMode = CONFIG.EXECUTION_MODE;
+  const logFile = join(dir, 'ticks.jsonl');
+
+  try {
+    CONFIG.METRICS_LOG_FILE = logFile;
+    CONFIG.EXECUTION_MODE = 'dry_run';
+    recordTick(tick({}));
+    CONFIG.EXECUTION_MODE = 'live';
+    recordTick(tick({}));
+
+    const rows = readFileSync(logFile, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+    expect(rows).toEqual([
+      expect.objectContaining({ mode: 'dry_run', executed: false }),
+      expect.objectContaining({ mode: 'live', executed: false }),
+    ]);
+  } finally {
+    CONFIG.METRICS_LOG_FILE = previousLog;
+    CONFIG.EXECUTION_MODE = previousMode;
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 describe('recordTick portfolio + PnL', () => {
