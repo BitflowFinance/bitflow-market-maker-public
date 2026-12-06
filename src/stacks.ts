@@ -8,11 +8,18 @@ import {
   uintCV,
 } from '@stacks/transactions';
 import { CONFIG } from './config';
+import { logDebug } from './logger';
 
 const sleep = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
-const retry = async <T>(fn: () => Promise<T>, attempts: number): Promise<T> => {
+// A failing read is retried silently for up to (attempts + 1) x
+// STACKS_CALL_TIMEOUT_MS before the tick gives up and freezes, which made a
+// slow or dead node indistinguishable from a hung bot: the tick showed
+// nothing for minutes, then one frozen line. Log every failed attempt at
+// debug level so an operator running with LOG_LEVEL=debug can see which
+// read is failing, on which attempt, and why, while it is still retrying.
+export const retry = async <T>(fn: () => Promise<T>, attempts: number): Promise<T> => {
   let lastError: Error | null = null;
   for (let i = 0; i <= attempts; i++) {
     try {
@@ -20,7 +27,11 @@ const retry = async <T>(fn: () => Promise<T>, attempts: number): Promise<T> => {
     } catch (err) {
       lastError = err as Error;
       if (i === attempts) break;
-      await sleep(1000 * 2 ** i);
+      const backoffMs = 1000 * 2 ** i;
+      logDebug(
+        `[stacks] read attempt ${i + 1}/${attempts + 1} failed error="${lastError.message}"; retrying in ${backoffMs}ms`,
+      );
+      await sleep(backoffMs);
     }
   }
   throw lastError ?? new Error('retry failed');
