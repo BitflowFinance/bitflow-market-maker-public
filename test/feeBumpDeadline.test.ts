@@ -16,6 +16,10 @@ import { signAndBroadcast, submitWithConfirmation } from '../src/wallet';
 // and makeContractCall is the real code path. The simulated chain clock is the
 // fake Date: every tx-status lookup advances it, which is what runs each
 // confirmation window out and forces submitWithConfirmation to replace-by-fee.
+//
+// The matrix below drives every scenario through all five router operations
+// (add, swap both directions, 1-bin withdraw, 32-bin withdraw) so a builder or
+// broadcast path that skipped the re-stamp would fail its own row.
 interface CapturedSign {
   atMs: number;
   args: unknown[];
@@ -30,6 +34,7 @@ let broadcastAttempts = 0;
 const scenario = {
   throwFirstN: 0,
   confirmOriginalAfterSecondBroadcast: false,
+  confirmFirstImmediately: false,
   failBroadcastOnAttempt: 0, // 0 = never fail
 };
 
@@ -104,6 +109,9 @@ vi.mock('../src/stacks', async () => {
       }
       const match = /\/tx\/0x([0-9a-fA-F]{64})/.exec(url);
       const txid = match ? match[1] : '';
+      if (scenario.confirmFirstImmediately && txid === txids[0]) {
+        return { tx_status: 'success' };
+      }
       if (scenario.confirmOriginalAfterSecondBroadcast && broadcastAttempts >= 2 && txid === txids[0]) {
         return { tx_status: 'success' };
       }
@@ -149,7 +157,7 @@ const withdrawCall = (bins: number) =>
     { deadline: deadlineFor(Date.now()) },
   );
 
-const swapCall = () =>
+const swapCall = (xForY: boolean) =>
   buildSwapCall(
     {
       poolContract: POOL,
@@ -157,12 +165,58 @@ const swapCall = () =>
       yToken: CONFIG.QUOTE_TOKEN_CONTRACT,
       amountIn: BigInt(1000),
       minReceived: BigInt(900),
-      xForY: true,
+      xForY,
       maxSteps: 10,
       deadline: deadlineFor(Date.now()),
     },
     SIGNER,
   );
+
+interface AnyCall {
+  functionArgs: unknown[];
+}
+
+interface Op {
+  name: string;
+  build: () => AnyCall;
+  send: (call: AnyCall, fee: bigint) => Promise<string>;
+  bins?: number;
+}
+
+const OPS: Op[] = [
+  {
+    name: 'add-liquidity',
+    build: () => addCall() as unknown as AnyCall,
+    send: (call, fee) =>
+      broadcastLiquidity(call as Parameters<typeof broadcastLiquidity>[0], { address: SIGNER, nonce: 7, fee }),
+  },
+  {
+    name: 'swap x-for-y',
+    build: () => swapCall(true) as unknown as AnyCall,
+    send: (call, fee) =>
+      signAndBroadcast(call as Parameters<typeof signAndBroadcast>[0], { address: SIGNER, nonce: 7, fee }),
+  },
+  {
+    name: 'swap y-for-x',
+    build: () => swapCall(false) as unknown as AnyCall,
+    send: (call, fee) =>
+      signAndBroadcast(call as Parameters<typeof signAndBroadcast>[0], { address: SIGNER, nonce: 7, fee }),
+  },
+  {
+    name: 'withdraw 1-bin',
+    build: () => withdrawCall(1) as unknown as AnyCall,
+    send: (call, fee) =>
+      broadcastLiquidity(call as Parameters<typeof broadcastLiquidity>[0], { address: SIGNER, nonce: 7, fee }),
+    bins: 1,
+  },
+  {
+    name: 'withdraw 32-bin',
+    build: () => withdrawCall(32) as unknown as AnyCall,
+    send: (call, fee) =>
+      broadcastLiquidity(call as Parameters<typeof broadcastLiquidity>[0], { address: SIGNER, nonce: 7, fee }),
+    bins: 32,
+  },
+];
 
 const expectFreshDeadlines = (captured: CapturedSign[]): void => {
   for (const s of captured) {
@@ -190,6 +244,9 @@ const expectFullBumpLoop = (captured: CapturedSign[], preparedArgs: unknown[]): 
   }
 };
 
+const runLoop = (op: Op, call: AnyCall, baseFee = BigInt(50_000)) =>
+  submitWithConfirmation((fee) => op.send(call, fee), baseFee, `test ${op.name}`);
+
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(T0);
@@ -200,6 +257,7 @@ beforeEach(() => {
   Object.assign(scenario, {
     throwFirstN: 0,
     confirmOriginalAfterSecondBroadcast: false,
+    confirmFirstImmediately: false,
     failBroadcastOnAttempt: 0,
   });
   Object.assign(CONFIG, {
@@ -219,64 +277,48 @@ afterEach(() => {
 });
 
 describe('fee-bump deadline freshness across the full replace-by-fee loop', () => {
-  it('add-liquidity: original + 3 bumps each sign a fresh deadline, nothing else moves', async () => {
-    const call = addCall();
-    const res = await submitWithConfirmation(
-      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test add',
-    );
+  it.each(OPS)('$name: original + 3 bumps each sign a fresh deadline, nothing else moves', async (op) => {
+    const call = op.build();
+    const res = await runLoop(op, call);
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(150_000) });
     expectFullBumpLoop(signs, call.functionArgs);
+    if (op.bins) {
+      // The deadline stamp is size-independent: the bin list rides along
+      // untouched while only the trailing deadline slot changes per sign.
+      const binList = signs[0].args[0] as { value: unknown[] };
+      expect(binList.value).toHaveLength(op.bins);
+    }
   });
 
-  it('swap: original + 3 bumps each sign a fresh deadline, nothing else moves', async () => {
-    const call = swapCall();
-    const res = await submitWithConfirmation(
-      (fee) => signAndBroadcast(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test swap',
-    );
-    expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(150_000) });
-    expectFullBumpLoop(signs, call.functionArgs);
+  it.each(OPS)('$name: a call built 300s earlier still broadcasts a fresh deadline', async (op) => {
+    const call = op.build(); // built at T0, carrying deadline T0 + TTL
+    vi.setSystemTime(T0 + 300_000);
+    const res = await runLoop(op, call);
+    expect(res.status).toBe('timeout');
+    expect(signs[0].atMs).toBe(T0 + 300_000);
+    // First broadcast is stamped from its own sign time, not prepare time --
+    // on the pre-fix code it would carry the long-expired prepare deadline.
+    expect(stampedDeadline(signs[0].args)).toBe(deadlineFor(T0 + 300_000));
+    expect(stampedDeadline(signs[0].args)).not.toBe(deadlineFor(T0));
+    expectFreshDeadlines(signs);
   });
 
-  it('small withdrawal (1 bin): original + 3 bumps each sign a fresh deadline', async () => {
-    const call = withdrawCall(1);
-    const res = await submitWithConfirmation(
-      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test withdraw small',
-    );
-    expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(150_000) });
-    expectFullBumpLoop(signs, call.functionArgs);
-  });
-
-  it('large withdrawal (32 bins): fresh deadlines and all bin tuples unchanged across bumps', async () => {
-    const call = withdrawCall(32);
-    const res = await submitWithConfirmation(
-      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test withdraw large',
-    );
-    expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(150_000) });
-    expectFullBumpLoop(signs, call.functionArgs);
-    // The deadline stamp is size-independent: the 32-bin list rides along
-    // untouched while only the trailing deadline slot changes per sign.
-    const binList = signs[0].args[0] as { value: unknown[] };
-    expect(binList.value).toHaveLength(32);
+  it.each(OPS)('$name: confirms in the first window after a 30s-stale prepare, still fresh', async (op) => {
+    const call = op.build();
+    vi.setSystemTime(T0 + 30_000);
+    scenario.confirmFirstImmediately = true;
+    const res = await runLoop(op, call);
+    expect(res).toMatchObject({ ok: true, status: 'success', bumps: 0 });
+    expect(signs).toHaveLength(1);
+    expect(stampedDeadline(signs[0].args)).toBe(deadlineFor(T0 + 30_000));
   });
 });
 
 describe('terminal-outcome races', () => {
-  it('original confirms while a bump is in flight: one outcome, original txid, no more bumps', async () => {
+  it.each(OPS)('$name: original confirms while a bump is in flight -- one outcome, no more bumps', async (op) => {
     scenario.confirmOriginalAfterSecondBroadcast = true;
-    const call = addCall();
-    const res = await submitWithConfirmation(
-      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test race',
-    );
+    const call = op.build();
+    const res = await runLoop(op, call);
     expect(res.ok).toBe(true);
     expect(res.txId).toBe(`0x${txids[0]}`);
     expect(res.bumps).toBe(1);
@@ -285,15 +327,11 @@ describe('terminal-outcome races', () => {
     expectFreshDeadlines(signs);
   });
 
-  it('resubmit throws (nonce used): recheck finds the original success, no duplicate outcome', async () => {
+  it.each(OPS)('$name: resubmit throws (nonce used) -- recheck finds the original success', async (op) => {
     scenario.failBroadcastOnAttempt = 2;
     scenario.confirmOriginalAfterSecondBroadcast = true;
-    const call = swapCall();
-    const res = await submitWithConfirmation(
-      (fee) => signAndBroadcast(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test rbf throw',
-    );
+    const call = op.build();
+    const res = await runLoop(op, call);
     expect(res.ok).toBe(true);
     expect(res.txId).toBe(`0x${txids[0]}`);
     expect(res.bumps).toBe(1);
@@ -304,25 +342,17 @@ describe('terminal-outcome races', () => {
 });
 
 describe('degraded status lookups and fee cap', () => {
-  it('status lookup failures (getTransaction null) do not stall the bump loop', async () => {
+  it.each(OPS)('$name: status lookup failures (getTransaction null) do not stall the loop', async (op) => {
     scenario.throwFirstN = 3;
-    const call = addCall();
-    const res = await submitWithConfirmation(
-      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test lookup failure',
-    );
+    const call = op.build();
+    const res = await runLoop(op, call);
     expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3, fee: BigInt(150_000) });
     expectFullBumpLoop(signs, call.functionArgs);
   });
 
-  it('cap exhaustion: fee never exceeds MAX_TX_FEE_USTX and the last stamp is still fresh', async () => {
-    const call = addCall();
-    const res = await submitWithConfirmation(
-      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(140_000),
-      'test cap',
-    );
+  it.each(OPS)('$name: cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh', async (op) => {
+    const call = op.build();
+    const res = await runLoop(op, call, BigInt(140_000));
     expect(res).toMatchObject({ ok: false, status: 'timeout_max_fee', bumps: 1, fee: BigInt(150_000) });
     expect(signs).toHaveLength(2);
     expect(signs.map((s) => s.fee)).toEqual([BigInt(140_000), BigInt(150_000)]);
@@ -332,14 +362,10 @@ describe('degraded status lookups and fee cap', () => {
 });
 
 describe('clock basis of the stamp', () => {
-  it('clock skew: stamp is wall-clock based, so chain time 150s ahead already passes it', async () => {
+  it.each(OPS)('$name: clock skew -- chain time 150s ahead already passes a fresh stamp', async (op) => {
     const CHAIN_SKEW_SECONDS = 150;
-    const call = swapCall();
-    const res = await submitWithConfirmation(
-      (fee) => signAndBroadcast(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test skew',
-    );
+    const call = op.build();
+    const res = await runLoop(op, call);
     expect(res.status).toBe('timeout');
     expect(signs).toHaveLength(4);
     for (const s of signs) {
@@ -354,20 +380,33 @@ describe('clock basis of the stamp', () => {
     }
   });
 
-  it('prepare-stale first sign: a call built 300s earlier still broadcasts a fresh deadline', async () => {
-    const call = addCall(); // built at T0, carrying deadline T0 + TTL
-    vi.setSystemTime(T0 + 300_000);
-    const res = await submitWithConfirmation(
-      (fee) => broadcastLiquidity(call, { address: SIGNER, nonce: 7, fee }),
-      BigInt(50_000),
-      'test stale prepare',
-    );
+  it.each(OPS)('$name: mined late -- inclusion 121s after sign lands past the 120s deadline', async (op) => {
+    const MINE_DELAY_SECONDS = 121;
+    const call = op.build();
+    const res = await runLoop(op, call);
     expect(res.status).toBe('timeout');
-    expect(signs[0].atMs).toBe(T0 + 300_000);
-    // First broadcast is stamped from its own sign time, not prepare time --
-    // on the pre-fix code it would carry the long-expired prepare deadline.
-    expect(stampedDeadline(signs[0].args)).toBe(deadlineFor(T0 + 300_000));
-    expect(stampedDeadline(signs[0].args)).not.toBe(deadlineFor(T0));
+    expect(signs).toHaveLength(4);
+    for (const s of signs) {
+      const stamped = stampedDeadline(s.args);
+      expect(stamped).toBe(deadlineFor(s.atMs));
+      // Every broadcast gets its own full window, but the window is still only
+      // TTL long: a tx first mined after it closes is rejected u5009 even on
+      // the fixed code. The fix removes guaranteed expiry, not slow inclusion.
+      const chainMineTime = Math.floor(s.atMs / 1000) + MINE_DELAY_SECONDS;
+      expect(stamped).toBeLessThan(chainMineTime);
+    }
+  });
+});
+
+describe('TTL variants (CONFIG is read at sign time)', () => {
+  it.each(
+    OPS.flatMap((op) => [300, 600].map((ttl) => ({ op, ttl }))),
+  )('$op.name at TTL $ttl s: full loop stamps sign time + TTL', async ({ op, ttl }) => {
+    CONFIG.TX_DEADLINE_SECONDS = ttl;
+    const call = op.build();
+    const res = await runLoop(op, call);
+    expect(res).toMatchObject({ ok: false, status: 'timeout', bumps: 3 });
+    expect(signs).toHaveLength(4);
     expectFreshDeadlines(signs);
   });
 });
