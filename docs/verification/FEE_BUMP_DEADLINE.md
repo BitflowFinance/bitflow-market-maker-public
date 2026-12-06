@@ -49,3 +49,17 @@ At the cap, a 120-bin withdrawal pays 14× less per byte than a 1-bin one does a
 2. **No slack between the deadline and the bump.** `TX_DEADLINE_SECONDS` = `TX_CONFIRMATION_TIMEOUT_MS` / 1000 (both 120). A tx picked up just before the bump but mined just after its window aborts. Suggestion: a deadline of timeout + margin (e.g. 2×). The replacement keeps the same nonce anyway.
 3. **The deadline uses wall-clock time, but the router checks chain time.** If the chain clock is S seconds ahead, the window shrinks to 120 − S. At S ≥ 120 every broadcast is dead on arrival. The test with skew = 60 s passes only because the bump lands inside the remaining 60 s. Suggestion: stamp from the latest block's `block_time` (`/extended/v2/blocks?limit=1`), or add the observed skew.
 4. **A failed status lookup looks the same as a pending tx** (`getTransaction` returns `null` and the status becomes `''`). The kit then bumps blind. If lookups stay down after a bump has actually landed, the result is `timeout`, not success (last test), so a caller can't tell "failed" from "unknown". Suggestion: report `status_unknown` when the last N lookups errored.
+
+## Added from the second branch (was PR #126)
+
+A second, fuller suite now lives in `test/feeBumpSimChain.test.ts` (24 tests; summary in `docs/fee-bump-deadline-sim-chain.md`, output in `test-evidence/fee-bump-sim-chain/`). It was opened as a duplicate PR from this fork and has been moved here.
+
+What it adds on top of the 10 tests above:
+
+- A mempool that ranks by fee/byte, so a large withdrawal can miss its window even with a fresh deadline.
+- Swap y-for-x as well as x-for-y; a 13-bin add and a 64-bin withdrawal.
+- The default-TTL race: once a bump exists, the original can only land as u5009 (TTL equals the confirmation timeout). The same race succeeds with TTL 600 s.
+- Clock skew the other way (chain 60 s behind) and chain 150 s ahead of wall time (every bump is already expired).
+- The first signature is 15 s after prepare, as in a real tick, so even a lone, cap-clamped signature is red on the old code.
+
+Those 24 tests are red on `ea8e689` and green on this commit. Together with the 10 tests above, `npm test` is 264/264.
