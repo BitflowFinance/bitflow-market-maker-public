@@ -1,0 +1,186 @@
+
+ RUN  v4.1.12 <repo@ea8e689>
+
+ × test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > add-liquidity (stacks-tx-v7, broadcastLiquidity) 44ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(3) }
+ × test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > swap (@stacks/transactions v6, signAndBroadcast) 30ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(3) }
+ × test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > small withdrawal, 1 bin 28ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(3) }
+ × test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > large withdrawal, 120 bins 63ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(3) }
+ × test/feeBumpDeadline.test.ts > edge cases > original confirms while bump 1 is in flight: one success, reported against the original 18ms
+   → expected 1796558520 to be 1796558620 // Object.is equality
+ × test/feeBumpDeadline.test.ts > edge cases > original confirms in the gap so the bump broadcast is rejected (nonce used): re-check finds it 12ms
+   → expected 1796558520 to be 1796558620 // Object.is equality
+ × test/feeBumpDeadline.test.ts > edge cases > status lookups fail for 3 minutes: the kit bumps blind, the landing bump is still in time 15ms
+   → expected false to be true // Object.is equality
+ × test/feeBumpDeadline.test.ts > edge cases > status lookups never recover: ends as timeout after 3 bumps, never claims success 53ms
+   → expected 1796558520 to be 1796558640 // Object.is equality
+ × test/feeBumpDeadline.test.ts > edge cases > chain clock 60 s ahead of wall time: a bump mined 45 s after broadcast still executes 27ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBumpDeadline.test.ts > edge cases > fee cap exhaustion: cap hit on bump 1, stops with timeout_max_fee, fee never above cap 25ms
+   → expected 1796558520 to be 1796558640 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > add-liquidity (stacks-tx-v7, broadcastLiquidity)
+ FAIL  test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > swap (@stacks/transactions v6, signAndBroadcast)
+ FAIL  test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > small withdrawal, 1 bin
+ FAIL  test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > large withdrawal, 120 bins
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(3) }
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+    "txId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4",
+  }
+
+ ❯ test/feeBumpDeadline.test.ts:255:19
+    253|       // Before the fix the landing bump re-signed the prepare-time de…
+    254|       // mined as abort_by_response (err u5009) after paying 0.15 STX.
+    255|       expect(res).toMatchObject({ ok: true, status: 'success', bumps: …
+       |                   ^
+    256|       expect(signs).toHaveLength(4);
+    257|       expectSignatureInvariants(call, FEES_3_BUMPS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > edge cases > original confirms while bump 1 is in flight: one success, reported against the original
+AssertionError: expected 1796558520 to be 1796558620 // Object.is equality
+
+- Expected
++ Received
+
+- 1796558620
++ 1796558520
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.test.ts:197:32
+    195|   for (const s of signs) {
+    196|     // deadline = sign time + configured TTL, for the original and eve…
+    197|     expect(deadlineOf(s.args)).toBe(Math.floor(s.atMs / 1000) + CONFIG…
+       |                                ^
+    198|     // nonce, function, every non-deadline arg (amounts, min-dlp / min…
+    199|     // tolerance), post-conditions and mode never change; the fee neve…
+ ❯ test/feeBumpDeadline.test.ts:274:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > edge cases > original confirms in the gap so the bump broadcast is rejected (nonce used): re-check finds it
+AssertionError: expected 1796558520 to be 1796558620 // Object.is equality
+
+- Expected
++ Received
+
+- 1796558620
++ 1796558520
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.test.ts:197:32
+    195|   for (const s of signs) {
+    196|     // deadline = sign time + configured TTL, for the original and eve…
+    197|     expect(deadlineOf(s.args)).toBe(Math.floor(s.atMs / 1000) + CONFIG…
+       |                                ^
+    198|     // nonce, function, every non-deadline arg (amounts, min-dlp / min…
+    199|     // tolerance), post-conditions and mode never change; the fee neve…
+ ❯ test/feeBumpDeadline.test.ts:297:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > edge cases > status lookups fail for 3 minutes: the kit bumps blind, the landing bump is still in time
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/feeBumpDeadline.test.ts:309:20
+    307|     const res = await submitWithConfirmation(viaSign(call), 50_000n, '…
+    308|
+    309|     expect(res.ok).toBe(true);
+       |                    ^
+    310|     expect(res.txId).toBe(`0x${broadcasts[1].txid}`);
+    311|     expectSignatureInvariants(call, FEES_3_BUMPS.slice(0, signs.length…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > edge cases > status lookups never recover: ends as timeout after 3 bumps, never claims success
+AssertionError: expected 1796558520 to be 1796558640 // Object.is equality
+
+- Expected
++ Received
+
+- 1796558640
++ 1796558520
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.test.ts:197:32
+    195|   for (const s of signs) {
+    196|     // deadline = sign time + configured TTL, for the original and eve…
+    197|     expect(deadlineOf(s.args)).toBe(Math.floor(s.atMs / 1000) + CONFIG…
+       |                                ^
+    198|     // nonce, function, every non-deadline arg (amounts, min-dlp / min…
+    199|     // tolerance), post-conditions and mode never change; the fee neve…
+ ❯ test/feeBumpDeadline.test.ts:322:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > edge cases > chain clock 60 s ahead of wall time: a bump mined 45 s after broadcast still executes
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 2,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpDeadline.test.ts:333:17
+    331|     const res = await submitWithConfirmation(viaLiquidity(call), 50_00…
+    332|
+    333|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 2 …
+       |                 ^
+    334|     expectSignatureInvariants(call, FEES_3_BUMPS.slice(0, signs.length…
+    335|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > edge cases > fee cap exhaustion: cap hit on bump 1, stops with timeout_max_fee, fee never above cap
+AssertionError: expected 1796558520 to be 1796558640 // Object.is equality
+
+- Expected
++ Received
+
+- 1796558640
++ 1796558520
+
+ ❯ expectSignatureInvariants test/feeBumpDeadline.test.ts:197:32
+    195|   for (const s of signs) {
+    196|     // deadline = sign time + configured TTL, for the original and eve…
+    197|     expect(deadlineOf(s.args)).toBe(Math.floor(s.atMs / 1000) + CONFIG…
+       |                                ^
+    198|     // nonce, function, every non-deadline arg (amounts, min-dlp / min…
+    199|     // tolerance), post-conditions and mode never change; the fee neve…
+ ❯ test/feeBumpDeadline.test.ts:344:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  19:12:07
+   Duration  739ms (transform 191ms, setup 0ms, import 304ms, tests 317ms, environment 0ms)
+
