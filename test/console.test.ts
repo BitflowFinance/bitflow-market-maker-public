@@ -13,6 +13,7 @@ import { handleConsole, RequestHeaders } from '../src/console/server';
 import { ConsoleHost, ConsoleStore, HttpError, manualOutcome, withdrawOutcome } from '../src/console/store';
 import { accountOf } from '../src/console/phrase';
 import { createWallet } from '../src/console/wallet';
+import { isDemoMode, npmSpawnOptions } from '../src/console/main';
 import { checkMemo, checkPayoutAddress, stxSweepAmount } from '../src/payout';
 
 const LOCAL = { host: '127.0.0.1:4173', contentType: 'application/json' };
@@ -768,11 +769,15 @@ describe('local console', () => {
     const { call, root, host } = boot();
     const wallet = createWallet();
     await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
-    expect(statSync(join(root, '.env.sbtc')).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') {
+      expect(statSync(join(root, '.env.sbtc')).mode & 0o777).toBe(0o600);
+    }
 
     writeFileSync(join(root, '.env.stx'), `SIGNER_KEY=${wallet.key}\n`, { mode: 0o644 });
     new ConsoleStore(root, host, fakeBridge().client, Date.now());
-    expect(statSync(join(root, '.env.stx')).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') {
+      expect(statSync(join(root, '.env.stx')).mode & 0o777).toBe(0o600);
+    }
   });
 
   it('shows the app phrase only to the page, and records the backup once the user proves they have it', async () => {
@@ -816,7 +821,9 @@ describe('local console', () => {
     const { call, root } = boot();
     await call('POST', '/api/bots', { profile: 'stx', wallet: 'create' });
     const file = join(root, '.mm-wallet');
-    expect(statSync(file).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') {
+      expect(statSync(file).mode & 0o777).toBe(0o600);
+    }
     const saved = readFileSync(file, 'utf8');
     writeFileSync(file, 'not json');
     const res = await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'create' });
@@ -1009,5 +1016,13 @@ describe('local console', () => {
     expect(checkMemo('é')).toContain('plain');
     expect(stxSweepAmount(BigInt(1_000_000), BigInt(50_000))).toBe(BigInt(950_000));
     expect(stxSweepAmount(BigInt(10_000), BigInt(50_000))).toBe(BigInt(0));
+  });
+
+  it('uses cross-platform npm spawn options and accepts --demo without Unix inline env syntax', () => {
+    expect(npmSpawnOptions('/repo', 'win32')).toEqual({ cwd: '/repo', shell: true });
+    expect(npmSpawnOptions('/repo', 'linux')).toEqual({ cwd: '/repo' });
+    expect(isDemoMode(['node', 'main.ts', '--demo'], {})).toBe(true);
+    expect(isDemoMode(['node', 'main.ts'], { CONSOLE_BRIDGE_DEMO: '1' })).toBe(true);
+    expect(isDemoMode(['node', 'main.ts'], {})).toBe(false);
   });
 });
