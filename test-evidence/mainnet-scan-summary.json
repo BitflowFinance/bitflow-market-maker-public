@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "liquidity": {
+      "contract": "SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-liquidity-router-v-1-2",
+      "total_txs_for_address": 263750,
+      "pages_fetched": 40
+    },
+    "swap": {
+      "contract": "SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-swap-router-v-1-2",
+      "total_txs_for_address": 48600,
+      "pages_fetched": 20
+    }
+  },
+  "total_records": 3000,
+  "routers": {
+    "liquidity": {
+      "count": 2000,
+      "window_block_time": [
+        "2026-12-04 20:37 UTC",
+        "2026-12-06 02:51 UTC"
+      ],
+      "block_height_range": [
+        9650263,
+        9656418
+      ],
+      "by_function": {
+        "add-liquidity-multi": {
+          "count": 629,
+          "status": {
+            "success": 583,
+            "abort_by_response": 46
+          },
+          "err_codes": {
+            "u1020": 1,
+            "u1021": 2,
+            "u5001": 42,
+            "u5009": 1
+          },
+          "fee_median": 2000000,
+          "fee_min": 1000000,
+          "fee_max": 2500000
+        },
+        "add-relative-liquidity-same-multi": {
+          "count": 498,
+          "status": {
+            "success": 422,
+            "abort_by_response": 72,
+            "abort_by_post_condition": 4
+          },
+          "err_codes": {
+            "u1024": 18,
+            "u5001": 8,
+            "u5008": 45,
+            "u5009": 5
+          },
+          "fee_median": 10000,
+          "fee_min": 10000,
+          "fee_max": 500000
+        },
+        "withdraw-liquidity-multi": {
+          "count": 661,
+          "status": {
+            "success": 516,
+            "abort_by_response": 145
+          },
+          "err_codes": {
+            "u1022": 1,
+            "u1023": 1,
+            "u5001": 143
+          },
+          "fee_median": 2000000,
+          "fee_min": 1000000,
+          "fee_max": 2500000
+        },
+        "withdraw-liquidity-same-multi": {
+          "count": 212,
+          "status": {
+            "success": 208,
+            "abort_by_post_condition": 4
+          },
+          "err_codes": {
+            "u1023": 1,
+            "u5009": 3
+          },
+          "fee_median": 100000,
+          "fee_min": 50000,
+          "fee_max": 500000
+        }
+      }
+    },
+    "swap": {
+      "count": 1000,
+      "window_block_time": [
+        "2026-12-03 17:15 UTC",
+        "2026-12-06 02:56 UTC"
+      ],
+      "block_height_range": [
+        9643704,
+        9656439
+      ],
+      "by_function": {
+        "swap-x-for-y-simple-range-multi": {
+          "count": 586,
+          "status": {
+            "abort_by_response": 222,
+            "success": 323,
+            "abort_by_post_condition": 41
+          },
+          "err_codes": {
+            "u2003": 254,
+            "u2012": 9
+          },
+          "fee_median": 1000000,
+          "fee_min": 5000,
+          "fee_max": 2500000
+        },
+        "swap-y-for-x-simple-range-multi": {
+          "count": 414,
+          "status": {
+            "success": 345,
+            "abort_by_post_condition": 69
+          },
+          "err_codes": {
+            "u2003": 41,
+            "u2012": 28
+          },
+          "fee_median": 100000,
+          "fee_min": 3000,
+          "fee_max": 2500000
+        }
+      }
+    }
+  },
+  "success_deadline_margin_seconds": {
+    "n": 2395,
+    "min": 1,
+    "p10": 91,
+    "median": 1146,
+    "p90": 1160,
+    "max": 7196,
+    "negative_count": 0,
+    "under_120s_count": 365
+  },
+  "u5009": {
+    "count": 9,
+    "by_status": {
+      "abort_by_response": 6,
+      "abort_by_post_condition": 3
+    },
+    "by_function": {
+      "add-relative-liquidity-same-multi": 5,
+      "withdraw-liquidity-same-multi": 3,
+      "add-liquidity-multi": 1
+    },
+    "distinct_senders": 3,
+    "records": [
+      {
+        "tx_id": "0x6846553889f4b5869b9e4ca55fe9be4bbc1eadde2805d2b20a68069cc5df2d4f",
+        "router": "liquidity",
+        "function": "add-relative-liquidity-same-multi",
+        "bins": 1,
+        "fee_rate": "500000",
+        "block_time": "2026-12-06 02:31 UTC",
+        "deadline_arg": 1796524251,
+        "margin_seconds": -13,
+        "status": "abort_by_response"
+      },
+      {
+        "tx_id": "0x601dc9667ee8c1c21fb225dd2df33b8bdadd6eb11d15b8767e0868611aa4c76d",
+        "router": "liquidity",
+        "function": "add-relative-liquidity-same-multi",
+        "bins": 1,
+        "fee_rate": "500000",
+        "block_time": "2026-12-06 00:28 UTC",
+        "deadline_arg": 1796516913,
+        "margin_seconds": -26,
+        "status": "abort_by_response"
+      },
+      {
+        "tx_id": "0xb763e2c0dbfd8d1a68906d8e4f381737f19b0d83cf9598d87061c8e8810065ec",
+        "router": "liquidity",
+        "function": "add-relative-liquidity-same-multi",
+        "bins": 1,
+        "fee_rate": "500000",
+        "block_time": "2026-12-06 00:25 UTC",
+        "deadline_arg": 1796516661,
+        "margin_seconds": -47,
+        "status": "abort_by_response"
+      },
+      {
+        "tx_id": "0xba834d36e3641ebb5c31755868fa8cd0d55c7cf64218a94878f55de0b52fe738",
+        "router": "liquidity",
+        "function": "add-relative-liquidity-same-multi",
+        "bins": 2,
+        "fee_rate": "160000",
+        "block_time": "2026-12-06 00:09 UTC",
+        "deadline_arg": 1796515749,
+        "margin_seconds": -35,
+        "status": "abort_by_response"
+      },
+      {
+        "tx_id": "0xade56c5a5969c9be1851341d961157a3ff38a790ab34135c32b8627d3ba25969",
+        "router": "liquidity",
+        "function": "withdraw-liquidity-same-multi",
+        "bins": 41,
+        "fee_rate": "50000",
+        "block_time": "2026-12-06 00:06 UTC",
+        "deadline_arg": 1796515569,
+        "margin_seconds": -4,
+        "status": "abort_by_post_condition"
+      },
+      {
+        "tx_id": "0x4a3061fcb9a86cf1a11ddf5cba566680fc5116615a61163bad8c490d669c2877",
+        "router": "liquidity",
+        "function": "add-relative-liquidity-same-multi",
+        "bins": 41,
+        "fee_rate": "60000",
+        "block_time": "2026-12-05 23:10 UTC",
+        "deadline_arg": 1796512226,
+        "margin_seconds": -18,
+        "status": "abort_by_response"
+      },
+      {
+        "tx_id": "0x9fe741c2db1f3a47345ca9b56d4c78e3dead711f07b5c6447edddcc8fe869d4f",
+        "router": "liquidity",
+        "function": "withdraw-liquidity-same-multi",
+        "bins": 31,
+        "fee_rate": "60000",
+        "block_time": "2026-12-05 23:06 UTC",
+        "deadline_arg": 1796511849,
+        "margin_seconds": -170,
+        "status": "abort_by_post_condition"
+      },
+      {
+        "tx_id": "0xf46cfd1546376d3b7f8654aec4184c52db81a4f8d9e9b4324e89c8c7810115f6",
+        "router": "liquidity",
+        "function": "withdraw-liquidity-same-multi",
+        "bins": 31,
+        "fee_rate": "60000",
+        "block_time": "2026-12-05 22:39 UTC",
+        "deadline_arg": 1796510284,
+        "margin_seconds": -114,
+        "status": "abort_by_post_condition"
+      },
+      {
+        "tx_id": "0x9bbf1bac931ee86d7c0f7608aebb3b6f27f525800259919bc41353f81ca0ed84",
+        "router": "liquidity",
+        "function": "add-liquidity-multi",
+        "bins": 108,
+        "fee_rate": "2500000",
+        "block_time": "2026-12-05 15:11 UTC",
+        "deadline_arg": 1796482990,
+        "margin_seconds": -485,
+        "status": "abort_by_response"
+      }
+    ]
+  },
+  "u5001": {
+    "count": 193,
+    "by_function": {
+      "withdraw-liquidity-multi": 143,
+      "add-liquidity-multi": 42,
+      "add-relative-liquidity-same-multi": 8
+    }
+  },
+  "withdraw_same_multi_by_bins": {
+    "1": {
+      "count": 152,
+      "success": 151,
+      "abort_by_response": 0,
+      "abort_by_post_condition": 1,
+      "err_codes": {
+        "u1023": 1
+      }
+    },
+    "2-8": {
+      "count": 54,
+      "success": 54,
+      "abort_by_response": 0,
+      "abort_by_post_condition": 0,
+      "err_codes": {}
+    },
+    "9-32": {
+      "count": 3,
+      "success": 1,
+      "abort_by_response": 0,
+      "abort_by_post_condition": 2,
+      "err_codes": {
+        "u5009": 2
+      }
+    },
+    "33+": {
+      "count": 3,
+      "success": 2,
+      "abort_by_response": 0,
+      "abort_by_post_condition": 1,
+      "err_codes": {
+        "u5009": 1
+      }
+    }
+  },
+  "withdraw_same_multi_bins_max": 81,
+  "deadline_arg_present": 2998
+}
