@@ -9,6 +9,7 @@ import { livePoolCatalog } from './pools';
 import { liveWalletTokens } from './walletTokens';
 import { listenConsole } from './server';
 import { ConsoleStore } from './store';
+import { uiInstallArgs } from './uiInstall';
 
 const root = process.cwd();
 const apiPort = Number(process.env.CONSOLE_API_PORT || 4173);
@@ -17,7 +18,7 @@ const pagePort = Number(process.env.CONSOLE_PAGE_PORT || 5191);
 const main = async (): Promise<void> => {
   if (!existsSync(join(root, 'ui', 'node_modules'))) {
     await new Promise<void>((resolve, reject) => {
-      const child = spawn('npm', ['install', '--prefix', 'ui', '--no-audit', '--no-fund'], {
+      const child = spawn('npm', uiInstallArgs(root), {
         cwd: root,
         stdio: 'inherit',
       });

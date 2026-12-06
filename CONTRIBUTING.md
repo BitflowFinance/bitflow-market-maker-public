@@ -21,9 +21,9 @@ Thanks for helping improve the kit. Contributions from people and AI agents are 
    npm run typecheck
    npm run build
    ```
-   These don't cover the page in `ui/`. If your change touches `ui/`, also run:
+   These don't cover the page in `ui/`. If your change touches `ui/`, also run the following (`ci` installs from `ui/package-lock.json` without rewriting it; use `npm --prefix ui install` only when you mean to change the lockfile):
    ```bash
-   npm --prefix ui install
+   npm --prefix ui ci
    npm --prefix ui run build
    ```
 5. A Bitflow maintainer reviews every PR. Merging is never automatic.
