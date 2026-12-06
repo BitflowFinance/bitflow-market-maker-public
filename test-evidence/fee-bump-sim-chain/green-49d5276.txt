@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /workspace/aibtc/bitflow/wt-49d5276
+
+stdout | test/feeBumpSimChain.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ ✓ test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 110ms
+ ✓ test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 77ms
+ ✓ test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 60ms
+ ✓ test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 61ms
+ ✓ test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 56ms
+ ✓ test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 43ms
+ ✓ test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 59ms
+ ✓ test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 63ms
+ ✓ test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 47ms
+ ✓ test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 65ms
+ ✓ test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 54ms
+ ✓ test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 44ms
+ ✓ test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 122ms
+ ✓ test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 130ms
+ ✓ test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 124ms
+ ✓ test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > default TTL (120 s = confirmation timeout): the original can only land as u5009 once a bump exists; one terminal outcome, reported as such 33ms
+ ✓ test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > TTL 600 s: the original confirms as success after bump 1 was broadcast; the result names the original, once 30ms
+ ✓ test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > original confirms in the gap before bump 2 is broadcast: resubmit is rejected (BadNonce) and the recheck reports the original 41ms
+ ✓ test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 60 s behind wall 28ms
+ ✓ test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 30 s ahead of wall 37ms
+ ✓ test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 150 s ahead of wall (> TTL) 26ms
+ ✓ test/feeBumpSimChain.test.ts > fee cap exhaustion > base fee 0.1 STX: one bump to the cap, then timeout_max_fee; no signature above the cap, no further broadcast 65ms
+ ✓ test/feeBumpSimChain.test.ts > fee cap exhaustion > base fee above the cap is clamped; the only signature still carries a fresh deadline 27ms
+ ✓ test/feeBumpSimChain.test.ts > large withdrawal: why u5009 still recurs after the fix > the same fee ladder confirms a 1-bin withdrawal but leaves a 64-bin one in the mempool until its fresh deadline passes 120ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  19:18:36
+   Duration  1.94s (transform 205ms, setup 0ms, import 311ms, tests 1.53s, environment 0ms)
+

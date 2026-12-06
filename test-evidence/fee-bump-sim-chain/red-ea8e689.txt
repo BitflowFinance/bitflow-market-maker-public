@@ -1,0 +1,354 @@
+
+ RUN  v4.1.12 /workspace/aibtc/bitflow/wt-ea8e689
+
+stdout | test/feeBumpSimChain.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ × test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 94ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520, …(2) ] to deeply equal [ 1796558535, 1796558655, …(2) ]
+ × test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 63ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 49ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 65ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520, …(2) ] to deeply equal [ 1796558535, 1796558655, …(2) ]
+ × test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 51ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 45ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 63ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520, …(2) ] to deeply equal [ 1796558535, 1796558655, …(2) ]
+ × test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 69ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 49ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 75ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520, …(2) ] to deeply equal [ 1796558535, 1796558655, …(2) ]
+ × test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 56ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 47ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX 80ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520, …(2) ] to deeply equal [ 1796558535, 1796558655, …(2) ]
+ × test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009 71ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later 54ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+ × test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > default TTL (120 s = confirmation timeout): the original can only land as u5009 once a bump exists; one terminal outcome, reported as such 30ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520 ] to deeply equal [ 1796558535, 1796558655 ]
+ × test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > TTL 600 s: the original confirms as success after bump 1 was broadcast; the result names the original, once 33ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796559000, 1796559000 ] to deeply equal [ 1796559015, 1796559135 ]
+ × test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > original confirms in the gap before bump 2 is broadcast: resubmit is rejected (BadNonce) and the recheck reports the original 39ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796559000, 1796559000, 1796559000 ] to deeply equal [ 1796559015, 1796559135, 1796559255 ]
+ × test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 60 s behind wall 28ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520 ] to deeply equal [ 1796558535, 1796558655 ]
+ × test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 30 s ahead of wall 27ms
+   → expected false to be true // Object.is equality
+ × test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 150 s ahead of wall (> TTL) 28ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520 ] to deeply equal [ 1796558535, 1796558655 ]
+ × test/feeBumpSimChain.test.ts > fee cap exhaustion > base fee 0.1 STX: one bump to the cap, then timeout_max_fee; no signature above the cap, no further broadcast 51ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520 ] to deeply equal [ 1796558535, 1796558655 ]
+ × test/feeBumpSimChain.test.ts > fee cap exhaustion > base fee above the cap is clamped; the only signature still carries a fresh deadline 27ms
+   → deadline of each signature (original, bump 1, ...): expected [ 1796558520 ] to deeply equal [ 1796558535 ]
+ × test/feeBumpSimChain.test.ts > large withdrawal: why u5009 still recurs after the fix > the same fee ladder confirms a 1-bin withdrawal but leaves a 64-bin one in the mempool until its fresh deadline passes 28ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX
+ FAIL  test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX
+ FAIL  test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX
+ FAIL  test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX
+ FAIL  test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > never mined: 4 signatures, each with deadline = sign time + TTL; fees 0.05 -> 0.075 -> 0.1125 -> 0.15 STX
+AssertionError: deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520, …(2) ] to deeply equal [ 1796558535, 1796558655, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   1796558535,
+-   1796558655,
+-   1796558775,
+-   1796558895,
++   1796558520,
++   1796558520,
++   1796558520,
++   1796558520,
+  ]
+
+ ❯ expectSignInvariants test/feeBumpSimChain.test.ts:250:102
+    248|   const first = signs[0];
+    249|   // All signatures at once, so a failure shows the whole ladder of de…
+    250|   expect(signs.map((s) => deadlineOf(s.args)), 'deadline of each signa…
+       |                                                                                                      ^
+    251|     signs.map((s) => expectedDeadline(s.atMs)),
+    252|   );
+ ❯ test/feeBumpSimChain.test.ts:311:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009
+ FAIL  test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009
+ FAIL  test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009
+ FAIL  test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009
+ FAIL  test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > a bump that clears the fee rate is mined as success, not u5009
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimChain.test.ts:326:17
+    324|     };
+    325|     const res = await run(op);
+    326|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    327|     expectSignInvariants();
+    328|     const mined = expectSingleTerminal(res) as SimTx;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > add-liquidity (13-bin curve): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later
+ FAIL  test/feeBumpSimChain.test.ts > swap x-for-y: original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later
+ FAIL  test/feeBumpSimChain.test.ts > swap y-for-x: original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later
+ FAIL  test/feeBumpSimChain.test.ts > small withdrawal (1 bin): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later
+ FAIL  test/feeBumpSimChain.test.ts > large withdrawal (64 bins): original + 3 fee bumps on a simulated chain > status lookup failures read as pending: no fabricated outcome, still fresh deadlines, real outcome found later
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 2,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimChain.test.ts:342:17
+    340|     };
+    341|     const res = await run(op);
+    342|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 2 …
+       |                 ^
+    343|     expectSignInvariants();
+    344|     expectSingleTerminal(res);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > default TTL (120 s = confirmation timeout): the original can only land as u5009 once a bump exists; one terminal outcome, reported as such
+AssertionError: deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520 ] to deeply equal [ 1796558535, 1796558655 ]
+
+- Expected
++ Received
+
+  [
+-   1796558535,
+-   1796558655,
++   1796558520,
++   1796558520,
+  ]
+
+ ❯ expectSignInvariants test/feeBumpSimChain.test.ts:250:102
+    248|   const first = signs[0];
+    249|   // All signatures at once, so a failure shows the whole ladder of de…
+    250|   expect(signs.map((s) => deadlineOf(s.args)), 'deadline of each signa…
+       |                                                                                                      ^
+    251|     signs.map((s) => expectedDeadline(s.atMs)),
+    252|   );
+ ❯ test/feeBumpSimChain.test.ts:359:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > TTL 600 s: the original confirms as success after bump 1 was broadcast; the result names the original, once
+AssertionError: deadline of each signature (original, bump 1, ...): expected [ 1796559000, 1796559000 ] to deeply equal [ 1796559015, 1796559135 ]
+
+- Expected
++ Received
+
+  [
+-   1796559015,
+-   1796559135,
++   1796559000,
++   1796559000,
+  ]
+
+ ❯ expectSignInvariants test/feeBumpSimChain.test.ts:250:102
+    248|   const first = signs[0];
+    249|   // All signatures at once, so a failure shows the whole ladder of de…
+    250|   expect(signs.map((s) => deadlineOf(s.args)), 'deadline of each signa…
+       |                                                                                                      ^
+    251|     signs.map((s) => expectedDeadline(s.atMs)),
+    252|   );
+ ❯ test/feeBumpSimChain.test.ts:376:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > original confirming while a bump is in flight > original confirms in the gap before bump 2 is broadcast: resubmit is rejected (BadNonce) and the recheck reports the original
+AssertionError: deadline of each signature (original, bump 1, ...): expected [ 1796559000, 1796559000, 1796559000 ] to deeply equal [ 1796559015, 1796559135, 1796559255 ]
+
+- Expected
++ Received
+
+  [
+-   1796559015,
+-   1796559135,
+-   1796559255,
++   1796559000,
++   1796559000,
++   1796559000,
+  ]
+
+ ❯ expectSignInvariants test/feeBumpSimChain.test.ts:250:102
+    248|   const first = signs[0];
+    249|   // All signatures at once, so a failure shows the whole ladder of de…
+    250|   expect(signs.map((s) => deadlineOf(s.args)), 'deadline of each signa…
+       |                                                                                                      ^
+    251|     signs.map((s) => expectedDeadline(s.atMs)),
+    252|   );
+ ❯ test/feeBumpSimChain.test.ts:389:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 60 s behind wall
+ FAIL  test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 150 s ahead of wall (> TTL)
+AssertionError: deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520 ] to deeply equal [ 1796558535, 1796558655 ]
+
+- Expected
++ Received
+
+  [
+-   1796558535,
+-   1796558655,
++   1796558520,
++   1796558520,
+  ]
+
+ ❯ expectSignInvariants test/feeBumpSimChain.test.ts:250:102
+    248|   const first = signs[0];
+    249|   // All signatures at once, so a failure shows the whole ladder of de…
+    250|   expect(signs.map((s) => deadlineOf(s.args)), 'deadline of each signa…
+       |                                                                                                      ^
+    251|     signs.map((s) => expectedDeadline(s.atMs)),
+    252|   );
+ ❯ test/feeBumpSimChain.test.ts:411:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > clock skew between wall time (signing) and chain time (router check) > chain 30 s ahead of wall
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/feeBumpSimChain.test.ts:409:20
+    407|     };
+    408|     const res = await run(op);
+    409|     expect(res.ok).toBe(succeeds);
+       |                    ^
+    410|     // The fix stamps from the local wall clock by design.
+    411|     expectSignInvariants();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > fee cap exhaustion > base fee 0.1 STX: one bump to the cap, then timeout_max_fee; no signature above the cap, no further broadcast
+AssertionError: deadline of each signature (original, bump 1, ...): expected [ 1796558520, 1796558520 ] to deeply equal [ 1796558535, 1796558655 ]
+
+- Expected
++ Received
+
+  [
+-   1796558535,
+-   1796558655,
++   1796558520,
++   1796558520,
+  ]
+
+ ❯ expectSignInvariants test/feeBumpSimChain.test.ts:250:102
+    248|   const first = signs[0];
+    249|   // All signatures at once, so a failure shows the whole ladder of de…
+    250|   expect(signs.map((s) => deadlineOf(s.args)), 'deadline of each signa…
+       |                                                                                                      ^
+    251|     signs.map((s) => expectedDeadline(s.atMs)),
+    252|   );
+ ❯ test/feeBumpSimChain.test.ts:426:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > fee cap exhaustion > base fee above the cap is clamped; the only signature still carries a fresh deadline
+AssertionError: deadline of each signature (original, bump 1, ...): expected [ 1796558520 ] to deeply equal [ 1796558535 ]
+
+- Expected
++ Received
+
+  [
+-   1796558535,
++   1796558520,
+  ]
+
+ ❯ expectSignInvariants test/feeBumpSimChain.test.ts:250:102
+    248|   const first = signs[0];
+    249|   // All signatures at once, so a failure shows the whole ladder of de…
+    250|   expect(signs.map((s) => deadlineOf(s.args)), 'deadline of each signa…
+       |                                                                                                      ^
+    251|     signs.map((s) => expectedDeadline(s.atMs)),
+    252|   );
+ ❯ test/feeBumpSimChain.test.ts:435:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  test/feeBumpSimChain.test.ts > large withdrawal: why u5009 still recurs after the fix > the same fee ladder confirms a 1-bin withdrawal but leaves a 64-bin one in the mempool until its fresh deadline passes
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 1,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimChain.test.ts:454:22
+    452|     chain.slowLaneMs = 180_000;
+    453|     const smallRes = await run(small);
+    454|     expect(smallRes).toMatchObject({ ok: true, status: 'success', bump…
+       |                      ^
+    455|     expectSignInvariants();
+    456|     const rateNeeded = chain.minFeeRate;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  24 failed (24)
+   Start at  19:18:34
+   Duration  1.70s (transform 241ms, setup 0ms, import 370ms, tests 1.23s, environment 0ms)
+
