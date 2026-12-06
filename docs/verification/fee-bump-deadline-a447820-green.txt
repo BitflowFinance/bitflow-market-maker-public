@@ -1,0 +1,19 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > add-liquidity (stacks-tx-v7, broadcastLiquidity) 40ms
+ ✓ test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > swap (@stacks/transactions v6, signAndBroadcast) 32ms
+ ✓ test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > small withdrawal, 1 bin 33ms
+ ✓ test/feeBumpDeadline.test.ts > original + 3 fee bumps: the bump that lands executes inside its deadline > large withdrawal, 120 bins 57ms
+ ✓ test/feeBumpDeadline.test.ts > edge cases > original confirms while bump 1 is in flight: one success, reported against the original 14ms
+ ✓ test/feeBumpDeadline.test.ts > edge cases > original confirms in the gap so the bump broadcast is rejected (nonce used): re-check finds it 16ms
+ ✓ test/feeBumpDeadline.test.ts > edge cases > status lookups fail for 3 minutes: the kit bumps blind, the landing bump is still in time 18ms
+ ✓ test/feeBumpDeadline.test.ts > edge cases > status lookups never recover: ends as timeout after 3 bumps, never claims success 51ms
+ ✓ test/feeBumpDeadline.test.ts > edge cases > chain clock 60 s ahead of wall time: a bump mined 45 s after broadcast still executes 24ms
+ ✓ test/feeBumpDeadline.test.ts > edge cases > fee cap exhaustion: cap hit on bump 1, stops with timeout_max_fee, fee never above cap 26ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  19:12:05
+   Duration  869ms (transform 299ms, setup 0ms, import 442ms, tests 311ms, environment 0ms)
+
