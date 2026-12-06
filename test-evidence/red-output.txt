@@ -1,0 +1,515 @@
+=== RED: test/feeBumpDeadline.test.ts on ea8e689 (pre-fix) ===
+ea8e6895fa8d88f4e21ea78dc51cdebbc79e66ee
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/bf-old[39m
+
+[90mstdout[2m | test/feeBumpDeadline.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089630000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":5269,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ [31m❯[39m test/feeBumpDeadline.test.ts [2m([22m[2m55 tests[22m[2m | [22m[31m55 failed[39m[2m)[22m[33m 414[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': original + 3 bumps each sign a fresh deadline, nothing else moves[39m[32m 27[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': original + 3 bumps each sign a fresh deadline, nothing else moves[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': original + 3 bumps each sign a fresh deadline, nothing else moves[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': original + 3 bumps each sign a fresh deadline, nothing else moves[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': original + 3 bumps each sign a fresh deadline, nothing else moves[39m[32m 17[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': a call built 300s earlier still broadcasts a fresh deadline[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': a call built 300s earlier still broadcasts a fresh deadline[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': a call built 300s earlier still broadcasts a fresh deadline[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': a call built 300s earlier still broadcasts a fresh deadline[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': a call built 300s earlier still broadcasts a fresh deadline[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': confirms in the first window after a 30s-stale prepare, still fresh[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': confirms in the first window after a 30s-stale prepare, still fresh[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': confirms in the first window after a 30s-stale prepare, still fresh[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': confirms in the first window after a 30s-stale prepare, still fresh[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': confirms in the first window after a 30s-stale prepare, still fresh[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': original confirms while a bump is in flight -- one outcome, no more bumps[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': original confirms while a bump is in flight -- one outcome, no more bumps[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': original confirms while a bump is in flight -- one outcome, no more bumps[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': original confirms while a bump is in flight -- one outcome, no more bumps[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': original confirms while a bump is in flight -- one outcome, no more bumps[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': resubmit throws (nonce used) -- recheck finds the original success[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': resubmit throws (nonce used) -- recheck finds the original success[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': resubmit throws (nonce used) -- recheck finds the original success[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': resubmit throws (nonce used) -- recheck finds the original success[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': resubmit throws (nonce used) -- recheck finds the original success[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': status lookup failures (getTransaction null) do not stall the loop[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': status lookup failures (getTransaction null) do not stall the loop[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': status lookup failures (getTransaction null) do not stall the loop[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': status lookup failures (getTransaction null) do not stall the loop[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': status lookup failures (getTransaction null) do not stall the loop[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': clock skew -- chain time 150s ahead already passes a fresh stamp[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': clock skew -- chain time 150s ahead already passes a fresh stamp[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': clock skew -- chain time 150s ahead already passes a fresh stamp[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': clock skew -- chain time 150s ahead already passes a fresh stamp[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': clock skew -- chain time 150s ahead already passes a fresh stamp[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity': mined late -- inclusion 121s after sign lands past the 120s deadline[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y': mined late -- inclusion 121s after sign lands past the 120s deadline[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x': mined late -- inclusion 121s after sign lands past the 120s deadline[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin': mined late -- inclusion 121s after sign lands past the 120s deadline[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin': mined late -- inclusion 121s after sign lands past the 120s deadline[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity' at TTL 300 s: full loop stamps sign time + TTL[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'add-liquidity' at TTL 600 s: full loop stamps sign time + TTL[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y' at TTL 300 s: full loop stamps sign time + TTL[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'swap x-for-y' at TTL 600 s: full loop stamps sign time + TTL[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x' at TTL 300 s: full loop stamps sign time + TTL[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'swap y-for-x' at TTL 600 s: full loop stamps sign time + TTL[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin' at TTL 300 s: full loop stamps sign time + TTL[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 1-bin' at TTL 600 s: full loop stamps sign time + TTL[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin' at TTL 300 s: full loop stamps sign time + TTL[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m 'withdraw 32-bin' at TTL 600 s: full loop stamps sign time + TTL[39m[32m 13[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 55 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'add-liquidity': original + 3 bumps each sign a fresh deadline, nothing else moves
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'swap x-for-y': original + 3 bumps each sign a fresh deadline, nothing else moves
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'swap y-for-x': original + 3 bumps each sign a fresh deadline, nothing else moves
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'withdraw 1-bin': original + 3 bumps each sign a fresh deadline, nothing else moves
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'withdraw 32-bin': original + 3 bumps each sign a fresh deadline, nothing else moves
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089842 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089842[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m223:37[22m[39m
+    [90m221|[39m [35mconst[39m expectFreshDeadlines [33m=[39m (captured[33m:[39m [33mCapturedSign[39m[])[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m222|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m captured) {
+    [90m223|[39m     [34mexpect[39m([34mstampedDeadline[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m224|[39m   }
+    [90m225|[39m   [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m captured[33m.[39mlength[33m;[39m i[33m++[39m) {
+[90m [2m❯[22m expectFullBumpLoop test/feeBumpDeadline.test.ts:[2m239:3[22m[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m284:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'add-liquidity': a call built 300s earlier still broadcasts a fresh deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'swap x-for-y': a call built 300s earlier still broadcasts a fresh deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'swap y-for-x': a call built 300s earlier still broadcasts a fresh deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'withdraw 1-bin': a call built 300s earlier still broadcasts a fresh deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'withdraw 32-bin': a call built 300s earlier still broadcasts a fresh deadline
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795090020 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795090020[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.test.ts:[2m301:44[22m[39m
+    [90m299|[39m     // First broadcast is stamped from its own sign time, not prepare …
+    [90m300|[39m     // on the pre-fix code it would carry the long-expired prepare dea…
+    [90m301|[39m     expect(stampedDeadline(signs[0].args)).toBe(deadlineFor(T0 + 300_0…
+    [90m   |[39m                                            [31m^[39m
+    [90m302|[39m     [34mexpect[39m([34mstampedDeadline[39m(signs[[34m0[39m][33m.[39margs))[33m.[39mnot[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m([33mT0[39m))[33m;[39m
+    [90m303|[39m     [34mexpectFreshDeadlines[39m(signs)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'add-liquidity': confirms in the first window after a 30s-stale prepare, still fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'swap x-for-y': confirms in the first window after a 30s-stale prepare, still fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'swap y-for-x': confirms in the first window after a 30s-stale prepare, still fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'withdraw 1-bin': confirms in the first window after a 30s-stale prepare, still fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mfee-bump deadline freshness across the full replace-by-fee loop[2m > [22m'withdraw 32-bin': confirms in the first window after a 30s-stale prepare, still fresh
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089750 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089750[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.test.ts:[2m313:44[22m[39m
+    [90m311|[39m     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 0 …
+    [90m312|[39m     [34mexpect[39m(signs)[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m313|[39m     expect(stampedDeadline(signs[0].args)).toBe(deadlineFor(T0 + 30_00…
+    [90m   |[39m                                            [31m^[39m
+    [90m314|[39m   })[33m;[39m
+    [90m315|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'add-liquidity': original confirms while a bump is in flight -- one outcome, no more bumps
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'swap x-for-y': original confirms while a bump is in flight -- one outcome, no more bumps
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'swap y-for-x': original confirms while a bump is in flight -- one outcome, no more bumps
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'withdraw 1-bin': original confirms while a bump is in flight -- one outcome, no more bumps
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'withdraw 32-bin': original confirms while a bump is in flight -- one outcome, no more bumps
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089842 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089842[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m223:37[22m[39m
+    [90m221|[39m [35mconst[39m expectFreshDeadlines [33m=[39m (captured[33m:[39m [33mCapturedSign[39m[])[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m222|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m captured) {
+    [90m223|[39m     [34mexpect[39m([34mstampedDeadline[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m224|[39m   }
+    [90m225|[39m   [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m captured[33m.[39mlength[33m;[39m i[33m++[39m) {
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m327:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'add-liquidity': resubmit throws (nonce used) -- recheck finds the original success
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'swap x-for-y': resubmit throws (nonce used) -- recheck finds the original success
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'swap y-for-x': resubmit throws (nonce used) -- recheck finds the original success
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'withdraw 1-bin': resubmit throws (nonce used) -- recheck finds the original success
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mterminal-outcome races[2m > [22m'withdraw 32-bin': resubmit throws (nonce used) -- recheck finds the original success
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089842 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089842[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m223:37[22m[39m
+    [90m221|[39m [35mconst[39m expectFreshDeadlines [33m=[39m (captured[33m:[39m [33mCapturedSign[39m[])[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m222|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m captured) {
+    [90m223|[39m     [34mexpect[39m([34mstampedDeadline[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m224|[39m   }
+    [90m225|[39m   [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m captured[33m.[39mlength[33m;[39m i[33m++[39m) {
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m340:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'add-liquidity': status lookup failures (getTransaction null) do not stall the loop
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'swap x-for-y': status lookup failures (getTransaction null) do not stall the loop
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'swap y-for-x': status lookup failures (getTransaction null) do not stall the loop
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'withdraw 1-bin': status lookup failures (getTransaction null) do not stall the loop
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'withdraw 32-bin': status lookup failures (getTransaction null) do not stall the loop
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089842 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089842[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m223:37[22m[39m
+    [90m221|[39m [35mconst[39m expectFreshDeadlines [33m=[39m (captured[33m:[39m [33mCapturedSign[39m[])[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m222|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m captured) {
+    [90m223|[39m     [34mexpect[39m([34mstampedDeadline[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m224|[39m   }
+    [90m225|[39m   [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m captured[33m.[39mlength[33m;[39m i[33m++[39m) {
+[90m [2m❯[22m expectFullBumpLoop test/feeBumpDeadline.test.ts:[2m239:3[22m[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m350:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'add-liquidity': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'swap x-for-y': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'swap y-for-x': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'withdraw 1-bin': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mdegraded status lookups and fee cap[2m > [22m'withdraw 32-bin': cap exhaustion -- fee never exceeds MAX_TX_FEE_USTX, last stamp fresh
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089842 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089842[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m223:37[22m[39m
+    [90m221|[39m [35mconst[39m expectFreshDeadlines [33m=[39m (captured[33m:[39m [33mCapturedSign[39m[])[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m222|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m captured) {
+    [90m223|[39m     [34mexpect[39m([34mstampedDeadline[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m224|[39m   }
+    [90m225|[39m   [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m captured[33m.[39mlength[33m;[39m i[33m++[39m) {
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m360:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'add-liquidity': clock skew -- chain time 150s ahead already passes a fresh stamp
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'swap x-for-y': clock skew -- chain time 150s ahead already passes a fresh stamp
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'swap y-for-x': clock skew -- chain time 150s ahead already passes a fresh stamp
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'withdraw 1-bin': clock skew -- chain time 150s ahead already passes a fresh stamp
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'withdraw 32-bin': clock skew -- chain time 150s ahead already passes a fresh stamp
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089842 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089842[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.test.ts:[2m374:23[22m[39m
+    [90m372|[39m       [35mconst[39m stamped [33m=[39m [34mstampedDeadline[39m(s[33m.[39margs)[33m;[39m
+    [90m373|[39m       [90m// Freshness holds against the wall clock the kit stamps from...[39m
+    [90m374|[39m       [34mexpect[39m(stamped)[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m375|[39m       // ...but the router compares against stacks block time. With ch…
+    [90m376|[39m       // ahead of wall time by more than the TTL, even a just-stamped …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'add-liquidity': mined late -- inclusion 121s after sign lands past the 120s deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'swap x-for-y': mined late -- inclusion 121s after sign lands past the 120s deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'swap y-for-x': mined late -- inclusion 121s after sign lands past the 120s deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'withdraw 1-bin': mined late -- inclusion 121s after sign lands past the 120s deadline
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mclock basis of the stamp[2m > [22m'withdraw 32-bin': mined late -- inclusion 121s after sign lands past the 120s deadline
+[31m[1mAssertionError[22m: expected 1795089720 to be 1795089842 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795089842[39m
+[31m+ 1795089720[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.test.ts:[2m391:23[22m[39m
+    [90m389|[39m     [35mfor[39m ([35mconst[39m s [35mof[39m signs) {
+    [90m390|[39m       [35mconst[39m stamped [33m=[39m [34mstampedDeadline[39m(s[33m.[39margs)[33m;[39m
+    [90m391|[39m       [34mexpect[39m(stamped)[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m392|[39m       // Every broadcast gets its own full window, but the window is s…
+    [90m393|[39m       // TTL long: a tx first mined after it closes is rejected u5009 …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'add-liquidity' at TTL 300 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'swap x-for-y' at TTL 300 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'swap y-for-x' at TTL 300 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'withdraw 1-bin' at TTL 300 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'withdraw 32-bin' at TTL 300 s: full loop stamps sign time + TTL
+[31m[1mAssertionError[22m: expected 1795089900 to be 1795090022 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795090022[39m
+[31m+ 1795089900[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m223:37[22m[39m
+    [90m221|[39m [35mconst[39m expectFreshDeadlines [33m=[39m (captured[33m:[39m [33mCapturedSign[39m[])[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m222|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m captured) {
+    [90m223|[39m     [34mexpect[39m([34mstampedDeadline[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m224|[39m   }
+    [90m225|[39m   [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m captured[33m.[39mlength[33m;[39m i[33m++[39m) {
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m410:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/55]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'add-liquidity' at TTL 600 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'swap x-for-y' at TTL 600 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'swap y-for-x' at TTL 600 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'withdraw 1-bin' at TTL 600 s: full loop stamps sign time + TTL
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mTTL variants (CONFIG is read at sign time)[2m > [22m'withdraw 32-bin' at TTL 600 s: full loop stamps sign time + TTL
+[31m[1mAssertionError[22m: expected 1795090200 to be 1795090322 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1795090322[39m
+[31m+ 1795090200[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m223:37[22m[39m
+    [90m221|[39m [35mconst[39m expectFreshDeadlines [33m=[39m (captured[33m:[39m [33mCapturedSign[39m[])[33m:[39m [35mvoid[39m [33m=>[39m {
+    [90m222|[39m   [35mfor[39m ([35mconst[39m s [35mof[39m captured) {
+    [90m223|[39m     [34mexpect[39m([34mstampedDeadline[39m(s[33m.[39margs))[33m.[39m[34mtoBe[39m([34mdeadlineFor[39m(s[33m.[39matMs))[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m224|[39m   }
+    [90m225|[39m   [35mfor[39m ([35mlet[39m i [33m=[39m [34m1[39m[33m;[39m i [33m<[39m captured[33m.[39mlength[33m;[39m i[33m++[39m) {
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m410:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/55]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m55 failed[39m[22m[90m (55)[39m
+[2m   Start at [22m 02:55:27
+[2m   Duration [22m 1.21s[2m (transform 355ms, setup 0ms, import 569ms, tests 414ms, environment 0ms)[22m
+
