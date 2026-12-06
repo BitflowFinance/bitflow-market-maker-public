@@ -1,6 +1,6 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { dirname } from 'path';
-import { CONFIG } from './config';
+import { CONFIG, ExecutionMode } from './config';
 import { logWarn } from './logger';
 import { Decision, RuntimeState, TickResult, getRuntimeState } from './mm';
 
@@ -20,6 +20,7 @@ export interface TickSnapshot {
   t: string;
   tickId: number;
   pool: string;
+  mode: ExecutionMode;
   decision: Decision;
   reason?: string;
   reasonTag: string;
@@ -271,6 +272,7 @@ export const recordTick = (result: TickResult): void => {
     t: readAt,
     tickId: result.tickId,
     pool: result.poolId,
+    mode: CONFIG.EXECUTION_MODE,
     decision: result.decision,
     reason: result.reason,
     reasonTag,
