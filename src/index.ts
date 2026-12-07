@@ -3,7 +3,7 @@ import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
-import { CONFIG, hydrateTokenMetadata } from './config';
+import { CONFIG, assertPoolConfigured, hydrateTokenMetadata } from './config';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
@@ -199,6 +199,12 @@ const main = async (): Promise<void> => {
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
+
+  // A fresh clone has no env file, so POOL_ID is empty and every tick would
+  // silently do nothing (decision "no_data", exit 0). Fail loud here, before
+  // any network work, with the exact copy command that unblocks the runner.
+  // main()'s catch logs this as a fatal error and exits 1.
+  assertPoolConfigured(CONFIG.POOL_ID, CONFIG.ENV_FILE, CONFIG.POOL_PROFILE);
 
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
