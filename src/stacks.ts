@@ -131,7 +131,12 @@ export const describeFetchError = (err: unknown, url: string): Error => {
 
 const fetchOrDescribe = async (url: string, init: RequestInit): Promise<Response> => {
   try {
-    return await fetch(url, init);
+    // Bound every call the way probeBff and the Hiro fetchFn already are.
+    // Without a timeout a dead upstream leaves fetch pending for minutes, so
+    // one tick (or a whole --once run) looks hung instead of failing into its
+    // guard with the host and cause named.
+    const signal = init.signal ?? AbortSignal.timeout(CONFIG.STACKS_CALL_TIMEOUT_MS);
+    return await fetch(url, { ...init, signal });
   } catch (err) {
     throw describeFetchError(err, url);
   }
