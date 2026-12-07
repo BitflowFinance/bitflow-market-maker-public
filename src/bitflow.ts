@@ -199,10 +199,14 @@ export interface TipCheck {
 // One un-retried probe before the tick loop. Any HTTP answer, even an error
 // status, proves the host is reachable; only a transport failure means every
 // tick would freeze on snapshot_fetch_failed. Returns the failure, or null.
+// Probe the generation the tick will actually use: v2's engine status on v2,
+// the token registry on v1 (which has no status surface). Probing v2
+// unconditionally logs a false "BFF unreachable" on a healthy v1 run.
 export const probeBff = async (timeoutMs = 10_000): Promise<string | null> => {
   let url = CONFIG.BFF_API_BASE_URL;
   try {
-    url = `${base()}/quotes/v2/status`;
+    url =
+      apiVersion() === 'v2' ? `${base()}/quotes/v2/status` : `${base()}/quotes/v1/tokens`;
     await fetch(url, {
       headers: CONFIG.BFF_API_KEY ? { 'X-API-Key': CONFIG.BFF_API_KEY } : {},
       signal: AbortSignal.timeout(timeoutMs),
@@ -248,12 +252,14 @@ export const fetchPoolBins = async (poolId: string): Promise<PoolBinsResponse> =
     `${base()}/quotes/${v}/bins/${poolId}`,
     CONFIG.BFF_API_KEY,
   );
-  if (v === 'v1') return res;
-  // An unknown pool is HTTP 200 with success: false and no bins. Read as data it
-  // would look like an empty pool, so it has to fail like any other bad read.
+  // An unknown pool is HTTP 200 with success: false and no bins, on either
+  // generation (v1 answers a contract id that way; v2 answers an unknown alias
+  // that way). Read as data it would look like an empty pool, so it has to fail
+  // like any other bad read.
   if (res.success === false) {
     throw new Error(`pool bins unavailable pool="${poolId}" error="${(res as { error?: string }).error || 'unknown'}"`);
   }
+  if (v === 'v1') return res;
   return {
     ...res,
     bins: (res.bins || []).map((b) => ({ ...b, bin_id: unsignedBinId(Number(b.bin_id)) })),

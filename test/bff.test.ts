@@ -6,6 +6,7 @@ import {
   fetchQuotesPool,
   fetchUserBins,
   getPoolSnapshot,
+  probeBff,
   resolvePoolId,
   userBinLiquidity,
 } from '../src/bitflow';
@@ -352,6 +353,56 @@ describe('unknown pool', () => {
     CONFIG.BFF_API_VERSION = 'v2';
     vi.stubGlobal('fetch', route({ '/quotes/v2/bins/': { success: false, pool_id: POOL, bins: [], active_bin_id: null, error: 'Pool not found' } }));
     await expect(fetchPoolBins(POOL)).rejects.toThrow(/Pool not found/);
+  });
+
+  it('fails on success: false on v1 too, instead of reading an empty pool', async () => {
+    CONFIG.BFF_API_VERSION = 'v1';
+    vi.stubGlobal('fetch', route({ '/quotes/v1/bins/': { success: false, pool_id: POOL, bins: [], active_bin_id: null, error: 'Pool not found' } }));
+    await expect(fetchPoolBins(POOL)).rejects.toThrow(/Pool not found/);
+  });
+});
+
+describe('probeBff', () => {
+  it('probes the v1 token registry on v1, not the v2 engine status', async () => {
+    CONFIG.BFF_API_VERSION = 'v1';
+    const seen: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        seen.push(url);
+        return ok({});
+      }),
+    );
+    await expect(probeBff()).resolves.toBeNull();
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toContain('/quotes/v1/tokens');
+    expect(seen[0]).not.toContain('/quotes/v2/status');
+  });
+
+  it('still probes the v2 engine status on v2', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    const seen: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        seen.push(url);
+        return ok({});
+      }),
+    );
+    await expect(probeBff()).resolves.toBeNull();
+    expect(seen).toHaveLength(1);
+    expect(seen[0]).toContain('/quotes/v2/status');
+  });
+
+  it('returns the failure when the probe host does not answer', async () => {
+    CONFIG.BFF_API_VERSION = 'v1';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('boom');
+      }),
+    );
+    await expect(probeBff()).resolves.toMatch(/boom/);
   });
 });
 
