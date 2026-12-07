@@ -304,6 +304,9 @@ export const humanReason = (reason: string | undefined | null, decision: string 
     return { kind: 'holding', text: 'In range. Earning fees.' };
   }
   if (r.includes('add disabled')) return { kind: 'holding', text: 'Wants to re-center, but adding is off.' };
+  if (r.startsWith('reposition') && r.includes('initial deploy')) {
+    return { kind: 'rebuild', text: 'No liquidity yet. Placing the first curve.' };
+  }
   if (r.startsWith('reposition') || r === 'drift') {
     return { kind: 'rebuild', text: 'Price moved. Re-centering.' };
   }
@@ -464,11 +467,29 @@ const minutes = (ms: number): string => {
   return m < 60 ? `${m} min` : `${Math.round(m / 60)} h`;
 };
 
+/**
+ * True when a stopped bot cannot have liquidity in the pool: a dry run whose
+ * last check owned no bins, or a dry run with no wallet that has never checked.
+ * That is the state the README's wallet-free dry-run ticks leave behind, and it
+ * is not something to alarm the user about. Live bots, bots whose holdings are
+ * unknown, and bots that hold bins are never treated this way.
+ */
+export const nothingInPool = (record: BotRecord): boolean => {
+  if (record.mode !== 'dry_run' || record.startError) return false;
+  const tick = record.lastTick;
+  if (!tick) return !record.keySet && !record.address;
+  if (tick.ownedBase == null || tick.ownedQuote == null) return false;
+  return tick.ownedBase === 0 && tick.ownedQuote === 0 && !(tick.ownedBinIds && tick.ownedBinIds.length);
+};
+
 export const stateOf = (record: BotRecord, nowMs: number): BotState => {
   if (record.preview) {
     if (!record.running) return { tone: 'unknown', label: 'Stopped', detail: 'Stopped.' };
     if (record.paused) return { tone: 'info', label: 'Paused', detail: 'Paused.' };
     return { tone: 'good', label: 'Running', detail: 'Running with simulated funds.' };
+  }
+  if (!record.running && nothingInPool(record)) {
+    return { tone: 'info', label: 'Stopped', detail: 'Stopped. Dry run, nothing in the pool.' };
   }
   if (!record.running) {
     return {
@@ -508,6 +529,7 @@ export const needsOf = (record: BotRecord, nowMs: number): NeedItem[] => {
     what: `${record.name || record.pair} ${what}`,
     detail,
   });
+  if (!record.running && nothingInPool(record)) return [];
   if (!record.running) {
     return [item('stopped', 'serious', 'is stopped', record.startError || 'Liquidity stays in the pool.')];
   }
