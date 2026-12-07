@@ -1,0 +1,70 @@
+﻿
+ RUN  v4.1.12 <repo>
+
+stdout | test/feeBumpSimulatedClock.test.ts
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":6948,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] shaped-add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ ✓ test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps add-liquidity across original + 3 bumps and confirms on bump 3 124ms
+{"level":30,"time":1795089960000,"pid":6948,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089690000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089780000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ ✓ test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps shaped multi-bin add-liquidity across original + 3 bumps 112ms
+{"level":30,"time":1795089870000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ ✓ test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps swap (signAndBroadcast) across original + 3 bumps and honors configured TTL 130ms
+{"level":30,"time":1795089960000,"pid":6948,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] small-withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ ✓ test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps reverse swap (y-for-x) across original + 3 bumps 116ms
+{"level":30,"time":1795089960000,"pid":6948,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] large-withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ ✓ test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps a small 1-bin withdrawal across original + 3 bumps 109ms
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":6948,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm replace-by-fee resubmit failed error=\"broadcast failed: ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] mempool-orig-wins broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] mempool-orig-wins still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ ✓ test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps a large 60-bin withdrawal across original + 3 bumps without stale-deadline recurrence 133ms
+ ✓ test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles original confirming while bump 1 is in flight (nonce-conflict recheck, zero duplicate outcomes) 50ms
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] status-outage-recovery broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ ✓ test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles original confirming in same block after bump 1 enters mempool (superseded bump dropped) 54ms
+{"level":30,"time":1795089960000,"pid":6948,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] positive-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] positive-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] negative-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] negative-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ ✓ test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > survives status lookup failures during early polls and confirms on bump 3 122ms
+ ✓ test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles positive clock skew (chain time ahead of wall clock by 45s) on bump 1 52ms
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] negative-skew still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":6948,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ ✓ test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles negative clock skew (chain time behind wall clock by 45s) on bump 2 85ms
+{"level":30,"time":1795089960000,"pid":6948,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":6948,"hostname":"test-host","msg":"[wallet] fee-cap-exhaustion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.1"}
+{"level":30,"time":1795089720000,"pid":6948,"hostname":"test-host","msg":"[wallet] fee-cap-exhaustion still pending; replace-by-fee attempt 1 new_fee=0.15"}
+ ✓ test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > exhausts TX_MAX_FEE_BUMPS cleanly with status timeout and zero duplicate outcomes 199ms
+ ✓ test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > exhausts MAX_TX_FEE_USTX early with status timeout_max_fee and never breaches fee cap 90ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  02:46:47
+   Duration  2.84s (transform 446ms, setup 0ms, import 1.09s, tests 1.38s, environment 0ms)
+
+

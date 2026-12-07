@@ -1,0 +1,439 @@
+﻿
+ RUN  v4.1.12 <repo>
+
+stdout | test/feeBumpSimulatedClock.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":10900,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] shaped-add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ × test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps add-liquidity across original + 3 bumps and confirms on bump 3 120ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+{"level":30,"time":1795089960000,"pid":10900,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089690000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089780000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ × test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps shaped multi-bin add-liquidity across original + 3 bumps 133ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+{"level":30,"time":1795089870000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ × test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps swap (signAndBroadcast) across original + 3 bumps and honors configured TTL 126ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+{"level":30,"time":1795089960000,"pid":10900,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] small-withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ × test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps reverse swap (y-for-x) across original + 3 bumps 129ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":10900,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] large-withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ × test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps a small 1-bin withdrawal across original + 3 bumps 140ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":10900,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm replace-by-fee resubmit failed error=\"broadcast failed: ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] mempool-orig-wins broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] mempool-orig-wins still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ × test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated clock > re-stamps a large 60-bin withdrawal across original + 3 bumps without stale-deadline recurrence 143ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles original confirming while bump 1 is in flight (nonce-conflict recheck, zero duplicate outcomes) 39ms
+   → expected 1795089720n to be 1795089840n // Object.is equality
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] status-outage-recovery broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ × test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles original confirming in same block after bump 1 enters mempool (superseded bump dropped) 50ms
+   → expected 1795089720n to be 1795089840n // Object.is equality
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":10900,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] positive-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] positive-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] negative-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] negative-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ × test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > survives status lookup failures during early polls and confirms on bump 3 144ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+ × test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles positive clock skew (chain time ahead of wall clock by 45s) on bump 1 40ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] negative-skew still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":10900,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+ × test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > handles negative clock skew (chain time behind wall clock by 45s) on bump 2 71ms
+   → expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+{"level":30,"time":1795089960000,"pid":10900,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":10900,"hostname":"test-host","msg":"[wallet] fee-cap-exhaustion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.1"}
+{"level":30,"time":1795089720000,"pid":10900,"hostname":"test-host","msg":"[wallet] fee-cap-exhaustion still pending; replace-by-fee attempt 1 new_fee=0.15"}
+ × test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > exhausts TX_MAX_FEE_BUMPS cleanly with status timeout and zero duplicate outcomes 169ms
+   → expected 1795089720n to be 1795089840n // Object.is equality
+ × test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, and cap exhaustion > exhausts MAX_TX_FEE_USTX early with status timeout_max_fee and never breaches fee cap 76ms
+   → expected 1795089720n to be 1795089840n // Object.is equality
+npx.cmd : 
+At line:15 char:1
++ npx.cmd vitest run test/feeBumpSimulatedClock.test.ts --reporter=verb ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated 
+clock > re-stamps add-liquidity across original + 3 bumps and confirms on bump 3
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:430:17
+    428|     );
+    429|
+    430|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    431|     assertSignatureInvariants(prepared.call, [
+    432|       BigInt(50_000),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated 
+clock > re-stamps shaped multi-bin add-liquidity across original + 3 bumps
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:457:17
+    455|     );
+    456|
+    457|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    458|     assertSignatureInvariants(prepared.call, [
+    459|       BigInt(50_000),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated 
+clock > re-stamps swap (signAndBroadcast) across original + 3 bumps and honors configured TTL
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:487:17
+    485|     );
+    486|
+    487|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    488|     assertSignatureInvariants(prepared.call, [
+    489|       BigInt(50_000),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated 
+clock > re-stamps reverse swap (y-for-x) across original + 3 bumps
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:519:17
+    517|     );
+    518|
+    519|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    520|     assertSignatureInvariants(call, [
+    521|       BigInt(50_000),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated 
+clock > re-stamps a small 1-bin withdrawal across original + 3 bumps
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:545:17
+    543|     );
+    544|
+    545|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    546|     assertSignatureInvariants(prepared.call, [
+    547|       BigInt(50_000),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > original submit + 3 fee bumps with simulated 
+clock > re-stamps a large 60-bin withdrawal across original + 3 bumps without stale-deadline recurrence
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:572:17
+    570|     );
+    571|
+    572|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    573|     assertSignatureInvariants(prepared.call, [
+    574|       BigInt(50_000),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, 
+and cap exhaustion > handles original confirming while bump 1 is in flight (nonce-conflict recheck, zero 
+duplicate outcomes)
+AssertionError: expected 1795089720n to be 1795089840n // Object.is equality
+
+- Expected
++ Received
+
+- 1795089840n
++ 1795089720n
+
+ ❯ assertSignatureInvariants test/feeBumpSimulatedClock.test.ts:395:24
+    393|   for (let i = 0; i < 
+signs.length; i++) {
+    394|     const s = signs[i];
+    395|     expect(s.deadline).toBe(expectedDeadlineSec(s
+[33m.signWallMs));
+       |                        ^
+    396|     expect(s.nonce).toBe(expectedNonce);
+    397|     expect(s.fee).toBe(expectedFees[i]);
+ ❯ test/feeBumpSimulatedClock.test.ts:610:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, 
+and cap exhaustion > handles original confirming in same block after bump 1 enters mempool (superseded bump 
+dropped)
+AssertionError: expected 1795089720n to be 1795089840n // Object.is equality
+
+- Expected
++ Received
+
+- 1795089840n
++ 1795089720n
+
+ ❯ assertSignatureInvariants test/feeBumpSimulatedClock.test.ts:395:24
+    393|   for (let i = 0; i < 
+signs.length; i++) {
+    394|     const s = signs[i];
+    395|     expect(s.deadline).toBe(expectedDeadlineSec(s
+[33m.signWallMs));
+       |                        ^
+    396|     expect(s.nonce).toBe(expectedNonce);
+    397|     expect(s.fee).toBe(expectedFees[i]);
+ ❯ test/feeBumpSimulatedClock.test.ts:636:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, 
+and cap exhaustion > survives status lookup failures during early polls and confirms on bump 3
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 3,
+    "fee": 150000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:657:17
+    655|
+    656|     
+expect(statusErrorsInjected).toBeGreaterThan(0);
+    657|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 3,…
+       |                 ^
+    658|     assertSignatureInvariants(prepared.call, [
+    659|       BigInt(50_000),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, 
+and cap exhaustion > handles positive clock skew (chain time ahead of wall clock by 45s) on bump 1
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 1,
+    "fee": 75000n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:685:17
+    683|     );
+    684|
+    685|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 1,…
+       |                 ^
+    686|     assertSignatureInvariants(prepared.call, [BigInt(50_000), BigInt(7…
+    687|     assertZeroDuplicateOutcomes();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, 
+and cap exhaustion > handles negative clock skew (chain time behind wall clock by 45s) on bump 2
+AssertionError: expected { ok: false, …(4) } to match object { ok: true, status: 'success', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "bumps": 2,
+    "fee": 112500n,
+-   "ok": true,
+-   "status": "success",
++   "ok": false,
++   "status": "abort_by_response",
+  }
+
+ ❯ test/feeBumpSimulatedClock.test.ts:707:17
+    705|     );
+    706|
+    707|     expect(res).toMatchObject({ ok: true, status: 'success', bumps: 2,…
+       |                 ^
+    708|     assertSignatureInvariants(prepared.call, [BigInt(50_000), BigInt(7…
+    709|     assertZeroDuplicateOutcomes();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, 
+and cap exhaustion > exhausts TX_MAX_FEE_BUMPS cleanly with status timeout and zero duplicate outcomes
+AssertionError: expected 1795089720n to be 1795089840n // Object.is equality
+
+- Expected
++ Received
+
+- 1795089840n
++ 1795089720n
+
+ ❯ assertSignatureInvariants test/feeBumpSimulatedClock.test.ts:395:24
+    393|   for (let i = 0; i < 
+signs.length; i++) {
+    394|     const s = signs[i];
+    395|     expect(s.deadline).toBe(expectedDeadlineSec(s
+[33m.signWallMs));
+       |                        ^
+    396|     expect(s.nonce).toBe(expectedNonce);
+    397|     expect(s.fee).toBe(expectedFees[i]);
+ ❯ test/feeBumpSimulatedClock.test.ts:726:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  test/feeBumpSimulatedClock.test.ts > race conditions, status outages, clock skew, 
+and cap exhaustion > exhausts MAX_TX_FEE_USTX early with status timeout_max_fee and never breaches fee cap
+AssertionError: expected 1795089720n to be 1795089840n // Object.is equality
+
+- Expected
++ Received
+
+- 1795089840n
++ 1795089720n
+
+ ❯ assertSignatureInvariants test/feeBumpSimulatedClock.test.ts:395:24
+    393|   for (let i = 0; i < 
+signs.length; i++) {
+    394|     const s = signs[i];
+    395|     expect(s.deadline).toBe(expectedDeadlineSec(s
+[33m.signWallMs));
+       |                        ^
+    396|     expect(s.nonce).toBe(expectedNonce);
+    397|     expect(s.fee).toBe(expectedFees[i]);
+ ❯ test/feeBumpSimulatedClock.test.ts:752:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  02:47:03
+   Duration  2.43s (transform 323ms, setup 0ms, import 781ms, tests 1.38s, environment 0ms)
+
+

@@ -1,0 +1,126 @@
+﻿
+ RUN  v4.1.12 <repo>
+
+stdout | test/metrics.test.ts
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+stdout | test/fetchErrors.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+stdout | test/curve.test.ts
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+stdout | test/feeBumpSimulatedClock.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+stdout | test/bff.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+stdout | test/pid.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/curveShape.test.ts (21 tests) 18ms
+ ✓ test/pid.test.ts (3 tests) 32ms
+ ✓ test/curve.test.ts (21 tests) 28ms
+stdout | test/binShares.test.ts
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+ ✓ test/fetchErrors.test.ts (9 tests) 21ms
+stdout | test/bitflow.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+stdout | test/txDeadline.test.ts
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+stdout | test/coingeckoFeed.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ✓ test/coingeckoFeed.test.ts (8 tests) 17ms
+{"level":40,"time":1796672800586,"pid":24388,"hostname":"test-host","msg":"[liquidity] ladder liquidity missing for 1 bin(s); read shares on-chain bins=\"664\""}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":40,"time":1796672800668,"pid":24388,"hostname":"test-host","msg":"[liquidity] ladder liquidity missing for 2 bin(s); read shares on-chain bins=\"665,666\""}
+{"level":30,"time":1795089600000,"pid":7552,"hostname":"test-host","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+ ✓ test/binShares.test.ts (5 tests) 94ms
+{"level":30,"time":1795089722000,"pid":7552,"hostname":"test-host","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":7552,"hostname":"test-host","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":7552,"hostname":"test-host","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ ✓ test/txDeadline.test.ts (6 tests) 117ms
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":8584,"hostname":"test-host","msg":"[wallet] add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] shaped-add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":8584,"hostname":"test-host","msg":"[wallet] shaped-add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089690000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089780000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089870000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":8584,"hostname":"test-host","msg":"[wallet] swap-y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] small-withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":8584,"hostname":"test-host","msg":"[wallet] small-withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] large-withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+ ✓ test/bff.test.ts (24 tests) 62ms
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":8584,"hostname":"test-host","msg":"[wallet] large-withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+stdout | test/liquidity.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] in-flight-orig-confirm replace-by-fee resubmit failed error=\"broadcast failed: ConflictingNonceInMempool\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] mempool-orig-wins broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] mempool-orig-wins still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] status-outage-recovery broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 1 new_fee=0.075"}
+ ✓ test/bitflow.test.ts (5 tests) 9ms
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":8584,"hostname":"test-host","msg":"[wallet] status-outage-recovery still pending; replace-by-fee attempt 3 new_fee=0.15"}
+stdout | test/mm.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] positive-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+stdout | test/tokenMeta.test.ts
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] positive-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] negative-skew broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":40,"time":1796672801657,"pid":21904,"hostname":"test-host","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+ ✓ test/tokenMeta.test.ts (4 tests) 12ms
+{"level":40,"time":1796672801732,"pid":21904,"hostname":"test-host","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+ ✓ test/metrics.test.ts (8 tests) 92ms
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] negative-skew still pending; replace-by-fee attempt 1 new_fee=0.075"}
+stdout | test/fee.test.ts
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] negative-skew still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089840000,"pid":8584,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795089960000,"pid":8584,"hostname":"test-host","msg":"[wallet] bump-cap-exhaustion still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":8584,"hostname":"test-host","msg":"[wallet] fee-cap-exhaustion broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.1"}
+{"level":30,"time":1795089720000,"pid":8584,"hostname":"test-host","msg":"[wallet] fee-cap-exhaustion still pending; replace-by-fee attempt 1 new_fee=0.15"}
+ ✓ test/feeBumpSimulatedClock.test.ts (13 tests) 1440ms
+ ✓ test/liquidity.test.ts (16 tests) 19ms
+ ✓ test/fee.test.ts (6 tests) 11ms
+ ✓ test/insights.test.ts (13 tests) 139ms
+ ✓ test/mm.test.ts (16 tests) 14ms
+stdout | test/swap.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ test/pools.test.ts (7 tests) 633ms
+     ✓ lists the pools and lets a new bot start in a chosen one  316ms
+ ✓ test/swap.test.ts (5 tests) 10ms
+
+ Test Files  18 passed (18)
+      Tests  190 passed (190)
+   Start at  02:46:37
+   Duration  6.48s (transform 12.62s, setup 0ms, import 36.80s, tests 2.77s, environment 4ms)
+
+
