@@ -281,6 +281,7 @@ interface CurrentBinsResponse {
   tipLag?: number | null;
   overallUserShares?: string;
   errorCode?: string;
+  detail?: { error_code?: string; [key: string]: unknown };
 }
 
 // Liquidity reaches a wallet only through an add or a move it sends itself, so a
@@ -314,19 +315,73 @@ export const walletNeverAddedLiquidity = async (address: string): Promise<boolea
   }
 };
 
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+const bffHeaders = (): Record<string, string> => {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (CONFIG.BFF_API_KEY) headers['X-API-Key'] = CONFIG.BFF_API_KEY;
+  return headers;
+};
+
+const formatBffError = (
+  status: number,
+  statusText: string,
+  url: string,
+  body: CurrentBinsResponse,
+): Error => {
+  const statusLine = statusText ? `${status} ${statusText}` : String(status);
+  const code = body.errorCode || '';
+  const detailCode = typeof body.detail?.error_code === 'string' ? body.detail.error_code : '';
+  const parts = [`${statusLine} (${url})`];
+  if (code) parts.push(`code="${code}"`);
+  if (detailCode && detailCode !== code) parts.push(`detail_code="${detailCode}"`);
+  return new Error(parts.join(' '));
+};
+
+// Bounded single-loop read of v2 current-bins. Unlike generic fetchJson, it
+// preserves the error body on 503 so deterministic NODE_POSITION_NOT_REGISTERED
+// skips the 7s backoff retry storm while transient 503s (such as
+// NODE_POSITION_SELECTION_MOVED across a tip change) can retry and return 200.
 const readCurrentBins = async (url: string, address: string): Promise<CurrentBinsResponse | null> => {
-  try {
-    return await fetchJson<CurrentBinsResponse>(url, CONFIG.BFF_API_KEY);
-  } catch (err) {
-    if (!(err as Error).message.startsWith('503')) throw err;
-    // v2 answers 503 NODE_POSITION_NOT_REGISTERED, not an empty list, for a
-    // wallet the engine has never seen in this pool. fetchJson drops the body,
-    // so read the code once more before deciding.
-    const res = await fetch(url, { headers: CONFIG.BFF_API_KEY ? { 'X-API-Key': CONFIG.BFF_API_KEY } : {} });
+  const attempts = Math.max(0, CONFIG.STACKS_CALL_MAX_RETRIES);
+  const headers = bffHeaders();
+  let lastError: Error | null = null;
+
+  for (let i = 0; i <= attempts; i++) {
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        headers,
+        signal: AbortSignal.timeout(CONFIG.STACKS_CALL_TIMEOUT_MS),
+      });
+    } catch (err) {
+      lastError = describeFetchError(err, url);
+      if (i < attempts) await sleep(1000 * 2 ** i);
+      continue;
+    }
+
+    if (res.ok) {
+      try {
+        return (await res.json()) as CurrentBinsResponse;
+      } catch (err) {
+        lastError = describeFetchError(err, url);
+        if (i < attempts) await sleep(1000 * 2 ** i);
+        continue;
+      }
+    }
+
     const body = (await res.json().catch(() => ({}))) as CurrentBinsResponse;
-    if (body.errorCode === 'NODE_POSITION_NOT_REGISTERED' && (await walletNeverAddedLiquidity(address))) return null;
-    throw new Error(`${(err as Error).message} code="${body.errorCode || ''}"`);
+    lastError = formatBffError(res.status, res.statusText, url, body);
+    if (res.status === 503 && body.errorCode === 'NODE_POSITION_NOT_REGISTERED') {
+      if (await walletNeverAddedLiquidity(address)) return null;
+      throw lastError;
+    }
+
+    if (i < attempts) await sleep(1000 * 2 ** i);
   }
+
+  throw lastError ?? new Error(`failed to read ${url}`);
 };
 
 const fetchUserBinsV2 = async (poolId: string, address: string): Promise<UserBin[]> => {

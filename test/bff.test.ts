@@ -47,6 +47,7 @@ const route = (overrides: Record<string, unknown> = {}) =>
   });
 
 const original = CONFIG.BFF_API_VERSION;
+const originalRetries = CONFIG.STACKS_CALL_MAX_RETRIES;
 
 beforeEach(() => {
   CONFIG.STACKS_CALL_MAX_RETRIES = 0;
@@ -54,6 +55,8 @@ beforeEach(() => {
 
 afterEach(() => {
   CONFIG.BFF_API_VERSION = original;
+  CONFIG.STACKS_CALL_MAX_RETRIES = originalRetries;
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -344,6 +347,138 @@ describe('a wallet with no position yet', () => {
       route({ '/current-bins': notRegistered, '/nonces': { ...nonces, last_mempool_tx_nonce: 1 }, '/transactions': history([]) }),
     );
     await expect(fetchUserBins(POOL, SIGNER)).rejects.toThrow(/NODE_POSITION_NOT_REGISTERED/);
+  });
+
+  it('does not burn retries on deterministic NODE_POSITION_NOT_REGISTERED', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    CONFIG.STACKS_CALL_MAX_RETRIES = 3;
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    let currentBinsCalls = 0;
+    const signals: Array<AbortSignal | null | undefined> = [];
+    const baseRoute = route({
+      '/nonces': nonces,
+      '/transactions': history(['swap-x-for-y-simple-range-multi']),
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.includes('/current-bins')) {
+          currentBinsCalls += 1;
+          signals.push(init?.signal);
+          return notRegistered;
+        }
+        return baseRoute(url);
+      }),
+    );
+
+    const pending = fetchUserBins(POOL, SIGNER);
+    await vi.runAllTimersAsync();
+    await expect(pending).resolves.toEqual([]);
+    expect(currentBinsCalls).toBe(1);
+    expect(signals.every((s) => s instanceof AbortSignal)).toBe(true);
+  });
+
+  it('does not burn retries when a wallet with liquidity history gets NODE_POSITION_NOT_REGISTERED', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    CONFIG.STACKS_CALL_MAX_RETRIES = 3;
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    let currentBinsCalls = 0;
+    const signals: Array<AbortSignal | null | undefined> = [];
+    const baseRoute = route({
+      '/nonces': nonces,
+      '/transactions': history(['add-relative-liquidity-same-multi']),
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.includes('/current-bins')) {
+          currentBinsCalls += 1;
+          signals.push(init?.signal);
+          return notRegistered;
+        }
+        return baseRoute(url);
+      }),
+    );
+
+    const pending = fetchUserBins(POOL, SIGNER);
+    const assertion = expect(pending).rejects.toThrow(/NODE_POSITION_NOT_REGISTERED/);
+    await vi.runAllTimersAsync();
+    await assertion;
+    expect(currentBinsCalls).toBe(1);
+    expect(signals.every((s) => s instanceof AbortSignal)).toBe(true);
+  });
+
+  it('recovers when a transient 503 NODE_POSITION_SELECTION_MOVED clears on retry', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    CONFIG.STACKS_CALL_MAX_RETRIES = 1;
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    let currentBinsCalls = 0;
+    const signals: Array<AbortSignal | null | undefined> = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.includes('/current-bins')) {
+          currentBinsCalls += 1;
+          signals.push(init?.signal);
+          if (currentBinsCalls === 1) {
+            return {
+              ok: false,
+              status: 503,
+              statusText: 'Service Unavailable',
+              json: async () => ({
+                errorCode: 'NODE_POSITION_SELECTION_MOVED',
+                detail: { error_code: 'POSITION_DATA_DEGRADED' },
+              }),
+            };
+          }
+          return ok(fixtures.v2.currentBins);
+        }
+        return route()(url);
+      }),
+    );
+
+    const pending = fetchUserBins(POOL, SIGNER);
+    await vi.runAllTimersAsync();
+    const bins = await pending;
+    expect(bins).toHaveLength(6);
+    expect(currentBinsCalls).toBe(2);
+    expect(signals.every((s) => s instanceof AbortSignal)).toBe(true);
+  });
+
+  it('surfaces both errorCode and detail.error_code on persistent 503 without an extra un-timed fetch', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    CONFIG.STACKS_CALL_MAX_RETRIES = 0;
+
+    let currentBinsCalls = 0;
+    let sawSignal = false;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.includes('/current-bins')) {
+          currentBinsCalls += 1;
+          sawSignal = init?.signal instanceof AbortSignal;
+          return {
+            ok: false,
+            status: 503,
+            statusText: 'Service Unavailable',
+            json: async () => ({
+              errorCode: 'NODE_POSITION_SELECTION_MOVED',
+              detail: { error_code: 'POSITION_DATA_DEGRADED' },
+            }),
+          };
+        }
+        return route()(url);
+      }),
+    );
+
+    await expect(fetchUserBins(POOL, SIGNER)).rejects.toThrow(
+      /503 Service Unavailable.*code="NODE_POSITION_SELECTION_MOVED".*detail_code="POSITION_DATA_DEGRADED"/,
+    );
+    expect(currentBinsCalls).toBe(1);
+    expect(sawSignal).toBe(true);
   });
 });
 
