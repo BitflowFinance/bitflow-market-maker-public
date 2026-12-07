@@ -31,6 +31,22 @@ const resolveEnvFile = (): string => {
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
 
+// A fresh clone has no env file, so POOL_ID is empty and every tick silently
+// does nothing (mm.ts logs "POOL_ID unset; nothing to do" and the process
+// exits 0 with decision "no_data"). Fail loud at startup instead, with the
+// exact copy command that unblocks the runner. Kept pure (takes its inputs
+// as arguments) so it is unit-testable without touching process state.
+export const assertPoolConfigured = (poolId: string, envFile: string, profile: string): void => {
+  if (poolId) return;
+  const example = profile ? `.env.${profile}.example` : '.env.example';
+  const target = profile ? `.env.${profile}` : '.env';
+  throw new Error(
+    `POOL_ID is not set (env file "${envFile}" has no POOL_ID). ` +
+      `Copy the example for your pool ("cp ${example} ${target}"), fill in POOL_ID, then retry. ` +
+      `Refusing to run with no pool configured instead of silently doing nothing.`,
+  );
+};
+
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
 
