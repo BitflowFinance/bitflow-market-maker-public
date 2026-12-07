@@ -200,6 +200,20 @@ const main = async (): Promise<void> => {
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
   );
 
+  // A --once tick with no pool configured does nothing and still exits 0,
+  // which reads as success to scripts and to anyone running the quickstart
+  // before copying the pair env file. Fail here, before any network calls,
+  // and say how to fix it. The looping bot keeps its tolerant behaviour:
+  // it idles on an unset pool until the console writes one.
+  if (once && !CONFIG.POOL_ID) {
+    const pair = CONFIG.POOL_PROFILE ? `.env.${CONFIG.POOL_PROFILE}` : '.env';
+    logError(
+      `[index] POOL_ID is not set; refusing a no-op --once tick. Copy the example env file for this pool (cp ${pair}.example ${pair}) and set POOL_ID, then run the tick again`,
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   // Fail loud and early if the signing key doesn't match the configured address.
   if (CONFIG.EXECUTION_MODE === 'live') {
     assertSignerKeyMatchesAddress();
