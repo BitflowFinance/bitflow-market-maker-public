@@ -211,9 +211,12 @@ const main = async (): Promise<void> => {
   // snapshot_fetch_failed guardrail that never names the host or the cause.
   const bffError = await probeBff();
   if (bffError) {
+    const degraded = bffError.startsWith('BFF degraded');
     logError(
-      `[index] BFF unreachable url="${CONFIG.BFF_API_BASE_URL}" error="${bffError}"; ` +
-        'every tick will hold until it answers. Check VPN/proxy/firewall/web-filter access to that host, or set BFF_API_BASE_URL',
+      `[index] BFF ${degraded ? 'degraded' : 'unreachable'} url="${CONFIG.BFF_API_BASE_URL}" error="${bffError}"; ` +
+        (degraded
+          ? 'every tick will hold until the API recovers'
+          : 'every tick will hold until it answers. Check VPN/proxy/firewall/web-filter access to that host, or set BFF_API_BASE_URL'),
     );
   } else {
     logInfo(`[index] BFF reachable url="${CONFIG.BFF_API_BASE_URL}"`);

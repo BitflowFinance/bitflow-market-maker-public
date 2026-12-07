@@ -13,14 +13,17 @@ const tlsFailure = (): Error =>
   });
 
 const originalBase = CONFIG.BFF_API_BASE_URL;
+const originalTimeout = CONFIG.HTTP_REQUEST_TIMEOUT_MS;
 
 beforeEach(() => {
   CONFIG.STACKS_CALL_MAX_RETRIES = 0;
   CONFIG.BFF_API_BASE_URL = 'https://bff.example.test/api';
+  CONFIG.HTTP_REQUEST_TIMEOUT_MS = 50;
 });
 
 afterEach(() => {
   CONFIG.BFF_API_BASE_URL = originalBase;
+  CONFIG.HTTP_REQUEST_TIMEOUT_MS = originalTimeout;
   vi.unstubAllGlobals();
 });
 
@@ -93,5 +96,53 @@ describe('probeBff', () => {
   it('reports a missing base URL instead of throwing', async () => {
     CONFIG.BFF_API_BASE_URL = '';
     expect(await probeBff()).toMatch(/BFF_API_BASE_URL is not configured/);
+  });
+
+  it('reports a 5xx as a degraded API, not as an unreachable host', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: false, status: 504, statusText: 'Gateway Timeout' })),
+    );
+    expect(await probeBff()).toMatch(/^BFF degraded/);
+  });
+
+  it('does not blame the local network for a server-side outage', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: false, status: 503, statusText: 'Service Unavailable' })),
+    );
+    const message = await probeBff();
+    expect(message).not.toMatch(/VPN|proxy|firewall|web-filter/);
+    expect(message).toMatch(/outage/);
+  });
+});
+
+describe('fetchJson on a stalled request', () => {
+  const stalled = () =>
+    vi.fn((_url: string, init: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init.signal?.addEventListener('abort', () => reject(new Error('The operation was aborted')));
+      }),
+    );
+
+  it('gives up instead of waiting for a response that never comes', async () => {
+    vi.stubGlobal('fetch', stalled());
+    await expect(fetchJson('https://bff.example.test/api/quotes/v2/tokens')).rejects.toThrow(
+      /request timed out after \d+ms host="bff\.example\.test"/,
+    );
+  });
+
+  it('says what to do about it', async () => {
+    vi.stubGlobal('fetch', stalled());
+    await expect(fetchJson('https://bff.example.test/api/quotes/v2/tokens')).rejects.toThrow(
+      /HTTP_REQUEST_TIMEOUT_MS/,
+    );
+  });
+
+  it('still reports a transport failure with its cause', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(tlsFailure())));
+    await expect(fetchJson('https://bff.example.test/api/quotes/v2/tokens')).rejects.toThrow(
+      /cause="ERR_SSL_WRONG_VERSION_NUMBER/,
+    );
   });
 });

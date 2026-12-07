@@ -186,6 +186,24 @@ node dist/index.js --pool stx
 
 **Stopping:** `Ctrl+C` shuts down cleanly. `Ctrl+Z` is converted to a clean shutdown (a suspended bot would freeze mid-tick and keep the metrics port bound). A parent-death watchdog also exits if the process is orphaned.
 
+### When the BFF API is not answering
+
+A tick needs the Bitflow BFF API. When the BFF's own upstream stalls it answers `504 Gateway Timeout`, or nothing at all, and the bot has no market data to act on. Every HTTP request now carries a clock (`HTTP_REQUEST_TIMEOUT_MS`, 15 s by default), so a stalled API is reported instead of silently holding the tick:
+
+- `BFF degraded` in the log means the host answered with a server error: an API outage, not a problem on your side.
+- `BFF unreachable` means the host did not answer at all: check VPN, proxy, firewall or web filter.
+- `request timed out after ...` means the request was still pending when the timeout fired.
+
+To exercise the strategy with no API at all (offline development, CI, or while the BFF is down), run the local mock BFF. It serves the repo's own captured fixtures with the same payload shapes, and shifts the price ladder onto the live reference price so the divergence guardrail does not trip on a stale snapshot:
+
+```bash
+npx tsx scripts/mock-bff.ts --port 8099
+BFF_API_BASE_URL=http://127.0.0.1:8099/api npm run tick -- --pool sbtc
+BFF_API_BASE_URL=http://127.0.0.1:8099/api npm run tick -- --pool stx
+```
+
+It is a development aid: mainnet-shaped fixtures, not live pool state, and it never signs or broadcasts anything.
+
 ### Manual CLI (live only)
 
 ```bash
@@ -272,6 +290,7 @@ Then start the loop with `node dist/index.js --pool sbtc` and watch the log. If 
 | `STX_GAS_RESERVE_USTX` | STX kept aside for gas |
 | `KILL_SWITCH` / `KILL_SWITCH_FILE` | master halt |
 | `COINGECKO_REFERENCE_ID` | `bitcoin` (sBTC) or `blockstack` (STX) |
+| `HTTP_REQUEST_TIMEOUT_MS` | clock on every BFF / node HTTP request (default 15000) |
 
 See `.env.example` and the pair files for the full list.
 
