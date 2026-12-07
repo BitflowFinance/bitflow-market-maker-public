@@ -1,0 +1,47 @@
+
+ RUN  v4.1.12 /home/hatch/workspace/aibtc/kit
+
+stdout | test/feeBumpDeadlineVerification.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000005 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify lookup failure broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify lookup failure still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.12"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify cap still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000005 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15966,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ ✓ test/feeBumpDeadlineVerification.test.ts (8 tests) 157ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  10:33:31
+   Duration  913ms (transform 395ms, setup 0ms, import 553ms, tests 157ms, environment 0ms)
+

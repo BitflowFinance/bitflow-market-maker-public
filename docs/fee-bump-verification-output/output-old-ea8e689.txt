@@ -1,0 +1,211 @@
+
+ RUN  v4.1.12 /tmp/kit-old
+
+stdout | test/feeBumpDeadlineVerification.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000005 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify lookup failure broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify lookup failure still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.12"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify cap still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15496,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ ❯ test/feeBumpDeadlineVerification.test.ts (8 tests | 8 failed) 151ms
+     × add-liquidity: original + all 3 bumps carry deadline = sign time + TTL 46ms
+     × swap: original + all 3 bumps carry deadline = sign time + TTL 12ms
+     × small withdrawal (1 bin): original + all 3 bumps carry deadline = sign time + TTL 14ms
+     × large withdrawal (32 bins): deadlines stay fresh, and the fee schedule is identical to the 1-bin run 51ms
+     × original confirming while a bump is in flight resolves once, to the original 5ms
+     × status lookup failures neither crash the loop nor skip the bumps 5ms
+     × cap exhaustion stops at MAX_TX_FEE with timeout_max_fee, deadlines still fresh 7ms
+     × clock skew: the effective window is TTL minus the wall/chain skew on every broadcast 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > add-liquidity: original + all 3 bumps carry deadline = sign time + TTL
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ expectFreshDeadlineRun test/feeBumpDeadlineVerification.test.ts:220:24
+    218|   for (const s of signs) {
+    219|     // deadline = sign time + configured TTL, exactly
+    220|     expect(s.deadline).toBe(Math.floor(s.wallMs / 1000) + TTL);
+       |                        ^
+    221|     // ...and therefore still ahead of the chain clock at broadcast ti…
+    222|     expect(s.deadline).toBeGreaterThan(Math.floor((s.wallMs + skewMs) …
+ ❯ test/feeBumpDeadlineVerification.test.ts:245:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > swap: original + all 3 bumps carry deadline = sign time + TTL
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ expectFreshDeadlineRun test/feeBumpDeadlineVerification.test.ts:220:24
+    218|   for (const s of signs) {
+    219|     // deadline = sign time + configured TTL, exactly
+    220|     expect(s.deadline).toBe(Math.floor(s.wallMs / 1000) + TTL);
+       |                        ^
+    221|     // ...and therefore still ahead of the chain clock at broadcast ti…
+    222|     expect(s.deadline).toBeGreaterThan(Math.floor((s.wallMs + skewMs) …
+ ❯ test/feeBumpDeadlineVerification.test.ts:256:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > small withdrawal (1 bin): original + all 3 bumps carry deadline = sign time + TTL
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ expectFreshDeadlineRun test/feeBumpDeadlineVerification.test.ts:220:24
+    218|   for (const s of signs) {
+    219|     // deadline = sign time + configured TTL, exactly
+    220|     expect(s.deadline).toBe(Math.floor(s.wallMs / 1000) + TTL);
+       |                        ^
+    221|     // ...and therefore still ahead of the chain clock at broadcast ti…
+    222|     expect(s.deadline).toBeGreaterThan(Math.floor((s.wallMs + skewMs) …
+ ❯ test/feeBumpDeadlineVerification.test.ts:267:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > large withdrawal (32 bins): deadlines stay fresh, and the fee schedule is identical to the 1-bin run
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ expectFreshDeadlineRun test/feeBumpDeadlineVerification.test.ts:220:24
+    218|   for (const s of signs) {
+    219|     // deadline = sign time + configured TTL, exactly
+    220|     expect(s.deadline).toBe(Math.floor(s.wallMs / 1000) + TTL);
+       |                        ^
+    221|     // ...and therefore still ahead of the chain clock at broadcast ti…
+    222|     expect(s.deadline).toBeGreaterThan(Math.floor((s.wallMs + skewMs) …
+ ❯ test/feeBumpDeadlineVerification.test.ts:293:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > original confirming while a bump is in flight resolves once, to the original
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ test/feeBumpDeadlineVerification.test.ts:317:31
+    315|     expect(signs.length).toBe(2);
+    316|     // The bump that was in flight was itself signed with a live deadl…
+    317|     expect(signs[1].deadline).toBe(Math.floor(signs[1].wallMs / 1000) …
+       |                               ^
+    318|   });
+    319|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > status lookup failures neither crash the loop nor skip the bumps
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ test/feeBumpDeadlineVerification.test.ts:334:26
+    332|     expect(signs.length).toBe(2);
+    333|     for (const s of signs) {
+    334|       expect(s.deadline).toBe(Math.floor(s.wallMs / 1000) + TTL);
+       |                          ^
+    335|     }
+    336|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > cap exhaustion stops at MAX_TX_FEE with timeout_max_fee, deadlines still fresh
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ expectFreshDeadlineRun test/feeBumpDeadlineVerification.test.ts:220:24
+    218|   for (const s of signs) {
+    219|     // deadline = sign time + configured TTL, exactly
+    220|     expect(s.deadline).toBe(Math.floor(s.wallMs / 1000) + TTL);
+       |                        ^
+    221|     // ...and therefore still ahead of the chain clock at broadcast ti…
+    222|     expect(s.deadline).toBeGreaterThan(Math.floor((s.wallMs + skewMs) …
+ ❯ test/feeBumpDeadlineVerification.test.ts:346:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/feeBumpDeadlineVerification.test.ts > fee-bump deadline verification (simulated chain clock) > clock skew: the effective window is TTL minus the wall/chain skew on every broadcast
+AssertionError: expected -32 to be 90 // Object.is equality
+
+- Expected
++ Received
+
+- 90
++ -32
+
+ ❯ test/feeBumpDeadlineVerification.test.ts:360:67
+    358|     expect(signs.length).toBe(4);
+    359|     for (const s of signs) {
+    360|       expect(s.deadline - Math.floor((s.wallMs + skewMs) / 1000)).toBe…
+       |                                                                   ^
+    361|     }
+    362|     // Chain 30s behind: each broadcast gets 150s of window.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  10:33:06
+   Duration  837ms (transform 234ms, setup 0ms, import 485ms, tests 151ms, environment 0ms)
+
