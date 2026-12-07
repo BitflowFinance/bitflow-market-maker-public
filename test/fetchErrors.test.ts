@@ -74,6 +74,31 @@ describe('fetchJson transport failures', () => {
     );
     await expect(fetchJson('https://bff.example.test/api/x')).rejects.toThrow(/^503 Service Unavailable/);
   });
+
+  it('aborts a fetch that never answers instead of pending forever', async () => {
+    const originalTimeout = CONFIG.STACKS_CALL_TIMEOUT_MS;
+    CONFIG.STACKS_CALL_TIMEOUT_MS = 25;
+    try {
+      // A dead upstream: the request is accepted and simply never answered.
+      // Only the caller's abort signal can end it, like real fetch.
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          (_url: string, init?: RequestInit) =>
+            new Promise((_resolve, reject) => {
+              init?.signal?.addEventListener('abort', () =>
+                reject(new Error('The operation was aborted due to timeout')),
+              );
+            }),
+        ),
+      );
+      await expect(fetchJson('https://bff.example.test/api/quotes/v2/status')).rejects.toThrow(
+        /^The operation was aborted due to timeout host="bff\.example\.test"/,
+      );
+    } finally {
+      CONFIG.STACKS_CALL_TIMEOUT_MS = originalTimeout;
+    }
+  });
 });
 
 describe('probeBff', () => {
