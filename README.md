@@ -156,6 +156,8 @@ No API keys are needed. `BFF_API_KEY` can stay blank. `STACKS_NODE_URL` can stay
 
 At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and the network error. If it says unreachable, every tick holds as `frozen` with `snapshot_fetch_failed` until the BFF answers. An SSL error such as `ERR_SSL_WRONG_VERSION_NUMBER` usually means something on your network answered in place of the real host. The preview bots on the local page use made-up data, so they keep running even when the BFF is blocked.
 
+If the tick freezes on BFF timeouts, the v2 quotes backend may be down: set `BFF_API_VERSION=v1` and `POOL_ID` to the pool's short alias (`dlmm_1` for sBTC/USDCx, `dlmm_3` for STX/USDCx). v1 quote routes do not accept the contract id — the pools route 404s and the bins route answers 200 with an empty book.
+
 ## Setup
 
 ```bash
