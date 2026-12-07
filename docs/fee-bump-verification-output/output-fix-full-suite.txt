@@ -1,0 +1,122 @@
+
+> bitflow-market-maker-public@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/hatch/workspace/aibtc/kit
+
+stdout | test/feeBumpDeadlineVerification.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify swap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify swap still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify small withdraw (comparison) still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000005 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify large withdraw still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify race broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify race still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify lookup failure broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify lookup failure still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify cap broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.12"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify cap still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew +30s still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000005 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15588,"hostname":"htch-runtime","msg":"[wallet] verify skew -30s still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ ✓ test/feeBumpDeadlineVerification.test.ts (8 tests) 494ms
+ ✓ test/pools.test.ts (7 tests) 792ms
+     ✓ lists the pools and lets a new bot start in a chosen one  670ms
+stdout | test/bff.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+stdout | test/txDeadline.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ✓ test/bff.test.ts (24 tests) 87ms
+{"level":30,"time":1795089600000,"pid":15629,"hostname":"htch-runtime","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":15629,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":15629,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":15629,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ ✓ test/txDeadline.test.ts (6 tests) 102ms
+stdout | test/fee.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+stdout | test/binShares.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/fee.test.ts (6 tests) 11ms
+{"level":40,"time":1796639595189,"pid":15637,"hostname":"htch-runtime","msg":"[liquidity] ladder liquidity missing for 1 bin(s); read shares on-chain bins=\"664\""}
+{"level":40,"time":1796639595192,"pid":15637,"hostname":"htch-runtime","msg":"[liquidity] ladder liquidity missing for 2 bin(s); read shares on-chain bins=\"665,666\""}
+ ✓ test/binShares.test.ts (5 tests) 11ms
+ ✓ test/console.test.ts (53 tests) 3175ms
+     ✓ keeps an old STX file on the pool it named, while new STX bots get the main pool  314ms
+     ✓ keeps app-created and imported phrase wallets apart  494ms
+stdout | test/metrics.test.ts
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+stdout | test/curve.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/curve.test.ts (21 tests) 79ms
+ ✓ test/insights.test.ts (13 tests) 106ms
+{"level":40,"time":1796639596563,"pid":15673,"hostname":"htch-runtime","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796639596565,"pid":15673,"hostname":"htch-runtime","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+ ✓ test/metrics.test.ts (8 tests) 71ms
+ ✓ test/curveShape.test.ts (21 tests) 18ms
+stdout | test/fetchErrors.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+stdout | test/swap.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ test/swap.test.ts (5 tests) 7ms
+stdout | test/pid.test.ts
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ ✓ test/pid.test.ts (3 tests) 9ms
+ ✓ test/fetchErrors.test.ts (9 tests) 26ms
+stdout | test/coingeckoFeed.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+stdout | test/mm.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ ✓ test/coingeckoFeed.test.ts (8 tests) 9ms
+stdout | test/liquidity.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ test/liquidity.test.ts (16 tests) 12ms
+ ✓ test/mm.test.ts (16 tests) 8ms
+stdout | test/tokenMeta.test.ts
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ test/tokenMeta.test.ts (4 tests) 7ms
+stdout | test/bitflow.test.ts
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ ✓ test/bitflow.test.ts (5 tests) 5ms
+
+ Test Files  19 passed (19)
+      Tests  238 passed (238)
+   Start at  10:33:09
+   Duration  9.00s (transform 2.76s, setup 0ms, import 10.70s, tests 5.03s, environment 3ms)
+
