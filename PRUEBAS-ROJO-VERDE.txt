@@ -1,0 +1,463 @@
+
+################################################################################
+# RED  -- pre-fix commit ea8e689 (expect the new tests to FAIL)
+# commit: ea8e6895fa8d88f4e21ea78dc51cdebbc79e66ee
+# ea8e689 fix: name the BFF host and cause on fetch failures; refresh audited deps (#13)
+# node v22.19.0 / npm 10.9.3
+################################################################################
+
+--- npx vitest run test/feeBumpDeadline.test.ts ---
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m<repo>[39m
+
+[90mstdout[2m | test/feeBumpDeadline.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+{"level":40,"time":1796472120000,"pid":21471,"hostname":"cloud-compute-new-xw2zf","msg":"[wallet] test outage replace-by-fee resubmit failed error=\"broadcast failed: nonce 7 already used\"; re-checking prior txs"}
+ [31m❯[39m test/feeBumpDeadline.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m13 failed[39m[2m)[22m[33m 383[2mms[22m[39m
+[31m     [31m×[31m add-liquidity: the original and all three bumps sign a live deadline[39m[32m 57[2mms[22m[39m
+[31m     [31m×[31m swap: the original and all three bumps sign a live deadline[39m[32m 12[2mms[22m[39m
+[31m     [31m×[31m a small withdrawal signs a live deadline on every attempt[39m[32m 23[2mms[22m[39m
+[31m     [31m×[31m a large withdrawal signs a live deadline on every attempt[39m[32m 88[2mms[22m[39m
+[31m     [31m×[31m the deadline is the only thing that changes between the original and the bumps[39m[32m 21[2mms[22m[39m
+[31m     [31m×[31m the original confirming while a bump is in flight yields one terminal outcome[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m a failing tx-status lookup is read as "still pending"[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m a status outage over the whole window reports a mined tx as a failure[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m a chain clock ahead of the wall clock by more than the TTL kills every signature[39m[32m 13[2mms[22m[39m
+[31m     [31m×[31m a chain clock behind the wall clock only widens the window[39m[32m 16[2mms[22m[39m
+[31m     [31m×[31m fee-cap exhaustion never signs above the cap and stops the ladder[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m the last attempt expires exactly when the kit stops watching it[39m[32m 50[2mms[22m[39m
+[31m     [31m×[31m a large withdrawal never wins a block, and a size-proportional fee fixes it[39m[32m 69[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 13 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: the fee-bump ladder re-stamps the router deadline[2m > [22madd-liquidity: the original and all three bumps sign a live deadline
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m281:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: the fee-bump ladder re-stamps the router deadline[2m > [22mswap: the original and all three bumps sign a live deadline
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m293:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: the fee-bump ladder re-stamps the router deadline[2m > [22ma small withdrawal signs a live deadline on every attempt
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m309:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: the fee-bump ladder re-stamps the router deadline[2m > [22ma large withdrawal signs a live deadline on every attempt
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m325:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: the fee-bump ladder re-stamps the router deadline[2m > [22mthe deadline is the only thing that changes between the original and the bumps
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m350:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: fee-bump edge cases[2m > [22mthe original confirming while a bump is in flight yields one terminal outcome
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m392:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: fee-bump edge cases[2m > [22ma failing tx-status lookup is read as "still pending"
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m415:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: fee-bump edge cases[2m > [22ma status outage over the whole window reports a mined tx as a failure
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m440:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: fee-bump edge cases[2m > [22ma chain clock ahead of the wall clock by more than the TTL kills every signature
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m458:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: fee-bump edge cases[2m > [22ma chain clock behind the wall clock only widens the window
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m482:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: fee-bump edge cases[2m > [22mfee-cap exhaustion never signs above the cap and stops the ladder
+[31m[1mAssertionError[22m: expected 1796472240 to be 1796472360 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472360[39m
+[31m+ 1796472240[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m516:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: fee-bump edge cases[2m > [22mthe last attempt expires exactly when the kit stops watching it
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472840 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472840[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m test/feeBumpDeadline.test.ts:[2m537:30[22m[39m
+    [90m535|[39m     // instant: there is no margin at all between giving up and the ro…
+    [90m536|[39m     [90m// rejecting the transaction.[39m
+    [90m537|[39m     [34mexpect[39m(last[33m.[39mdeadlineSec)[33m.[39m[34mtoBe[39m(giveUpWallSec)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m538|[39m     [34mexpect[39m(last[33m.[39mdeadlineSec)[33m.[39m[34mtoBe[39m(
+    [90m539|[39m       [33mMath[39m[33m.[39m[34mfloor[39m(last[33m.[39msignedAtMs [33m/[39m [34m1000[39m) [33m+[39m [33mCONFIG[39m[33m.[39m[33mTX_DEADLINE_SECONDS[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/feeBumpDeadline.test.ts[2m > [22mPR #14: why a large withdrawal still fails[2m > [22ma large withdrawal never wins a block, and a size-proportional fee fixes it
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m569:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m13 failed[39m[22m[90m (13)[39m
+[2m   Start at [22m 18:17:57
+[2m   Duration [22m 2.02s[2m (transform 592ms, setup 0ms, import 1.36s, tests 383ms, environment 0ms)[22m
+
+
+--- npm test (full suite) ---
+[31m[1mAssertionError[22m: expected 1796472120 to be 1796472240 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1796472240[39m
+[31m+ 1796472120[39m
+
+[36m [2m❯[22m expectFreshDeadlines test/feeBumpDeadline.test.ts:[2m196:29[22m[39m
+    [90m194|[39m   [34mexpect[39m(chain[33m.[39msignatures[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m195|[39m   [35mfor[39m ([35mconst[39m sig [35mof[39m chain[33m.[39msignatures) {
+    [90m196|[39m     expect(sig.deadlineSec).toBe(Math.floor(sig.signedAtMs / 1000) + t…
+    [90m   |[39m                             [31m^[39m
+    [90m197|[39m   }
+    [90m198|[39m }[33m;[39m
+[90m [2m❯[22m test/feeBumpDeadline.test.ts:[2m569:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m17 passed[39m[22m[90m (18)[39m
+[2m      Tests [22m [1m[31m13 failed[39m[22m[2m | [22m[1m[32m224 passed[39m[22m[90m (237)[39m
+[2m   Start at [22m 18:18:00
+[2m   Duration [22m 17.25s[2m (transform 1.41s, setup 0ms, import 9.70s, tests 2.75s, environment 3ms)[22m
+
+
+--- npm run typecheck ---
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+
+--- npm run build ---
+
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+
+
+################################################################################
+# GREEN -- PR #14 merge 49d5276 (expect the new tests to PASS)
+# commit: 49d52760286fdbe1725341ee55279c40aab4f696
+# 49d5276 fix: re-stamp the router deadline on every sign so fee bumps can succeed (#14)
+# node v22.19.0 / npm 10.9.3
+################################################################################
+
+--- npx vitest run test/feeBumpDeadline.test.ts ---
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m<repo>[39m
+
+[90mstdout[2m | test/feeBumpDeadline.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+{"level":40,"time":1796472120000,"pid":21859,"hostname":"cloud-compute-new-xw2zf","msg":"[wallet] test outage replace-by-fee resubmit failed error=\"broadcast failed: nonce 7 already used\"; re-checking prior txs"}
+ [32m✓[39m test/feeBumpDeadline.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 420[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 18:18:39
+[2m   Duration [22m 1.82s[2m (transform 517ms, setup 0ms, import 1.13s, tests 420ms, environment 0ms)[22m
+
+
+--- npm test (full suite) ---
+[22m[39m◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ [32m✓[39m test/pid.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+[90mstdout[2m | test/tokenMeta.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ [32m✓[39m test/tokenMeta.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+[90mstdout[2m | test/fee.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ [32m✓[39m test/fee.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstdout[2m | test/bitflow.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ [32m✓[39m test/bitflow.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+[90mstdout[2m | test/swap.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ [32m✓[39m test/swap.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m243 passed[39m[22m[90m (243)[39m
+[2m   Start at [22m 18:18:42
+[2m   Duration [22m 21.25s[2m (transform 2.08s, setup 0ms, import 11.84s, tests 3.65s, environment 3ms)[22m
+
+
+--- npm run typecheck ---
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+
+--- npm run build ---
+
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+
+
+################################################################################
+# GREEN -- main a447820, includes PR #14 (expect the new tests to PASS)
+# commit: a447820d9a484768650f65116fc4d59f0912b7a5
+# a447820 ci: run tests, typecheck and builds on pull requests (#18)
+# node v22.19.0 / npm 10.9.3
+################################################################################
+
+--- npx vitest run test/feeBumpDeadline.test.ts ---
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m<repo>[39m
+
+[90mstdout[2m | test/feeBumpDeadline.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+{"level":40,"time":1796472120000,"pid":22428,"hostname":"cloud-compute-new-xw2zf","msg":"[wallet] test outage replace-by-fee resubmit failed error=\"broadcast failed: nonce 7 already used\"; re-checking prior txs"}
+ [32m✓[39m test/feeBumpDeadline.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 508[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 18:19:26
+[2m   Duration [22m 2.68s[2m (transform 836ms, setup 0ms, import 1.81s, tests 508ms, environment 0ms)[22m
+
+
+--- npm test (full suite) ---
+[22m[39m◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ [32m✓[39m test/swap.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+[90mstdout[2m | test/tokenMeta.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ [32m✓[39m test/tokenMeta.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+[90mstdout[2m | test/mm.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ [32m✓[39m test/mm.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+[90mstdout[2m | test/bitflow.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ [32m✓[39m test/bitflow.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+[90mstdout[2m | test/fee.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ [32m✓[39m test/fee.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m243 passed[39m[22m[90m (243)[39m
+[2m   Start at [22m 18:19:30
+[2m   Duration [22m 29.58s[2m (transform 2.26s, setup 0ms, import 16.75s, tests 4.10s, environment 4ms)[22m
+
+
+--- npm run typecheck ---
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+
+--- npm run build ---
+
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+
+
+# branch restored: bounty/pr14-fee-bump-deadline-verification
