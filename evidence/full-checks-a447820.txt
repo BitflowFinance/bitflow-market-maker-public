@@ -1,0 +1,15 @@
+ RUN  v4.1.12 /workspace/aibtc-bounties/mx54l5bq0831646b867f/wt-a447820
+
+
+ Test Files  20 passed (20)
+      Tests  266 passed (266)
+   Start at  10:03:50
+   Duration  3.46s (transform 1.59s, setup 0ms, import 4.14s, tests 4.21s, environment 2ms)
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+
+exit ok

@@ -1,0 +1,55 @@
+commit a447820d9a484768650f65116fc4d59f0912b7a5  2026-12-07T14:03:46Z  node v24.22.1
+
+ RUN  v4.1.12 /workspace/aibtc-bounties/mx54l5bq0831646b867f/wt-a447820
+
+stdout | test/feeBumpDeadline.sim.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+stdout | test/feeBumpTxSize.test.ts
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+stdout | test/feeBumpTxSize.test.ts > large withdrawal: fee ladder vs transaction size > FINDING: the fee ladder is size-blind, so a 40-bin withdrawal bids a fraction of the fee rate of a 1-bin one
+[size] withdraw 1 bin=951 B, 40 bins=13743 B, ratio=14.5x, ladder top=3.375x; fee rate at 0.05 STX: 52.6 vs 3.6 uSTX/B; large after 3 bumps: 10.9 uSTX/B
+
+ ✓ test/feeBumpTxSize.test.ts > large withdrawal: fee ladder vs transaction size > FINDING: the fee ladder is size-blind, so a 40-bin withdrawal bids a fraction of the fee rate of a 1-bin one 68ms
+ ✓ test/feeBumpDeadline.sim.test.ts > add-liquidity: original submit + all three fee bumps > every signature gets deadline = sign time + TTL; nonce, amounts, slippage, post-conditions and fee cap never change 111ms
+ ✓ test/feeBumpDeadline.sim.test.ts > add-liquidity: original submit + all three fee bumps > third bump mined 60 s after its broadcast confirms (pre-fix: err u5009 with the 0.15 STX fee paid) 89ms
+ ✓ test/feeBumpDeadline.sim.test.ts > add-liquidity: original submit + all three fee bumps > first bump confirms while the second bump is in flight: one outcome, refused bump not double-counted 54ms
+ ✓ test/feeBumpDeadline.sim.test.ts > swap: original submit + all three fee bumps > every signature gets deadline = sign time + TTL; nonce, amounts, slippage, post-conditions and fee cap never change 100ms
+ ✓ test/feeBumpDeadline.sim.test.ts > swap: original submit + all three fee bumps > third bump mined 60 s after its broadcast confirms (pre-fix: err u5009 with the 0.15 STX fee paid) 92ms
+ ✓ test/feeBumpDeadline.sim.test.ts > swap: original submit + all three fee bumps > first bump confirms while the second bump is in flight: one outcome, refused bump not double-counted 53ms
+ ✓ test/feeBumpDeadline.sim.test.ts > withdraw-small: original submit + all three fee bumps > every signature gets deadline = sign time + TTL; nonce, amounts, slippage, post-conditions and fee cap never change 103ms
+ ✓ test/feeBumpDeadline.sim.test.ts > withdraw-small: original submit + all three fee bumps > third bump mined 60 s after its broadcast confirms (pre-fix: err u5009 with the 0.15 STX fee paid) 89ms
+ ✓ test/feeBumpDeadline.sim.test.ts > withdraw-small: original submit + all three fee bumps > first bump confirms while the second bump is in flight: one outcome, refused bump not double-counted 54ms
+ ✓ test/feeBumpDeadline.sim.test.ts > withdraw-large: original submit + all three fee bumps > every signature gets deadline = sign time + TTL; nonce, amounts, slippage, post-conditions and fee cap never change 102ms
+ ✓ test/feeBumpDeadline.sim.test.ts > withdraw-large: original submit + all three fee bumps > third bump mined 60 s after its broadcast confirms (pre-fix: err u5009 with the 0.15 STX fee paid) 90ms
+ ✓ test/feeBumpDeadline.sim.test.ts > withdraw-large: original submit + all three fee bumps > first bump confirms while the second bump is in flight: one outcome, refused bump not double-counted 57ms
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirms while a bump is in flight > add-liquidity: original included at 119 s, indexed 3 s later; bump 1 refused; reported once as the original 30ms
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirms while a bump is in flight > swap: original included at 119 s, indexed 3 s later; bump 1 refused; reported once as the original 28ms
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirms while a bump is in flight > withdraw-small: original included at 119 s, indexed 3 s later; bump 1 refused; reported once as the original 28ms
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirms while a bump is in flight > withdraw-large: original included at 119 s, indexed 3 s later; bump 1 refused; reported once as the original 32ms
+ ✓ test/feeBumpDeadline.sim.test.ts > original confirms while a bump is in flight > FINDING: if the indexer lags more than the 2 x TX_POLL_INTERVAL_MS re-check (10 s), a confirmed original is reported rbf_resubmit_failed 32ms
+ ✓ test/feeBumpDeadline.sim.test.ts > status lookup failure > add-liquidity: status endpoint down for 55 s while bump 2 mines; loop recovers with one truthful outcome 64ms
+ ✓ test/feeBumpDeadline.sim.test.ts > status lookup failure > swap: status endpoint down for 55 s while bump 2 mines; loop recovers with one truthful outcome 64ms
+ ✓ test/feeBumpDeadline.sim.test.ts > status lookup failure > withdraw-small: status endpoint down for 55 s while bump 2 mines; loop recovers with one truthful outcome 65ms
+ ✓ test/feeBumpDeadline.sim.test.ts > status lookup failure > withdraw-large: status endpoint down for 55 s while bump 2 mines; loop recovers with one truthful outcome 64ms
+ ✓ test/feeBumpDeadline.sim.test.ts > status lookup failure > FINDING: a lasting status outage turns a confirmed original into rbf_resubmit_failed and spends a bump signature 31ms
+ ✓ test/feeBumpDeadline.sim.test.ts > clock skew between wall time and chain time > chain 30 s ahead of wall: deadlines follow the wall clock and the third bump still confirms 351ms
+ ✓ test/feeBumpDeadline.sim.test.ts > clock skew between wall time and chain time > chain 30 s behind wall: deadlines follow the wall clock and the third bump still confirms 347ms
+ ✓ test/feeBumpDeadline.sim.test.ts > clock skew between wall time and chain time > FINDING: with the chain clock 100 s ahead, a fresh signature has only ~20 s of chain time and a 30 s inclusion reverts u5009 84ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > add-liquidity: cap 0.1 STX stops at 0.05 -> 0.075 -> 0.1 with timeout_max_fee, never above the cap 76ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > swap: cap 0.1 STX stops at 0.05 -> 0.075 -> 0.1 with timeout_max_fee, never above the cap 76ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > withdraw-small: cap 0.1 STX stops at 0.05 -> 0.075 -> 0.1 with timeout_max_fee, never above the cap 74ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > withdraw-large: cap 0.1 STX stops at 0.05 -> 0.075 -> 0.1 with timeout_max_fee, never above the cap 78ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > add-liquidity: base fee above the cap is clamped to the cap and never bumped 26ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > swap: base fee above the cap is clamped to the cap and never bumped 27ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > withdraw-small: base fee above the cap is clamped to the cap and never bumped 27ms
+ ✓ test/feeBumpDeadline.sim.test.ts > fee cap exhaustion > withdraw-large: base fee above the cap is clamped to the cap and never bumped 31ms
+ ✓ test/feeBumpDeadline.sim.test.ts > large withdrawal: does the failure recur after the fix, and why > FINDING: any signature included more than TTL after its own sign time still reverts u5009 (TTL == confirmation timeout) 102ms
+ ✓ test/feeBumpDeadline.sim.test.ts > large withdrawal: does the failure recur after the fix, and why > FINDING (new with the fix): last bump mined at 115 s and indexed at 125 s is reported "timeout" but succeeds on chain 97ms
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  10:03:47
+   Duration  3.21s (transform 264ms, setup 0ms, import 501ms, tests 2.90s, environment 0ms)
+
