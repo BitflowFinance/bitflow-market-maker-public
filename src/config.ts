@@ -139,6 +139,7 @@ export interface AppConfig {
 
   STACKS_CALL_TIMEOUT_MS: number;
   STACKS_CALL_MAX_RETRIES: number;
+  HTTP_REQUEST_TIMEOUT_MS: number;
 
   COINGECKO_API_KEY: string;
   COINGECKO_BASE_URL: string;
@@ -267,6 +268,7 @@ export const CONFIG: AppConfig = {
 
   STACKS_CALL_TIMEOUT_MS: Number(process.env.STACKS_CALL_TIMEOUT_MS || 30000),
   STACKS_CALL_MAX_RETRIES: Number(process.env.STACKS_CALL_MAX_RETRIES || 3),
+  HTTP_REQUEST_TIMEOUT_MS: Math.max(1000, Number(process.env.HTTP_REQUEST_TIMEOUT_MS || 15000)),
 
   COINGECKO_API_KEY: process.env.COINGECKO_API_KEY || '',
   COINGECKO_BASE_URL:

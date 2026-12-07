@@ -203,10 +203,19 @@ export const probeBff = async (timeoutMs = 10_000): Promise<string | null> => {
   let url = CONFIG.BFF_API_BASE_URL;
   try {
     url = `${base()}/quotes/v2/status`;
-    await fetch(url, {
+    const res = await fetch(url, {
       headers: CONFIG.BFF_API_KEY ? { 'X-API-Key': CONFIG.BFF_API_KEY } : {},
       signal: AbortSignal.timeout(timeoutMs),
     });
+    // A 5xx means the host answered but its own upstream is failing: the API
+    // is degraded, not unreachable. Calling that "unreachable" sends the
+    // operator hunting a VPN or firewall problem that does not exist.
+    if (res.status >= 500) {
+      return (
+        `BFF degraded status="${res.status} ${res.statusText}" url="${url}"; ` +
+        'the host answered but its upstream is failing -- an API outage, not a local network problem'
+      );
+    }
     return null;
   } catch (err) {
     return describeFetchError(err, url).message;

@@ -12,6 +12,11 @@ import { CONFIG } from './config';
 const sleep = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
+// A request that never got an answer is not the same failure as one that got
+// an error answer. A 5xx may clear on the next try; a stalled connection
+// usually stays stalled, so retrying it only multiplies the wait.
+export class RequestTimeoutError extends Error {}
+
 const retry = async <T>(fn: () => Promise<T>, attempts: number): Promise<T> => {
   let lastError: Error | null = null;
   for (let i = 0; i <= attempts; i++) {
@@ -19,6 +24,7 @@ const retry = async <T>(fn: () => Promise<T>, attempts: number): Promise<T> => {
       return await fn();
     } catch (err) {
       lastError = err as Error;
+      if (err instanceof RequestTimeoutError) break;
       if (i === attempts) break;
       await sleep(1000 * 2 ** i);
     }
@@ -114,14 +120,18 @@ export const callReadOnly = async (
 // Node's fetch rejects with a bare "fetch failed" and hides the reason in
 // err.cause. That reason (TLS, DNS, refused, timeout) plus the host is what lets
 // an operator tell a VPN/proxy/filter on their side from an outage or a bad URL.
-export const describeFetchError = (err: unknown, url: string): Error => {
-  const error = err as Error & { cause?: { code?: string; message?: string } };
-  let host = url;
+const hostOf = (url: string): string => {
   try {
-    host = new URL(url).host;
+    return new URL(url).host;
   } catch {
     // keep the raw url
+    return url;
   }
+};
+
+export const describeFetchError = (err: unknown, url: string): Error => {
+  const error = err as Error & { cause?: { code?: string; message?: string } };
+  const host = hostOf(url);
   const { code } = error.cause ?? {};
   // OpenSSL messages end in a newline, which would split a single-line log entry.
   const message = error.cause?.message?.replace(/\s+/g, ' ').trim();
@@ -129,11 +139,28 @@ export const describeFetchError = (err: unknown, url: string): Error => {
   return new Error(`${error.message} host="${host}"${detail ? ` cause="${detail}"` : ''}`);
 };
 
+// Every HTTP call to an external API gets a clock. The BFF is the one
+// dependency that can stall without closing the connection (its own upstream
+// times out), and with no timeout a single pending request leaves the tick
+// waiting for minutes with nothing to show for it.
 const fetchOrDescribe = async (url: string, init: RequestInit): Promise<Response> => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), CONFIG.HTTP_REQUEST_TIMEOUT_MS);
+  const callerSignal = init.signal;
+  if (callerSignal) callerSignal.addEventListener('abort', () => controller.abort());
   try {
-    return await fetch(url, init);
+    return await fetch(url, { ...init, signal: controller.signal });
   } catch (err) {
+    if (controller.signal.aborted && !callerSignal?.aborted) {
+      throw new RequestTimeoutError(
+        `request timed out after ${CONFIG.HTTP_REQUEST_TIMEOUT_MS}ms host="${hostOf(url)}" url="${url}"; ` +
+          'the API did not answer -- it may be degraded (HTTP 504) or blocked; ' +
+          'raise HTTP_REQUEST_TIMEOUT_MS or set BFF_API_BASE_URL',
+      );
+    }
     throw describeFetchError(err, url);
+  } finally {
+    clearTimeout(timeoutId);
   }
 };
 
