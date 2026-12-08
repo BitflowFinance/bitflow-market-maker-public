@@ -1391,13 +1391,23 @@ export class ConsoleStore {
     } catch {
       return [];
     }
-    const ids = names.map((name) => ENV_FILE.exec(name)?.[1]).filter((id): id is string => Boolean(id));
+    // Resolve each env file's profile once: skip the git-tracked .env.example
+    // template and any file that is not a pair this app knows (a profile-less
+    // .env.local, say). The pair id is kept for the sort so it reads disk once.
+    const ids = new Map<string, string>();
+    for (const name of names) {
+      const id = ENV_FILE.exec(name)?.[1];
+      if (!id || id === 'example') continue;
+      const profile = profileOfBot(id, readEnvFile(this.envPath(id)));
+      if (!profile) continue;
+      ids.set(id, profile.id);
+    }
     const rank = (id: string): number => {
-      const pair = profileOfBot(id, readEnvFile(this.envPath(id)))?.id;
+      const pair = ids.get(id);
       return pair ? PROFILE_IDS.indexOf(pair) : PROFILE_IDS.length;
     };
     const seq = (id: string): number => Number(/-(\d+)$/.exec(id)?.[1] || 1);
-    return ids.sort((a, b) => rank(a) - rank(b) || seq(a) - seq(b) || a.localeCompare(b));
+    return [...ids.keys()].sort((a, b) => rank(a) - rank(b) || seq(a) - seq(b) || a.localeCompare(b));
   }
 }
 

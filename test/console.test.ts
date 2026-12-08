@@ -857,6 +857,46 @@ describe('local console', () => {
     expect((await sims()).find((bot) => bot.id === 'preview-sbtc')?.running).toBe(true);
   });
 
+  it('keeps preview bots running on a fresh clone whose .env.example matches the bot env pattern', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'mm-ui-'));
+    const host = new MemHost();
+    host.root = root;
+    const bridge = fakeBridge();
+    const now = Date.parse('2026-01-01T00:00:00.000Z');
+    // A fresh clone ships .env.example (dry_run, port 8080); a user's .env.local has no BOT_PROFILE.
+    writeFileSync(join(root, '.env.example'), ['EXECUTION_MODE=dry_run', 'METRICS_HTTP_PORT=8080', ''].join('\n'), { mode: 0o644 });
+    writeFileSync(join(root, '.env.local'), 'EXECUTION_MODE=dry_run\n', { mode: 0o644 });
+
+    const store = new ConsoleStore(root, host, bridge.client, now);
+    const call = async (method: string, path: string, body?: unknown, headers: RequestHeaders = LOCAL) => {
+      try {
+        return await handleConsole(store, { method, path, headers, body: body ? JSON.stringify(body) : '' }, now);
+      } catch (err) {
+        if (err instanceof HttpError) return { status: err.status, body: { error: err.code, message: err.message } };
+        throw err;
+      }
+    };
+
+    // Neither the template nor a profile-less local file is a bot, so the simulations stay on.
+    const fleet = await call('GET', '/api/fleet');
+    const bots = (fleet.body as { bots: Array<{ id: string; preview: boolean; running: boolean }> }).bots;
+    expect(bots.filter((bot) => bot.preview).every((bot) => bot.running)).toBe(true);
+    expect(bots.filter((bot) => !bot.preview)).toEqual([]);
+    if (process.platform !== 'win32') {
+      expect(statSync(join(root, '.env.example')).mode & 0o777).toBe(0o644);
+    }
+
+    // A real dry-run bot still parks the simulations, and its own env file is 0600.
+    const wallet = createWallet();
+    const created = await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
+    expect(created.status).toBe(200);
+    const after = (await call('GET', '/api/fleet')).body as { bots: Array<{ id: string; preview: boolean; running: boolean }> };
+    expect(after.bots.filter((bot) => bot.preview).some((bot) => bot.running)).toBe(false);
+    if (process.platform !== 'win32') {
+      expect(statSync(join(root, '.env.sbtc')).mode & 0o777).toBe(0o600);
+    }
+  });
+
   it('gives overlapping creates their own ids and accounts', async () => {
     const { call } = boot();
     const [a, b] = await Promise.all([
