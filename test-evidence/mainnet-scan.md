@@ -52,7 +52,7 @@ the deadline mechanism does in production, not what this kit's users hit.
     Median margin ≥ 1,146s means at least half of mainnet callers stamp
     TTLs of ~19 minutes or more — this kit's 120s default is far more
     aggressive than typical production traffic.
-  - the 9 `u5009` failures missed by **4s to 485s** (5 of 9 within 50s) —
+  - the 9 `u5009` failures missed by **4s to 485s** (6 of 9 within 50s) —
     near-misses, not long-stale stamps. That pattern fits slow inclusion
     (mempool wait > TTL) rather than prepare-time stamping, though sender
     internals are not observable from chain data.
@@ -63,10 +63,11 @@ the deadline mechanism does in production, not what this kit's users hit.
     3 succeeded. Tiny numbers — treat as suggestive, not proof — but
     every large-withdrawal failure in the sample is a deadline failure,
     and no small-withdrawal failure is.
-- **`u5001` (193 calls)** concentrates in the *relative* entrypoints this
-  kit deliberately avoids: `withdraw-liquidity-multi` 143/661 (22%),
-  `add-liquidity-multi` 42/629. The kit's absolute entrypoint
-  (`withdraw-liquidity-same-multi`) has **zero** u5001 — consistent with
+- **`u5001` (193 calls)** concentrates in the *multi-bin relative* entrypoints
+  this kit doesn't use: `withdraw-liquidity-multi` 143/661 (22%),
+  `add-liquidity-multi` 42/629. The kit's own add entrypoint
+  (`add-relative-liquidity-same-multi`) had 8/498 u5001; only its withdraw
+  entrypoint (`withdraw-liquidity-same-multi`) has **zero** u5001 — consistent with
   the code comment that relative entrypoints resolve bins at execution
   time and fail on stale per-bin bounds.
 - Swap router failures are dominated by `u2003` (295 of 1,000) and

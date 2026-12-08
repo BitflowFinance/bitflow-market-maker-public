@@ -70,7 +70,7 @@ read-only Hiro API scan of the most recent 2,000 liquidity-router +
 1,000 swap-router calls (2026-12-03 → 2026-12-06 UTC, all router users):
 
 - `u5009` still occurs: **9 calls (0.30%)**, all liquidity router, 3 distinct
-  senders, missing their deadlines by only **4–485s** (5 of 9 within 50s) —
+  senders, missing their deadlines by only **4–485s** (6 of 9 within 50s) —
   near-misses consistent with slow inclusion, not long-stale stamps.
 - On the kit's withdraw entrypoint (`withdraw-liquidity-same-multi`, n=212):
   1–8 bins went 205/206 success with **zero** u5009; the only 9+-bin
@@ -79,9 +79,7 @@ read-only Hiro API scan of the most recent 2,000 liquidity-router +
 - Successful calls land with a **median deadline margin of 1,146s** — at
   least half of mainnet callers stamp TTLs of ~19 minutes or more, vs this
   kit's 120s default. 15% of successes still landed with <120s to spare.
-- `u5001` (193 calls) concentrates in the *relative* entrypoints
-  (`withdraw-liquidity-multi` 22% failure) that this kit avoids; the kit's
-  absolute entrypoint has zero u5001.
+- `u5001` (193 calls) concentrates in the relative *withdraw* entrypoint (`withdraw-liquidity-multi`, 143/661 = 22%) that this kit avoids; the kit's absolute withdraw entrypoint has zero u5001. (Its add path uses `add-relative-liquidity-same-multi`, which had 8 u5001 in the scan.)
 
 **Wire sizes** (`test-evidence/measure-wire-size.ts`, real builders + real
 unsigned tx serialization, offline):
@@ -125,7 +123,8 @@ deadline expires first.
 4. **Size-blind fee estimation.** `estimateFee` prices a generic contract
    call from mempool percentiles; nothing scales with serialized size
    (table above: 11.7× bytes from 1→32 bins at identical fee). *Fix:*
-   scale the base fee by tx byte size or bin count.
+   scale the base fee by tx byte size or bin count (one concrete form:
+   cap = max(150000, bytes×20)).
 5. **No chunking.** `prepareWithdrawLiquidity` puts every bin in one call
    with a post-condition per bin. *Fix:* chunk withdrawals above ~16 bins
    into multiple calls so each stays small and independently bumpable.
