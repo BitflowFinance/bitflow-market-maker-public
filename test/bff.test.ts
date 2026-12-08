@@ -235,6 +235,20 @@ describe('pool fee guard', () => {
 describe('engine tip gate', () => {
   const status = (body: unknown) => route({ '/quotes/v2/status': body });
 
+  const savedAttempts = CONFIG.BFF_TIP_RECHECK_ATTEMPTS;
+  const savedDelay = CONFIG.BFF_TIP_RECHECK_DELAY_MS;
+
+  beforeEach(() => {
+    // Rechecks stay instant unless a test says otherwise.
+    CONFIG.BFF_TIP_RECHECK_DELAY_MS = 0;
+    CONFIG.BFF_TIP_RECHECK_ATTEMPTS = 3;
+  });
+
+  afterEach(() => {
+    CONFIG.BFF_TIP_RECHECK_ATTEMPTS = savedAttempts;
+    CONFIG.BFF_TIP_RECHECK_DELAY_MS = savedDelay;
+  });
+
   it('passes when the engine is caught up', async () => {
     vi.stubGlobal('fetch', status({ ready: true, tip_lag: 0, state_height: 8999734 }));
     CONFIG.BFF_API_VERSION = 'v2';
@@ -272,6 +286,47 @@ describe('engine tip gate', () => {
     CONFIG.BFF_API_VERSION = 'v1';
 
     await expect(checkEngineTip()).resolves.toMatchObject({ fresh: true });
+  });
+
+  it('passes when a recheck finds the engine caught up', async () => {
+    const lags = [2, 1, 0];
+    const fetchStub = vi.fn(async (url: string) => {
+      if (url.includes('/quotes/v2/status')) {
+        return ok({ ready: true, tip_lag: lags.shift() ?? 0 });
+      }
+      return route()(url);
+    });
+    vi.stubGlobal('fetch', fetchStub);
+    CONFIG.BFF_API_VERSION = 'v2';
+
+    const res = await checkEngineTip();
+    expect(res.fresh).toBe(true);
+    expect(res.reason).toMatch(/tip_lag=0/);
+    expect(fetchStub.mock.calls.filter(([u]) => String(u).includes('/quotes/v2/status'))).toHaveLength(3);
+  });
+
+  it('still holds once the rechecks are exhausted', async () => {
+    const fetchStub = status({ ready: true, tip_lag: 3 });
+    vi.stubGlobal('fetch', fetchStub);
+    CONFIG.BFF_API_VERSION = 'v2';
+    CONFIG.BFF_TIP_RECHECK_ATTEMPTS = 2;
+
+    const res = await checkEngineTip();
+    expect(res.fresh).toBe(false);
+    expect(res.reason).toMatch(/tip_lag=3/);
+    // First probe plus the two configured rechecks, then it gives up.
+    expect(fetchStub.mock.calls).toHaveLength(3);
+  });
+
+  it('does not recheck when attempts are set to 0', async () => {
+    const fetchStub = status({ ready: true, tip_lag: 3 });
+    vi.stubGlobal('fetch', fetchStub);
+    CONFIG.BFF_API_VERSION = 'v2';
+    CONFIG.BFF_TIP_RECHECK_ATTEMPTS = 0;
+
+    const res = await checkEngineTip();
+    expect(res.fresh).toBe(false);
+    expect(fetchStub.mock.calls).toHaveLength(1);
   });
 });
 

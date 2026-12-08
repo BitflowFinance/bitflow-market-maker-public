@@ -213,10 +213,13 @@ export const probeBff = async (timeoutMs = 10_000): Promise<string | null> => {
   }
 };
 
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
 // v2 serves quotes from in-memory AMM state at the applied tip, so there is no
 // stale-DB fallback to lean on: freshness has to be asserted before we size an
 // add against these reserves. v1 has no equivalent gate.
-export const checkEngineTip = async (): Promise<TipCheck> => {
+const probeEngineTip = async (): Promise<TipCheck> => {
   if (apiVersion() !== 'v2') return { fresh: true, reason: 'v1 (no tip gate)' };
   const s = await fetchJson<EngineStatus>(`${base()}/quotes/v2/status`, CONFIG.BFF_API_KEY);
   if (s.ready === false) return { fresh: false, reason: 'engine not ready' };
@@ -230,6 +233,24 @@ export const checkEngineTip = async (): Promise<TipCheck> => {
     return { fresh: false, reason: `tip_lag=${s.tip_lag} > max=${max}` };
   }
   return { fresh: true, reason: `tip_lag=${s.tip_lag}` };
+};
+
+// One probe is a coin flip on a first tick: with BFF_MAX_TIP_LAG=0, a single
+// block the engine has not applied yet holds the tick even though the engine
+// usually catches up within seconds. Re-probe a bounded number of times
+// before reporting stale. The gate still only passes on a probe that reads
+// fresh, so this can delay a hold but can never trade on a stale view.
+export const checkEngineTip = async (): Promise<TipCheck> => {
+  let result = await probeEngineTip();
+  const attempts = CONFIG.BFF_TIP_RECHECK_ATTEMPTS;
+  for (let i = 0; !result.fresh && i < attempts; i++) {
+    logDebug(
+      `[bff] tip gate recheck attempt=\"${i + 1}/${attempts}\" last=\"${result.reason}\"`,
+    );
+    await sleep(CONFIG.BFF_TIP_RECHECK_DELAY_MS);
+    result = await probeEngineTip();
+  }
+  return result;
 };
 
 // v2 routes key off the pool contract id. The short aliases (dlmm_1) that older
