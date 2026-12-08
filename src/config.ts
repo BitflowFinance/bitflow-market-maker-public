@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import { config as dotenvConfig } from 'dotenv';
 
@@ -30,6 +31,28 @@ const resolveEnvFile = (): string => {
 
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
+
+// True when the operator explicitly picked an env file (--env/ENV_FILE or
+// --pool/POOL_PROFILE) rather than falling back to the default `.env`.
+export const ENV_FILE_EXPLICIT = Boolean(readArg('--env') || process.env.ENV_FILE || POOL_PROFILE);
+
+// When an explicitly selected env file does not exist, dotenv silently loads
+// nothing and the bot runs a whole tick on empty config: it logs "POOL_ID
+// unset; nothing to do", records a no_data tick and exits 0, so a typo'd
+// --pool name looks exactly like a healthy run that chose to do nothing.
+// Returns a description of the problem (plus the fix, when an example file
+// sits next to the missing one) or null when there is nothing to report. The
+// default `.env` fallback is exempt: the console creates env files itself and
+// importing this module must never fail just because no bot was set up yet.
+export const missingExplicitEnvFile = (): { file: string; hint?: string } | null => {
+  if (!ENV_FILE_EXPLICIT) return null;
+  if (fs.existsSync(ENV_FILE)) return null;
+  const example = `${ENV_FILE}.example`;
+  const hint = fs.existsSync(example)
+    ? `cp ${path.basename(example)} ${path.basename(ENV_FILE)}`
+    : undefined;
+  return { file: ENV_FILE, hint };
+};
 
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
