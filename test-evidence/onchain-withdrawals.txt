@@ -1,0 +1,97 @@
+# 9493 router contract calls, 2026-12-01T22:46:45.000Z .. 2026-12-08T09:08:16.000Z (read 2026-12-08T09:15:28.381Z)
+
+## Failures by function and result (u5009 = ERR_DEADLINE_PASSED)
+ 317  withdraw-liquidity-multi (err u5001)
+ 128  add-relative-liquidity-same-multi (err u5008)
+  95  add-liquidity-multi (err u5001)
+  62  add-relative-liquidity-same-multi (err u1024)
+  18  add-relative-liquidity-same-multi (err u5001)
+  16  withdraw-liquidity-same-multi (err u5001)
+  10  add-relative-liquidity-same-multi (err u5009)
+  10  withdraw-liquidity-same-multi (err u5009)
+   4  add-liquidity-multi (err u1020)
+   3  add-liquidity-multi (err u1021)
+   3  withdraw-liquidity-same-multi (err u1023)
+   2  add-liquidity-multi (err u5009)
+   1  withdraw-liquidity-multi (err u1022)
+   1  withdraw-liquidity-multi (err u1023)
+   1  withdraw-liquidity-multi (err u5009)
+u5009 count: 23
+
+## withdraw-liquidity-same-multi with 5+ bins
+mined (UTC)       sender      nonce bins status                   result      mined s before deadline  fee uSTX
+2026-12-02 09:52  SP1DHNEB08    448   61 success                  (ok ...)       111                  60000
+2026-12-03 04:56  SP1DHNEB08    450   61 success                  (ok ...)       111                  50000
+2026-12-03 05:46  SP1DHNEB08    452   61 success                  (ok ...)       113                  60000
+2026-12-03 07:58  SP1DHNEB08    455   81 success                  (ok ...)       111                  50000
+2026-12-03 09:39  SP1DHNEB08    457   77 abort_by_post_condition  (err u5001)    109                  60000
+2026-12-03 09:39  SP1DHNEB08    458   77 abort_by_post_condition  (err u5001)    118                  50000
+2026-12-03 09:40  SP1DHNEB08    459   77 abort_by_post_condition  (err u5001)    112                  50000
+2026-12-03 09:43  SP1DHNEB08    460   77 abort_by_post_condition  (err u5001)     49                  50000
+2026-12-03 09:44  SP1DHNEB08    461   77 abort_by_post_condition  (err u5001)     98                  50000
+2026-12-03 09:45  SP1DHNEB08    462   77 abort_by_post_condition  (err u5001)     99                  50000
+2026-12-03 09:47  SP1DHNEB08    463   77 abort_by_post_condition  (err u5001)     91                  60000
+2026-12-03 09:48  SP1DHNEB08    464   77 success                  (ok ...)        94                  50000
+2026-12-03 13:37  SP1DHNEB08    466   73 success                  (ok ...)       111                  60000
+2026-12-03 13:46  SP1DHNEB08    468   41 success                  (ok ...)       116                  50000
+2026-12-03 14:36  SP1DHNEB08    470   81 success                  (ok ...)       116                  60000
+2026-12-03 14:52  SP1DHNEB08    472   81 abort_by_post_condition  (err u5001)     98                  60000
+2026-12-03 14:53  SP1DHNEB08    473   81 success                  (ok ...)       104                  60000
+2026-12-03 15:20  SP1DHNEB08    475   81 success                  (ok ...)       115                  60000
+2026-12-03 18:02  SP1DHNEB08    478   81 abort_by_post_condition  (err u5001)    106                  50000
+2026-12-03 18:03  SP1DHNEB08    479   81 success                  (ok ...)        56                  50000
+2026-12-03 19:21  SP1DHNEB08    482   81 success                  (ok ...)       114                  50000
+2026-12-03 20:19  SP1DHNEB08    485   81 abort_by_post_condition  (err u5001)    107                  50000
+2026-12-03 20:20  SP1DHNEB08    486   81 success                  (ok ...)       110                  60000
+2026-12-03 22:30  SP1DHNEB08    488   81 success                  (ok ...)        91                  60000
+2026-12-04 01:36  SP1DHNEB08    490   81 abort_by_post_condition  (err u5001)    110                  50000
+2026-12-04 01:37  SP1DHNEB08    491   81 success                  (ok ...)       118                  50000
+2026-12-04 07:07  SP1DHNEB08    493   81 success                  (ok ...)        83                  50000
+2026-12-04 08:30  SP1DHNEB08    495   81 success                  (ok ...)       106                  50000
+2026-12-04 10:27  SP1DHNEB08    497   81 success                  (ok ...)       101                  50000
+2026-12-04 12:31  SP1DHNEB08    499   81 success                  (ok ...)       114                  50000
+2026-12-04 15:23  SP1DHNEB08    501   81 success                  (ok ...)        86                  50000
+2026-12-04 18:03  SP1DHNEB08    503   81 abort_by_post_condition  (err u5001)     21                  50000
+2026-12-04 18:05  SP1DHNEB08    504   81 abort_by_post_condition  (err u5001)     92                  50000
+2026-12-04 18:06  SP1DHNEB08    505   81 abort_by_post_condition  (err u5001)    109                  50000
+2026-12-04 18:07  SP1DHNEB08    506   81 success                  (ok ...)       108                  50000
+2026-12-04 20:17  SP1DHNEB08    508   81 success                  (ok ...)       104                  50000
+2026-12-04 23:05  SP1DHNEB08    510   81 success                  (ok ...)        78                  50000
+2026-12-05 22:39  SP1DHNEB08    518   31 abort_by_post_condition  (err u5009)   -114                  60000
+2026-12-05 23:06  SP1DHNEB08    519   31 abort_by_post_condition  (err u5009)   -170                  60000
+2026-12-05 23:08  SP1DHNEB08    520   31 success                  (ok ...)       115                  50000
+2026-12-06 00:06  SP1DHNEB08    523   41 abort_by_post_condition  (err u5009)     -4                  50000
+2026-12-06 00:07  SP1DHNEB08    524   41 success                  (ok ...)       107                  50000
+2026-12-06 03:10  SP1DHNEB08    526   65 success                  (ok ...)       107                  50000
+2026-12-06 10:22  SP1DHNEB08    528   61 abort_by_post_condition  (err u5001)   -106                  60000
+2026-12-06 10:36  SP1DHNEB08    529   61 abort_by_post_condition  (err u5009)   -644                  60000
+2026-12-06 10:41  SP1DHNEB08    530   61 abort_by_post_condition  (err u5009)   -120                  60000
+2026-12-06 10:52  SP1DHNEB08    531   61 abort_by_post_condition  (err u5009)   -524                  60000
+2026-12-07 02:02  SP34M9ZMA1    901   21 success                  (ok ...)       288                  19445
+2026-12-07 07:58  SP34M9ZMA1    903   19 success                  (ok ...)       274                  21556
+2026-12-07 10:18  SP15VM42Q8   1336    6 success                  (ok ...)       273                  76948
+2026-12-07 11:17  SP34M9ZMA1    905   13 success                  (ok ...)       287                  5935
+total 51, failed 21, failed after the deadline 7
+
+## Failed ones: dlmm-core per-bin check at the parent block, bins within 4 of the active bin
+0x9b5b63784e nonce 457, active bin -188 at parent block 9641499: bin -188: pays y 7600 < min-y 124407 (u1023)
+0xa928f25d4a nonce 458, active bin -195 at parent block 9641502: bin -195: pays y 231207 < min-y 243916 (u1023); bin -194: pays y 0 < min-y 262275 (u1023); bin -193: pays y 0 < min-y 282017 (u1023); bin -192: pays y 0 < min-y 303243 (u1023); bin -191: pays y 0 < min-y 326068 (u1023)
+0xebb2d89d6d nonce 459, active bin -195 at parent block 9641506: bin -195: pays y 161712 < min-y 170965 (u1023)
+0xc385e00bc2 nonce 460, active bin -198 at parent block 9641513: bin -202: pays x 0 < min-x 272 (u1022); bin -201: pays x 0 < min-x 292 (u1022); bin -200: pays x 0 < min-x 313 (u1022); bin -199: pays x 0 < min-x 337 (u1022); bin -198: pays x 182 < min-x 362 (u1022)
+0x5810e6d5de nonce 461, active bin -189 at parent block 9641517: bin -193: pays x 0 < min-x 517 (u1022); bin -192: pays x 0 < min-x 556 (u1022); bin -191: pays x 0 < min-x 597 (u1022); bin -190: pays x 0 < min-x 642 (u1022); bin -189: pays x 566 < min-x 689 (u1022)
+0xfd6a9fb4ec nonce 462, active bin -200 at parent block 9641520: no failing bin among 9 near-active positions (state may have moved inside the block)
+0x29d99d1369 nonce 463, active bin -201 at parent block 9641529: bin -200: pays y 0 < min-y 171402 (u1023); bin -199: pays y 0 < min-y 184302 (u1023); bin -198: pays y 0 < min-y 38149 (u1023)
+0xee138e3112 nonce 472, active bin -236 at parent block 9643051: bin -237: pays x 0 < min-x 551839 (u1022); bin -236: pays x 233597 < min-x 623763 (u1022)
+0xec4deacd27 nonce 478, active bin -231 at parent block 9643849: bin -231: pays x 319223 < min-x 435687 (u1022)
+0x3b7be18d46 nonce 485, active bin -225 at parent block 9644424: no failing bin among 9 near-active positions (state may have moved inside the block)
+0x02b43fa742 nonce 490, active bin -234 at parent block 9645749: bin -235: pays x 0 < min-x 303755 (u1022); bin -234: pays x 389884 < min-x 405631 (u1022)
+0x14d9f7e99a nonce 503, active bin -298 at parent block 9649754: bin -298: pays y 445367 < min-y 14868096 (u1023); bin -297: pays y 0 < min-y 15987200 (u1023); bin -296: pays y 0 < min-y 17190546 (u1023); bin -295: pays y 0 < min-y 18484458 (u1023); bin -294: pays y 0 < min-y 19875759 (u1023)
+0xf8347c7e85 nonce 504, active bin -290 at parent block 9649760: bin -290: pays y 338080 < min-y 26703852 (u1023); bin -289: pays y 0 < min-y 27343359 (u1023)
+0xbc78223866 nonce 505, active bin -289 at parent block 9649763: bin -290: pays x 0 < min-x 53363 (u1022)
+0xf46cfd1546 nonce 518, active bin -425 at parent block 9655591: no failing bin among 0 near-active positions (state may have moved inside the block)
+0x9fe741c2db nonce 519, active bin -441 at parent block 9655676: no failing bin among 0 near-active positions (state may have moved inside the block)
+0xade56c5a59 nonce 523, active bin -430 at parent block 9655864: no failing bin among 9 near-active positions (state may have moved inside the block)
+0x1f79f6fa20 nonce 528, active bin -391 at parent block 9658591: no failing bin among 9 near-active positions (state may have moved inside the block)
+0xd7878a068d nonce 529, active bin -391 at parent block 9658649: no failing bin among 9 near-active positions (state may have moved inside the block)
+0xbdafbea8cc nonce 530, active bin -391 at parent block 9658670: no failing bin among 9 near-active positions (state may have moved inside the block)
+0xbb2bfdbd09 nonce 531, active bin -391 at parent block 9658729: no failing bin among 9 near-active positions (state may have moved inside the block)
