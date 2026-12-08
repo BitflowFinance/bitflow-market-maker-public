@@ -59,6 +59,13 @@ export interface AppConfig {
   // Max blocks the v2 engine's state may trail the chain tip before we hold the
   // tick. 0 = only trade on a fully caught-up view (Bitflow's own guidance).
   BFF_MAX_TIP_LAG: number;
+  // A stale tip reading is usually the engine applying the next block, which
+  // clears in seconds. Before holding, the tip gate re-probes this many extra
+  // times, waiting BFF_TIP_RECHECK_DELAY_MS between probes. The gate still
+  // only passes on a probe that reads fresh, so the extra probes can delay a
+  // hold but can never let a tick trade on a stale view.
+  BFF_TIP_RECHECK_ATTEMPTS: number;
+  BFF_TIP_RECHECK_DELAY_MS: number;
 
   STACKS_NODE_URL: string;
   STACKS_NODE_KEY: string;
@@ -180,6 +187,8 @@ export const CONFIG: AppConfig = {
   BFF_API_KEY: process.env.BFF_API_KEY || '',
   BFF_API_VERSION: process.env.BFF_API_VERSION === 'v1' ? 'v1' : 'v2',
   BFF_MAX_TIP_LAG: Math.max(0, Number(process.env.BFF_MAX_TIP_LAG || 0)),
+  BFF_TIP_RECHECK_ATTEMPTS: Math.max(0, Number(process.env.BFF_TIP_RECHECK_ATTEMPTS || 3)),
+  BFF_TIP_RECHECK_DELAY_MS: Math.max(0, Number(process.env.BFF_TIP_RECHECK_DELAY_MS || 5000)),
 
   STACKS_NODE_URL: process.env.STACKS_NODE_URL || '',
   STACKS_NODE_KEY: process.env.STACKS_NODE_KEY || '',
