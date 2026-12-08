@@ -2,7 +2,7 @@
 // Not part of `npm test`: it calls the public Hiro API (no keys, no signing, no
 // broadcast). Output: test-evidence/onchain-withdrawals.txt.
 //
-//   node test-evidence/onchain-withdrawals.mjs [pages=40]   (50 router txs per page)
+//   node test-evidence/onchain-withdrawals.mjs [pages=40]   (50 router txs per page; the output here used 190)
 //
 // 1. Pages the router's most recent txs and counts every failure by function and code.
 // 2. Lists `withdraw-liquidity-same-multi` calls of 5+ bins (the kit's withdrawal
@@ -14,7 +14,7 @@
 //    to the positions within 4 bins of the active bin.
 import { cvToHex, hexToCV, cvToJSON, uintCV } from '@stacks/transactions';
 
-const API = process.env.HIRO_API || 'https://api.hiro.so';
+const API = process.env.HIRO_API || 'https://api.mainnet.hiro.so';
 const ROUTER = 'SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-liquidity-router-v-1-2';
 const CENTER_BIN = 500; // dlmm-core CENTER_BIN_ID = NUM_OF_BINS / 2
 const pages = Number(process.argv[2] || 40);
@@ -77,9 +77,9 @@ const multi = all
   .sort((a, b) => a.t.block_time - b.t.block_time);
 
 console.log('\n## withdraw-liquidity-same-multi with 5+ bins');
-console.log('sender      nonce bins status                   result      mined s before deadline  fee uSTX');
+console.log('mined (UTC)       sender      nonce bins status                   result      mined s before deadline  fee uSTX');
 for (const { t, positions, slack } of multi) {
-  console.log(`${t.sender_address.slice(0, 10)}  ${String(t.nonce).padStart(5)} ${String(positions.length).padStart(4)} ` +
+  console.log(`${t.block_time_iso.slice(0, 16).replace('T', ' ')}  ${t.sender_address.slice(0, 10)}  ${String(t.nonce).padStart(5)} ${String(positions.length).padStart(4)} ` +
     `${t.tx_status.padEnd(24)} ${t.tx_result.repr.startsWith('(ok') ? '(ok ...)   ' : t.tx_result.repr.padEnd(11)} ` +
     `${String(slack).padStart(6)}                  ${t.fee_rate}`);
 }

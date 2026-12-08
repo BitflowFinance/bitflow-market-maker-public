@@ -42,27 +42,31 @@ fix should flip them on purpose.
 
 ## Does it recur on a larger withdrawal after the fix?
 
-**Yes, large withdrawals still fail after #14, but not on the deadline.** #14 stamps 1-bin and 31-bin
-withdrawals identically, and on mainnet the failures are a price-bound failure that the router reports
-as `(err u5001)`.
+**Yes. Large withdrawals still fail after #14, for two reasons, and mainnet now shows both.** #14 stamps
+1-bin and 31-bin withdrawals identically (every test checks it), so neither is a stamping bug.
 
-Mainnet, read-only (`onchain-withdrawals.txt`: the last 1,998 calls to `dlmm-liquidity-router-v-1-2`,
-12-02 15:53Z to 12-03 18:53Z):
+Mainnet, read-only (`onchain-withdrawals.txt`: the last 9,493 calls to `dlmm-liquidity-router-v-1-2`,
+12-01 22:46Z to 12-08 09:08Z; 23 failed with `u5009` across all functions). 47 `withdraw-liquidity-same-multi`
+calls had 31 to 81 bins, all from one sender whose calls have the kit's shape (deny mode, deadline about
+sign time + 120 s, 0.05/0.06 STX fees). 21 of the 47 failed:
 
-- No call failed with `u5009` (`ERR_DEADLINE_PASSED`), on any router function.
-- 19 `withdraw-liquidity-same-multi` calls had 41 to 81 bins, all from one sender whose calls have the kit's
-  shape (deny mode, deadline about sign time + 120 s, 0.05/0.06 STX fees). 9 failed with `(err u5001)`.
-  Each was mined 49 to 118 s **before** its deadline, at the base fee, so no fee bump was involved.
-- dlmm-core replayed at each failure's parent block: 8 of 9 hold a bin at or next to the active bin
+- **Stale per-bin bounds (14, 12-03 to 12-04):** `(err u5001)`, mined 21 to 118 s **before** the deadline
+  at the base fee. dlmm-core replayed at each parent block: 12 of 14 hold a bin at or next to the active bin
   that pays less than the min-x/min-y the kit computed at prepare time from the BFF ladder (for example
-  nonce 457, bin -188: pays y 7,600 against min-y 124,407; nonce 460: bins -202..-198 hold no X but
-  ask for min-x > 0). The 9th (nonce 462) shows no failing bin at parent-block state; an earlier tx in the
-  same block likely moved it.
-- One 1-bin withdrawal from another sender failed with `(err u1023)`, core's own min-y error.
+  nonce 457, bin -188: pays y 7,600 against min-y 124,407; nonce 460: bins -202..-198 hold no X but ask for
+  min-x > 0). In the other two an earlier tx in the same block likely moved the bin.
+- **Deadline (7, 12-05 22:39Z to 12-06 10:52Z):** mined 4 to 644 s **after** the deadline (6 `(err u5009)`,
+  one `(err u5001)`), 31 to 61 bins. Each carries the fee this sender's successful calls pay unbumped
+  (0.05/0.06 STX; a first bump at the default 1.5x would be 0.075 STX or more), so the original signature
+  was mined after its 120 s window and no bump took its place. The replay finds no failing bin within 4 of
+  the active bin, so the deadline alone failed them. Five were late by 170 s or less, which a 300 s TTL
+  would have covered. After the last four in a row, the sender made no large withdrawal for the rest of
+  the window.
+- The only other large withdrawals in the window (6 to 21 bins, other senders, TTL about 300 s): 4 of 4 succeeded.
 
-Why size matters: dlmm-core checks `floor(amount * balance / bin-shares) >= min` per bin, so one bin
-that the price crossed since prepare fails the whole call. A 31- or 81-bin withdrawal spans the active
-bin and its neighbours, where the price moves; a 1-bin withdrawal of a far bin does not. The router
+Why size matters for the bounds: dlmm-core checks `floor(amount * balance / bin-shares) >= min` per bin, so
+one bin that the price crossed since prepare fails the whole call. A 31- or 81-bin withdrawal spans the
+active bin and its neighbours, where the price moves; a 1-bin withdrawal of a far bin does not. The router
 folds core over the positions; the step after a failing bin unwraps the error as `ERR_NO_RESULT_DATA`,
 so the operator sees `(err u5001)` instead of `u1022`/`u1023` (only a failure in the last position
 shows core's code). That fold also runs before the deadline assert, so a withdrawal that fails a bin
@@ -71,8 +75,8 @@ reports `u5001` even if its deadline has also passed.
 The tests reproduce both sides: after a 3-bin price move, the 1-bin withdrawal aborts with
 `(err u1022)` and the 31-bin one with `(err u5001)`, each mined 100 s before a correctly stamped deadline.
 
-A second, latent path is the fee. `estimateFee` is flat per call and the cap is flat, so a large
-withdrawal pays the lowest fee per byte (sizes measured with the real `@stacks/transactions`):
+Why size matters for the deadline: `estimateFee` is flat per call and the cap is flat, so a large
+withdrawal pays the lowest fee per byte (sizes measured with the real `@stacks/transactions`) and waits longest:
 
 | Call | Wire size | Fee per byte at 0.05 STX (original) | at 0.15 STX (cap, bump 3) |
 |---|---|---|---|
@@ -83,13 +87,14 @@ withdrawal pays the lowest fee per byte (sizes measured with the real `@stacks/t
 
 Each extra bin adds 331 B. Because the default `TX_DEADLINE_SECONDS` (120) equals
 `TX_CONFIRMATION_TIMEOUT_MS` (120 s), a large withdrawal left pending past its window is already
-`u5009` when mined. In a market clearing at 50 uSTX/B (an assumption) the 31-bin call uses all 3 bumps
-and is mined as `u5009` at the capped fee; TTL 600 fixes that run. Mainnet blocks currently include
-these calls within 2 minutes, so this path was not observed in the window above.
+`u5009` when mined, which is what the seven late withdrawals above show. In a market clearing at
+50 uSTX/B (an assumption) the 31-bin call uses all 3 bumps and is mined as `u5009` at the capped fee;
+TTL 600 fixes that run.
 
 ## What the fix still misses
 
-1. **No slack between TTL and the confirmation window.** Default the TTL to window + poll + margin (180 to
+1. **No slack between TTL and the confirmation window.** Observed on mainnet: seven 31- to 61-bin withdrawals
+   mined 4 to 644 s after a 120 s deadline (above). Default the TTL to window + poll + margin (180 to
    300 s), or warn when `TX_DEADLINE_SECONDS * 1000 <= TX_CONFIRMATION_TIMEOUT_MS`.
 2. **The deadline uses the local wall clock only.** If the local clock is behind chain time by more than
    the TTL, every signature is already expired when it is signed. Stamp from chain-tip time + TTL, or at
@@ -107,7 +112,7 @@ these calls within 2 minutes, so this path was not observed in the window above.
 6. **`prepareWithdrawLiquidity` does not cap positions at the router's `(list 326)`.** This is not
    simulated here.
 7. **Fees are not sized to the call.** A flat fee and a flat cap leave large withdrawals cheapest per byte
-   (table above). Scale the fee and the cap by wire size or bin count, or split large withdrawals.
+   (table above), and those are the ones mined late. Scale the fee and the cap by wire size or bin count, or split large withdrawals.
 8. **`pollOutcome` returns `timeout` without a lookup after its last sleep.** A confirmation in the final
    poll interval is missed, so the kit signs a needless bump. The node rejects it (BadNonce) and the
    re-check then finds the original (the `indexed late` tests cover that recovery). One last lookup
