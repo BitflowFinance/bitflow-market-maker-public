@@ -1,0 +1,190 @@
+npm notice run bitflow-market-maker-public@0.1.0 npx
+npm notice run 'vitest' run test/feeBumpDeadline.test.ts
+
+ RUN  v4.1.12 /tmp/mm-old
+
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795090271000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000005 fee=0.1"}
+{"level":30,"time":1795090393000,"pid":3868778,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.15"}
+stdout | test/feeBumpDeadline.test.ts
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ❯ test/feeBumpDeadline.test.ts (13 tests | 8 failed) 164ms
+     × 4 signs (submit + 3 bumps), each deadline = its own sign time + TTL 39ms
+     × each swap sign has a future deadline 10ms
+     × withdraw 1: every sign re-stamps a future deadline 10ms
+     × withdraw 10: every sign re-stamps a future deadline 7ms
+     × withdraw 500000: every sign re-stamps a future deadline 9ms
+     × stamps from wall time, so skew larger than the TTL leaves no valid window 10ms
+     × skew exactly equal to the TTL is the boundary: zero margin on the last bump 14ms
+     × starting near the cap allows one bump and then stops at timeout_max_fee 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > add-liquidity: deadline is fresh on the original and on every fee bump > 4 signs (submit + 3 bumps), each deadline = its own sign time + TTL
+AssertionError: expected 1795089720n to be 1795089842n // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842n
++ 1795089720n
+
+ ❯ test/feeBumpDeadline.test.ts:138:53
+    136|       const a = slot(call, s.args);
+    137|       expect(a?.type).toBe('some');
+    138|       expect((a!.value as { value: bigint }).value).toBe(BigInt(expect…
+       |                                                     ^
+    139|       expect(expectedDeadline(s.atMs)).toBeGreaterThan(Math.floor(s.at…
+    140|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > swap: deadline survives every fee bump > each swap sign has a future deadline
+AssertionError: expected 10 to be 'some' // Object.is equality
+
+- Expected:
+"some"
+
++ Received:
+10
+
+ ❯ test/feeBumpDeadline.test.ts:158:23
+    156|     for (const s of signs) {
+    157|       const a = slot(call, s.args);
+    158|       expect(a?.type).toBe('some');
+       |                       ^
+    159|       expect((a!.value as { value: bigint }).value).toBe(BigInt(expect…
+    160|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > withdrawals: small and large behave identically > withdraw 1: every sign re-stamps a future deadline
+ FAIL  test/feeBumpDeadline.test.ts > withdrawals: small and large behave identically > withdraw 10: every sign re-stamps a future deadline
+ FAIL  test/feeBumpDeadline.test.ts > withdrawals: small and large behave identically > withdraw 500000: every sign re-stamps a future deadline
+AssertionError: expected 1795089720n to be 1795089842n // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842n
++ 1795089720n
+
+ ❯ test/feeBumpDeadline.test.ts:182:55
+    180|         const a = slot(call, s.args);
+    181|         expect(a?.type).toBe('some');
+    182|         expect((a!.value as { value: bigint }).value).toBe(BigInt(expe…
+       |                                                       ^
+    183|       }
+    184|       const strip = (args: unknown[]) => args.filter((_, i) => i !== d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > clock skew: wall time vs chain time > stamps from wall time, so skew larger than the TTL leaves no valid window
+AssertionError: expected 1795089720 to be 1795089842 // Object.is equality
+
+- Expected
++ Received
+
+- 1795089842
++ 1795089720
+
+ ❯ test/feeBumpDeadline.test.ts:251:23
+    249|       const stamped = Number((slot(call, s.args)!.value as { value: bi…
+    250|       // The fix always stamps sign-time + TTL, regardless of the chai…
+    251|       expect(stamped).toBe(expectedDeadline(s.atMs));
+       |                       ^
+    252|
+    253|       // What the router sees: the same deadline compared against chai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > clock skew: wall time vs chain time > skew exactly equal to the TTL is the boundary: zero margin on the last bump
+AssertionError: expected -180 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ -180
+
+ ❯ test/feeBumpDeadline.test.ts:270:29
+    268|       const stamped = Number((slot(call, s.args)!.value as { value: bi…
+    269|       const marginOnChain = stamped - (Math.floor(s.atMs / 1000) + CHA…
+    270|       expect(marginOnChain).toBe(0); // accepted only if the router us…
+       |                             ^
+    271|     }
+    272|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/feeBumpDeadline.test.ts > fee headroom on a large withdrawal > starting near the cap allows one bump and then stops at timeout_max_fee
+AssertionError: expected 1795090391 to be 1795090513 // Object.is equality
+
+- Expected
++ Received
+
+- 1795090513
++ 1795090391
+
+ ❯ test/feeBumpDeadline.test.ts:294:103
+    292|     expect(signs).toHaveLength(2); // original + a single bump, then t…
+    293|     for (const s of signs) {
+    294|       expect(Number((slot(withdrawCall(BigInt(500_000)), s.args)!.valu…
+       |                                                                                                       ^
+    295|         expectedDeadline(s.atMs),
+    296|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 5 passed (13)
+   Start at  10:54:39
+   Duration  1.07s (transform 360ms, setup 0ms, import 628ms, tests 164ms, environment 0ms)
+
