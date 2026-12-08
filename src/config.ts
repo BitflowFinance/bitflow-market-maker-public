@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import { config as dotenvConfig } from 'dotenv';
 
@@ -31,11 +32,31 @@ const resolveEnvFile = (): string => {
 const ENV_FILE = resolveEnvFile();
 dotenvConfig({ path: ENV_FILE });
 
+// A fresh clone has no profile env file (only `.env.<profile>.example`). Without this
+// flag the only symptom is a tick that ends `no_data` with POOL_ID unset, which reads
+// like a successful run — the opposite of the 30-minute quickstart's promise.
+export const ENV_FILE_EXISTS: boolean = fs.existsSync(ENV_FILE);
+
+// The remedy a first-time user needs, in one line, naming the real file and command.
+export const missingEnvFileMessage = (envFile: string, profile: string): string => {
+  const name = profile ? `.env.${profile}` : '.env';
+  const example = `${name}.example`;
+  return (
+    `missing env file "${envFile}"; ` +
+    (fs.existsSync(path.join(process.cwd(), example))
+      ? `create it first: cp ${example} ${name} (the example already carries POOL_ID)`
+      : `set the env file with --env <path> or --pool <profile>`) +
+    ', or run `npm run ui` and create a bot there'
+  );
+};
+
+
 export type ExecutionMode = 'dry_run' | 'live';
 export type PostConditionModeName = 'allow' | 'deny';
 
 export interface AppConfig {
   ENVIRONMENT_TYPE: string;
+  ENV_FILE_EXISTS: boolean;
   EXECUTION_MODE: ExecutionMode;
   TICK_INTERVAL_MS: number;
 
@@ -171,6 +192,7 @@ export const CONFIG: AppConfig = {
 
   POOL_PROFILE,
   ENV_FILE,
+  ENV_FILE_EXISTS,
   POOL_ID: process.env.POOL_ID || '',
   POOL_STRATEGY: process.env.POOL_STRATEGY || 'curve',
   SIGNER_ADDRESS: process.env.SIGNER_ADDRESS || '',
