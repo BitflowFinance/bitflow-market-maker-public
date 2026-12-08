@@ -83,6 +83,15 @@ export const getNetwork = (): StacksMainnet | StacksTestnet => {
     : new StacksTestnet({ url, fetchFn });
 };
 
+// The fetchFn from getNetwork aborts after STACKS_CALL_TIMEOUT_MS, and undici
+// reports that as a bare "This operation was aborted": no timeout, no knob, no
+// host. On a slow network (VPN/proxy) that abort is the first error a new user
+// hits -- frozen into the tick's guardrail reason -- so name what happened.
+const isAbortError = (err: unknown): boolean => {
+  const e = err as { name?: string; code?: string | number } | null;
+  return e?.name === 'AbortError' || e?.code === 20 || e?.code === 'ABORT_ERR';
+};
+
 export const callReadOnly = async (
   contract: string,
   functionName: string,
@@ -98,11 +107,21 @@ export const callReadOnly = async (
   });
 
   return retry(async () => {
-    const res = await network.fetchFn(url, {
-      method: 'POST',
-      body,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    let res: Response;
+    try {
+      res = await network.fetchFn(url, {
+        method: 'POST',
+        body,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    } catch (err) {
+      if (isAbortError(err)) {
+        throw new Error(
+          `read-only ${name}.${functionName} timed out after ${CONFIG.STACKS_CALL_TIMEOUT_MS}ms (STACKS_CALL_TIMEOUT_MS); raise it if your network is slow`,
+        );
+      }
+      throw err;
+    }
     if (!res.ok) {
       const msg = await res.text().catch(() => '');
       throw new Error(`read-only ${name}.${functionName} failed (${res.status}): ${msg}`);
