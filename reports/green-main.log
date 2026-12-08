@@ -1,0 +1,59 @@
+npm notice run bitflow-market-maker-public@0.1.0 npx
+npm notice run 'vitest' run test/feeBumpDeadline.test.ts
+
+ RUN  v4.1.12 /opt/data/profiles/idea/work/bitflow-mm
+
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.06"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795090271000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000005 fee=0.1"}
+{"level":30,"time":1795090393000,"pid":3868883,"hostname":"d5892d89f7b5","msg":"[wallet] test still pending; replace-by-fee attempt 1 new_fee=0.15"}
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  10:54:42
+   Duration  1.27s (transform 419ms, setup 0ms, import 707ms, tests 191ms, environment 0ms)
+
