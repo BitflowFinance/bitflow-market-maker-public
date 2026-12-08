@@ -1,0 +1,476 @@
+=== GREEN: test/feeBumpDeadline.test.ts on a447820 (fix 49d5276) ===
+a447820d9a484768650f65116fc4d59f0912b7a5
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/bitflow/repo[39m
+
+[90mstdout[2m | test/feeBumpDeadline.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089630000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4467,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ [32m✓[39m test/feeBumpDeadline.test.ts [2m([22m[2m55 tests[22m[2m)[22m[33m 386[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m55 passed[39m[22m[90m (55)[39m
+[2m   Start at [22m 02:52:56
+[2m   Duration [22m 1.64s[2m (transform 477ms, setup 0ms, import 1.01s, tests 386ms, environment 0ms)[22m
+
+=== FULL SUITE ===
+
+> bitflow-market-maker-public@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/bitflow/repo[39m
+
+[90mstdout[2m | test/feeBumpDeadline.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089900000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795090022000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795090144000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090327000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089630000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089630000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":40,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin replace-by-fee resubmit failed error=\"simulated broadcast failure: nonce already used\"; re-checking prior txs"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.14"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test add-liquidity still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap x-for-y still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test swap y-for-x still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 1-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+{"level":30,"time":1795089600000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4514,"hostname":"htch-runtime","msg":"[wallet] test withdraw 32-bin still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ [32m✓[39m test/feeBumpDeadline.test.ts [2m([22m[2m55 tests[22m[2m)[22m[33m 723[2mms[22m[39m
+ [32m✓[39m test/pools.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 544[2mms[22m[39m
+     [33m[2m✓[22m[39m lists the pools and lets a new bot start in a chosen one [33m 401[2mms[22m[39m
+[90mstdout[2m | test/bff.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ [32m✓[39m test/bff.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+ [32m✓[39m test/insights.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+[90mstdout[2m | test/curve.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ [32m✓[39m test/curve.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+[90mstdout[2m | test/txDeadline.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+{"level":30,"time":1795089600000,"pid":4577,"hostname":"htch-runtime","msg":"[wallet] test add broadcast tx=0x0000000000000000000000000000000000000000000000000000000000000001 fee=0.05"}
+{"level":30,"time":1795089722000,"pid":4577,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 1 new_fee=0.075"}
+{"level":30,"time":1795089844000,"pid":4577,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 2 new_fee=0.1125"}
+{"level":30,"time":1795090027000,"pid":4577,"hostname":"htch-runtime","msg":"[wallet] test add still pending; replace-by-fee attempt 3 new_fee=0.15"}
+ [32m✓[39m test/txDeadline.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+ [32m✓[39m test/console.test.ts [2m([22m[2m53 tests[22m[2m)[22m[33m 3449[2mms[22m[39m
+     [33m[2m✓[22m[39m imports a phrase account without storing the phrase, and refuses a wallet another bot uses [33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps app-created and imported phrase wallets apart [33m 604[2mms[22m[39m
+[90mstdout[2m | test/metrics.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+[90mstdout[2m | test/fetchErrors.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ [32m✓[39m test/fetchErrors.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+[90mstdout[2m | test/binShares.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+{"level":40,"time":1796525586701,"pid":4593,"hostname":"htch-runtime","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+{"level":40,"time":1796525586702,"pid":4593,"hostname":"htch-runtime","msg":"[metrics] baseline reset -- PnL re-baselines on the next valued tick"}
+ [32m✓[39m test/metrics.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+{"level":40,"time":1796525586730,"pid":4605,"hostname":"htch-runtime","msg":"[liquidity] ladder liquidity missing for 1 bin(s); read shares on-chain bins=\"664\""}
+{"level":40,"time":1796525586739,"pid":4605,"hostname":"htch-runtime","msg":"[liquidity] ladder liquidity missing for 2 bin(s); read shares on-chain bins=\"665,666\""}
+ [32m✓[39m test/binShares.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m test/curveShape.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+[90mstdout[2m | test/pid.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ [32m✓[39m test/pid.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+[90mstdout[2m | test/liquidity.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ [32m✓[39m test/liquidity.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+[90mstdout[2m | test/mm.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+[90mstdout[2m | test/coingeckoFeed.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ [32m✓[39m test/coingeckoFeed.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m test/mm.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+[90mstdout[2m | test/tokenMeta.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ [32m✓[39m test/tokenMeta.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+[90mstdout[2m | test/fee.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ [32m✓[39m test/fee.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstdout[2m | test/bitflow.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+[90mstdout[2m | test/swap.test.ts
+[22m[39m◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ [32m✓[39m test/swap.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m test/bitflow.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m285 passed[39m[22m[90m (285)[39m
+[2m   Start at [22m 02:52:59
+[2m   Duration [22m 10.45s[2m (transform 3.71s, setup 0ms, import 13.04s, tests 5.41s, environment 4ms)[22m
+
+=== TYPECHECK ===
+
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit: 0
+=== BUILD ===
+
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+
+build exit: 0

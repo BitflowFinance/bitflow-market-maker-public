@@ -1,0 +1,78 @@
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+| call | arg bytes | post-conditions | PC bytes | full tx bytes | fee (uSTX) | uSTX/byte |
+|---|---:|---:|---:|---:|---:|---:|
+| withdraw 1 bin(s) | 296 | 4 | 456 | 951 | 60000 | 63.1 |
+| withdraw 8 bin(s) | 1542 | 11 | 1506 | 3247 | 60000 | 18.5 |
+| withdraw 32 bin(s) | 5814 | 35 | 5106 | 11119 | 60000 | 5.4 |
+| withdraw 64 bin(s) | 11510 | 67 | 9906 | 21615 | 60000 | 2.8 |
+| add 1 position(s) | 333 | 3 | 296 | 832 | 60000 | 72.1 |
+| add 11 position(s) | 2273 | 13 | 1796 | 4272 | 60000 | 14.0 |
+| add 21 position(s) | 4213 | 23 | 3296 | 7712 | 60000 | 7.8 |
+| swap x-for-y | 184 | 2 | 178 | 558 | 60000 | 107.5 |
+| swap y-for-x | 184 | 2 | 178 | 558 | 60000 | 107.5 |
+
+[
+  {
+    "label": "withdraw 1 bin(s)",
+    "argBytes": 296,
+    "pcCount": 4,
+    "pcBytes": 456,
+    "txBytes": 951
+  },
+  {
+    "label": "withdraw 8 bin(s)",
+    "argBytes": 1542,
+    "pcCount": 11,
+    "pcBytes": 1506,
+    "txBytes": 3247
+  },
+  {
+    "label": "withdraw 32 bin(s)",
+    "argBytes": 5814,
+    "pcCount": 35,
+    "pcBytes": 5106,
+    "txBytes": 11119
+  },
+  {
+    "label": "withdraw 64 bin(s)",
+    "argBytes": 11510,
+    "pcCount": 67,
+    "pcBytes": 9906,
+    "txBytes": 21615
+  },
+  {
+    "label": "add 1 position(s)",
+    "argBytes": 333,
+    "pcCount": 3,
+    "pcBytes": 296,
+    "txBytes": 832
+  },
+  {
+    "label": "add 11 position(s)",
+    "argBytes": 2273,
+    "pcCount": 13,
+    "pcBytes": 1796,
+    "txBytes": 4272
+  },
+  {
+    "label": "add 21 position(s)",
+    "argBytes": 4213,
+    "pcCount": 23,
+    "pcBytes": 3296,
+    "txBytes": 7712
+  },
+  {
+    "label": "swap x-for-y",
+    "argBytes": 184,
+    "pcCount": 2,
+    "pcBytes": 178,
+    "txBytes": 558
+  },
+  {
+    "label": "swap y-for-x",
+    "argBytes": 184,
+    "pcCount": 2,
+    "pcBytes": 178,
+    "txBytes": 558
+  }
+]
