@@ -6,6 +6,8 @@
 npm run build      # Compile TypeScript to dist/
 npm run typecheck  # Type-check without emitting (fast feedback)
 npm test           # Run the vitest suite once
+cp .env.sbtc.example .env.sbtc   # Fresh clone: without it the tick exits "POOL_ID unset"
+cp .env.stx.example  .env.stx
 npm run tick -- --pool sbtc   # Single tick (dry-run friendly)
 npm run dev -- --pool sbtc    # Loop with auto-reload
 npm start -- --pool sbtc      # Compiled loop (prefer `node dist/index.js`)
