@@ -160,8 +160,9 @@ At startup the bot logs `BFF reachable` or `BFF unreachable` with the host and t
 
 ```bash
 npm install
-cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
-# Fill SIGNER_ADDRESS. For live, also SIGNER_KEY (must match).
+cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx (PowerShell: Copy-Item)
+# SIGNER_ADDRESS is optional for a dry-run tick (logs wallet=0, owned_bins=0).
+# Fill SIGNER_ADDRESS to inspect a real wallet's positions; for live, also set SIGNER_KEY (must match).
 # STACKS_NODE_URL and BFF_API_KEY are optional (see Prerequisites).
 # Token asset names + decimals are resolved from the BFF at startup.
 ```

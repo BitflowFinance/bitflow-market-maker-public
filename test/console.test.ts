@@ -768,11 +768,19 @@ describe('local console', () => {
     const { call, root, host } = boot();
     const wallet = createWallet();
     await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
-    expect(statSync(join(root, '.env.sbtc')).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') {
+      expect(statSync(join(root, '.env.sbtc')).mode & 0o777).toBe(0o600);
+    } else {
+      expect(readFileSync(join(root, '.env.sbtc'), 'utf8')).toContain(`SIGNER_KEY=${wallet.key}`);
+    }
 
     writeFileSync(join(root, '.env.stx'), `SIGNER_KEY=${wallet.key}\n`, { mode: 0o644 });
     new ConsoleStore(root, host, fakeBridge().client, Date.now());
-    expect(statSync(join(root, '.env.stx')).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') {
+      expect(statSync(join(root, '.env.stx')).mode & 0o777).toBe(0o600);
+    } else {
+      expect(readFileSync(join(root, '.env.stx'), 'utf8')).toContain(`SIGNER_KEY=${wallet.key}`);
+    }
   });
 
   it('shows the app phrase only to the page, and records the backup once the user proves they have it', async () => {
@@ -816,8 +824,11 @@ describe('local console', () => {
     const { call, root } = boot();
     await call('POST', '/api/bots', { profile: 'stx', wallet: 'create' });
     const file = join(root, '.mm-wallet');
-    expect(statSync(file).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') {
+      expect(statSync(file).mode & 0o777).toBe(0o600);
+    }
     const saved = readFileSync(file, 'utf8');
+    expect(saved).toContain('"phrase"');
     writeFileSync(file, 'not json');
     const res = await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'create' });
     expect(res.status).toBe(500);
