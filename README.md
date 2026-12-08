@@ -164,6 +164,7 @@ cp .env.sbtc.example .env.sbtc   # or .env.stx.example -> .env.stx
 # Fill SIGNER_ADDRESS. For live, also SIGNER_KEY (must match).
 # STACKS_NODE_URL and BFF_API_KEY are optional (see Prerequisites).
 # Token asset names + decimals are resolved from the BFF at startup.
+npm run doctor -- --pool sbtc   # preflight: env file, config, BFF + node reachability (~10s)
 ```
 
 Almost everything else has a mainnet-correct default in `src/config.ts`. The pair files only set what differs (pool, tokens, curve shape, CoinGecko id).
@@ -172,6 +173,7 @@ Almost everything else has a mainnet-correct default in `src/config.ts`. The pai
 
 ```bash
 npm run build
+npm run doctor -- --pool sbtc  # check env + connectivity before ticking
 npm run tick -- --pool sbtc    # single dry-run tick
 npm run dev -- --pool sbtc     # loop with auto-reload
 npm test
