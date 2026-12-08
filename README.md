@@ -214,22 +214,29 @@ For STX/USDCx, STX is both inventory and gas. The gas reserve stays undeployed s
 
 ## Metrics
 
-A read-only HTTP API binds to `127.0.0.1` by default (do not expose it). Each pair file uses its own port (sBTC `8081`, STX `8082`).
+After `npm run tick -- --pool sbtc` exits, inspect its saved tick in `data/metrics.sbtc.jsonl`. Use `--pool stx` to inspect `data/metrics.stx.jsonl`. These commands read the local history.
 
 ```bash
-curl localhost:8081/health
-curl localhost:8081/status
-curl localhost:8081/metrics
-curl localhost:8081/history?n=50
+npm run analyze -- --pool sbtc
+npm run watch   -- --pool sbtc
+npm run backtest -- --pool sbtc
 ```
 
-Ticks are also appended to `data/metrics.<profile>.jsonl`. Offline helpers:
+The read-only HTTP API runs while the bot is in loop mode. To try it after a one-shot tick, run `npm run build` and then `EXECUTION_MODE=dry_run node dist/index.js --pool sbtc` in one terminal. After the first tick finishes, run these commands in a second terminal.
 
 ```bash
-npm run watch   -- --pool sbtc
-npm run analyze -- --pool sbtc
-npm run curve   -- --pool sbtc
-npm run backtest
+curl http://127.0.0.1:8081/health
+curl http://127.0.0.1:8081/status
+curl http://127.0.0.1:8081/metrics
+curl 'http://127.0.0.1:8081/history?n=50'
+```
+
+The API binds to `127.0.0.1` by default (do not expose it). The STX example uses port `8082`. Stop the loop with Ctrl+C.
+
+For the current pool curve or a configured wallet's on-chain fees, use the following commands.
+
+```bash
+npm run curve -- --pool sbtc
 npm run fees
 ```
 
