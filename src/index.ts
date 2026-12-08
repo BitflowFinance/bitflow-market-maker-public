@@ -3,7 +3,7 @@ import { startMetricsServer } from './api';
 import { runCashOut } from './cashout';
 import { clearPidFile, writePidFile } from './pid';
 import { fetchTokens, probeBff, resolvePoolId } from './bitflow';
-import { CONFIG, hydrateTokenMetadata } from './config';
+import { CONFIG, hydrateTokenMetadata, missingExplicitEnvFile } from './config';
 import { broadcastLiquidity, prepareAddLiquidity, prepareWithdrawLiquidity } from './liquidity';
 import { logError, logInfo, logWarn } from './logger';
 import { initMetrics, recordTick } from './metrics';
@@ -195,6 +195,19 @@ const safeTick = async (): Promise<void> => {
 
 const main = async (): Promise<void> => {
   const once = process.argv.includes('--once');
+
+  // An explicitly selected env file that does not exist (--pool with a typo,
+  // or the cp step skipped on a fresh clone) used to sail through startup and
+  // end as a silent no_data tick with exit 0. Name the file and the fix, and
+  // stop before any network call instead.
+  const missingEnv = missingExplicitEnvFile();
+  if (missingEnv) {
+    logError(
+      `[index] env file not found: ${missingEnv.file}` +
+        (missingEnv.hint ? `; create it with: ${missingEnv.hint} (then fill in SIGNER_ADDRESS)` : ''),
+    );
+    process.exit(2);
+  }
 
   logInfo(
     `[index] starting environment="${CONFIG.ENVIRONMENT_TYPE}" mode="${CONFIG.EXECUTION_MODE}" pool="${CONFIG.POOL_ID || 'unset'}" strategy="${CONFIG.POOL_STRATEGY}" profile="${CONFIG.POOL_PROFILE || 'default'}" env_file="${CONFIG.ENV_FILE}" signer="${CONFIG.SIGNER_ADDRESS || 'unset'}"`,
