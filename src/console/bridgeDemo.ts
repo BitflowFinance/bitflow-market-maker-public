@@ -4,10 +4,11 @@
 import { randomBytes } from 'crypto';
 import { STACKS_DOMAIN, WITHDRAW_FEE_MICRO, ethAddressOf } from '../usdcx';
 import { BridgeClient, BridgeTransfer, EmilyRecord, reclaimKeyOf } from './bridge';
+import { SignerSet } from '../sbtcDeposit';
 
 // A throwaway key, so the deposit address is well-formed. The page warns not to
 // send to it: nobody runs signers for this key.
-const DEMO_SIGNERS = reclaimKeyOf('11'.repeat(32));
+const DEMO_SIGNERS: SignerSet = { keys: [`02${reclaimKeyOf('11'.repeat(32))}`], threshold: 1 };
 
 /** sBTC, USDCx and STX the demo wallet pretends to hold. */
 export const DEMO_HELD_SATS = 4_200_000;
@@ -41,7 +42,7 @@ export const demoBridge = (): DemoBridge => {
   const record = (status: string, extra: Partial<EmilyRecord> = {}): EmilyRecord => ({ status, message: '', btcTxid: null, stacksTxid: null, requestId: null, ...extra });
 
   return {
-    signersKey: () => Promise.resolve(DEMO_SIGNERS),
+    signerSet: () => Promise.resolve(DEMO_SIGNERS),
     utxos: (address) => Promise.resolve(utxos.get(address) || []),
     register: ({ txid, vout }) => {
       age(`dep:${txid}:${vout}`);

@@ -1,4 +1,6 @@
 import { SbtcApiClientMainnet } from 'sbtc';
+import { SBTC_DEPLOYER } from '../sbtc';
+import { SignerSet, checkSignerSet } from '../sbtcDeposit';
 import { BridgeClient, BridgeLimits, EmilyRecord } from './bridge';
 import { liveUsdcClient } from './usdcLive';
 
@@ -37,29 +39,44 @@ const recordOf = (raw: EmilyRaw): EmilyRecord => ({
   requestId: raw.requestId ?? null,
 });
 
-/** Official sBTC: signers' key from the chain, intake and status through Emily, Bitcoin reads through mempool.space. USDCx reads come from usdcLive.ts. */
+/** What `get-current-signer-data` decodes to, as far as it is used here. */
+interface SignerData {
+  value?: {
+    'current-signer-set'?: { value?: Array<{ value?: unknown }> };
+    'current-signature-threshold'?: { value?: unknown };
+  };
+}
+
+const signerSetOf = (raw: SignerData): SignerSet =>
+  checkSignerSet({
+    keys: (raw.value?.['current-signer-set']?.value || []).map((item) => String(item.value)),
+    threshold: Number(raw.value?.['current-signature-threshold']?.value),
+  });
+
+/** Official sBTC: the signer set from the chain, intake and status through Emily, Bitcoin reads through mempool.space. USDCx reads come from usdcLive.ts. */
 export const liveBridgeClient = (): BridgeClient => {
   const sbtc = new SbtcApiClientMainnet();
-  let signers: { at: number; key: string } | null = null;
+  let signers: { at: number; set: SignerSet } | null = null;
   let limits: { at: number; value: BridgeLimits } | null = null;
   const requestIds = new Map<string, number>();
 
   return {
-    signersKey: async () => {
-      if (signers && Date.now() - signers.at < SIGNERS_FRESH_MS) return signers.key;
-      signers = { at: Date.now(), key: await sbtc.fetchSignersPublicKey() };
-      return signers.key;
+    signerSet: async () => {
+      if (signers && Date.now() - signers.at < SIGNERS_FRESH_MS) return signers.set;
+      const raw = await sbtc.fetchCallReadOnly({ contractAddress: `${SBTC_DEPLOYER}.sbtc-registry`, functionName: 'get-current-signer-data' });
+      signers = { at: Date.now(), set: signerSetOf(raw as unknown as SignerData) };
+      return signers.set;
     },
     utxos: async (address) => {
       const list = (await request<Array<{ txid: string; vout: number; value: number; status?: { confirmed?: boolean } }>>(`${MEMPOOL}/address/${address}/utxo`)) || [];
       return list.map((utxo) => ({ txid: utxo.txid, vout: utxo.vout, value: utxo.value, confirmed: Boolean(utxo.status?.confirmed) }));
     },
-    register: async ({ txid, vout, depositScript, reclaimScript }) => {
+    register: async ({ txid, vout, depositScript, reclaimScript, v2 }) => {
       const transactionHex = await sbtc.fetchTxHex(txid);
       const raw = await request<EmilyRaw>(`${EMILY}/deposit`, {
         method: 'POST',
         headers: { accept: 'application/json', 'content-type': 'application/json' },
-        body: JSON.stringify({ bitcoinTxid: txid, bitcoinTxOutputIndex: vout, depositScript, reclaimScript, transactionHex }),
+        body: JSON.stringify({ bitcoinTxid: txid, bitcoinTxOutputIndex: vout, depositScript, reclaimScript, transactionHex, ...v2 }),
       });
       if (!raw?.status) throw new Error(raw?.message || 'Emily did not accept the deposit');
       return recordOf(raw);

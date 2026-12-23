@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
 import { dirname } from 'path';
 import { pubKeyfromPrivKey, publicKeyToString } from '@stacks/transactions';
-import { MAINNET, buildSbtcDepositAddress } from 'sbtc';
+import { SignerSet, depositAddressOf, depositScriptOf, recipientHexOf, reclaimScriptOf, signerSetId } from '../sbtcDeposit';
 import { STACKS_DOMAIN, WITHDRAW_FEE_MICRO, stacksRecipientOf } from '../usdcx';
 
 /** Signers' fee cap baked into the deposit script. They charge the actual sweep fee, never more than this. */
@@ -24,15 +24,15 @@ const PAYOUT_SLACK_MICRO = 3 * WITHDRAW_FEE_MICRO;
 /** A load-balanced RPC can answer from a node a few blocks behind, so each search re-reads the tail of the last one. */
 const PAYOUT_RESCAN_BLOCKS = 64;
 
-// Vsizes the dapp uses to size the signers' fee: a deposit is swept with a
-// taproot script-path input; a withdrawal adds an input and an output to their
-// transaction. Doubled because the signers batch, so the rate can rise first.
-const DEPOSIT_SWEEP_VBYTES = 150;
-const WITHDRAW_VBYTES = 113;
+// The signers only take up a deposit or withdrawal whose fee cap would pay for a
+// Bitcoin transaction serving it alone: about 825 vB with 11 of 15 signing. What
+// they charge is an equal share of the real, usually batched, transaction. The
+// cap is doubled because the rate can rise before they get to it.
+const SOLO_SWEEP_VBYTES = 825;
 const FEE_HEADROOM = 2;
-// At today's 1-3 sat/vB the formula gives a few hundred sats, which a fee spike
-// before the signers' next batch would outrun. The unused part of the cap is
-// returned, so a floor costs nothing.
+// At 1-3 sat/vB the formula gives a cap a fee spike before the signers' next
+// batch would outrun. The unused part of the cap is returned, so a floor costs
+// nothing.
 const WITHDRAW_FEE_FLOOR_SATS = 5_000;
 
 export interface EmilyRecord {
@@ -77,10 +77,10 @@ export interface UsdcClient {
 
 /** Network calls only, so the book can be tested without the chain. */
 export interface BridgeClient {
-  signersKey(): Promise<string>;
+  signerSet(): Promise<SignerSet>;
   utxos(address: string): Promise<Array<{ txid: string; vout: number; value: number; confirmed: boolean }>>;
   /** Hands Emily the deposit transaction. */
-  register(deposit: { txid: string; vout: number; depositScript: string; reclaimScript: string }): Promise<EmilyRecord>;
+  register(deposit: { txid: string; vout: number; depositScript: string; reclaimScript: string; v2?: { recipient: string; maxFee: number } }): Promise<EmilyRecord>;
   deposit(txid: string, vout: number): Promise<EmilyRecord | null>;
   withdrawal(sender: string, stacksTxid: string): Promise<EmilyRecord | null>;
   /** sat/vB the next block or two would take. */
@@ -90,7 +90,7 @@ export interface BridgeClient {
 }
 
 export const noBridge: BridgeClient = {
-  signersKey: () => Promise.reject(new Error('bridging is not connected')),
+  signerSet: () => Promise.reject(new Error('bridging is not connected')),
   utxos: () => Promise.resolve([]),
   register: () => Promise.reject(new Error('bridging is not connected')),
   deposit: () => Promise.resolve(null),
@@ -107,10 +107,15 @@ export const noBridge: BridgeClient = {
 };
 
 export interface DepositAddress {
+  /** Missing on v1 addresses, made before December 2026. Those are still watched, never shown again. */
+  version?: 'v2';
   address: string;
   depositScript: string;
   reclaimScript: string;
+  /** v2: which signer set it was made for (`signerSetId`). v1: the signers' aggregate key. */
   signersKey: string;
+  /** v2 scripts only hold a hash of the recipient and fee cap, so Emily needs both alongside. */
+  recipient?: string;
   reclaimKey: string;
   maxFeeSats: number;
   lockBlocks: number;
@@ -170,20 +175,19 @@ export const xOnlyKey = (raw: string): string => {
  */
 export const reclaimKeyOf = (signerKey: string): string => xOnlyKey(publicKeyToString(pubKeyfromPrivKey(signerKey.trim().replace(/^0x/, ''))));
 
-export const buildDeposit = (stacksAddress: string, signersKey: string, reclaimKey: string, now: Date): DepositAddress => {
-  const deposit = buildSbtcDepositAddress({
-    network: MAINNET,
-    stacksAddress,
-    signersPublicKey: signersKey,
-    reclaimPublicKey: reclaimKey,
-    maxSignerFee: DEPOSIT_MAX_FEE_SATS,
-    reclaimLockTime: RECLAIM_LOCK_BLOCKS,
-  });
+export const buildDeposit = (stacksAddress: string, signers: SignerSet, reclaimKey: string, now: Date): DepositAddress => {
+  // Emily turns down a testnet recipient, but only once the BTC has been sent.
+  if (!/^S[PM]/.test(stacksAddress)) throw new Error('sBTC deposits need a mainnet Stacks address');
+  const recipient = recipientHexOf(stacksAddress);
+  const depositScript = depositScriptOf(signers, recipient, DEPOSIT_MAX_FEE_SATS);
+  const reclaimScript = reclaimScriptOf(reclaimKey, RECLAIM_LOCK_BLOCKS);
   return {
-    address: deposit.address,
-    depositScript: deposit.depositScript,
-    reclaimScript: deposit.reclaimScript,
-    signersKey,
+    version: 'v2',
+    address: depositAddressOf(depositScript, reclaimScript),
+    depositScript,
+    reclaimScript,
+    signersKey: signerSetId(signers),
+    recipient,
     reclaimKey,
     maxFeeSats: DEPOSIT_MAX_FEE_SATS,
     lockBlocks: RECLAIM_LOCK_BLOCKS,
@@ -191,10 +195,11 @@ export const buildDeposit = (stacksAddress: string, signersKey: string, reclaimK
   };
 };
 
-export const depositFeeOf = (satPerVb: number): number => Math.min(DEPOSIT_MAX_FEE_SATS, Math.ceil(satPerVb * DEPOSIT_SWEEP_VBYTES * FEE_HEADROOM));
-/** What the signers' Bitcoin transaction is expected to cost this withdrawal, without headroom. */
-export const withdrawCostOf = (satPerVb: number): number => Math.ceil(satPerVb * WITHDRAW_VBYTES);
-export const withdrawFeeOf = (satPerVb: number): number => Math.max(WITHDRAW_FEE_FLOOR_SATS, Math.ceil(satPerVb * WITHDRAW_VBYTES * FEE_HEADROOM));
+/** The most a deposit costs at the current rate: a sweep with nothing else in it, up to the cap in the script. */
+export const depositFeeOf = (satPerVb: number): number => Math.min(DEPOSIT_MAX_FEE_SATS, Math.ceil(satPerVb * SOLO_SWEEP_VBYTES));
+/** The most this withdrawal costs at the current rate: the signers' Bitcoin transaction with nothing else in it. */
+export const withdrawCostOf = (satPerVb: number): number => Math.ceil(satPerVb * SOLO_SWEEP_VBYTES);
+export const withdrawFeeOf = (satPerVb: number): number => Math.max(WITHDRAW_FEE_FLOOR_SATS, Math.ceil(satPerVb * SOLO_SWEEP_VBYTES * FEE_HEADROOM));
 
 /** "0.0015" BTC to sats, or null when it is not a plain positive amount with at most 8 decimals. */
 export const btcToSats = (raw: string): number | null => {
@@ -238,15 +243,16 @@ export class BridgeBook {
     return this.data.transfers;
   }
 
-  /** The address to show: the newest one, unless the signers have rotated their key since. */
-  current(signersKey: string | null): DepositAddress | null {
-    const latest = this.data.addresses[this.data.addresses.length - 1] || null;
-    if (!latest || (signersKey && latest.signersKey !== signersKey)) return null;
-    return latest;
+  /** The address to show: the newest one, unless the signers have rotated since. */
+  current(signers: SignerSet): DepositAddress | null {
+    const latest = this.latestAddress();
+    return latest && latest.signersKey === signerSetId(signers) ? latest : null;
   }
 
+  /** Never a v1 address: some were built from a registry value that was not a key, and nobody can sweep those. */
   latestAddress(): DepositAddress | null {
-    return this.data.addresses[this.data.addresses.length - 1] || null;
+    const latest = this.data.addresses[this.data.addresses.length - 1];
+    return latest?.version === 'v2' ? latest : null;
   }
 
   /** Demo mode's made-up history. */
@@ -255,8 +261,14 @@ export class BridgeBook {
     this.save();
   }
 
+  /**
+   * Makes the address the current one. The signers can rotate back to an earlier
+   * set, which rebuilds an address already in the file: that entry moves to the
+   * end with a fresh date, so it is shown and watched again.
+   */
   addAddress(address: DepositAddress): void {
-    if (!this.data.addresses.some((item) => item.address === address.address)) this.data.addresses.push(address);
+    this.data.addresses = this.data.addresses.filter((item) => item.address !== address.address);
+    this.data.addresses.push(address);
     this.save();
   }
 
@@ -421,7 +433,8 @@ export class BridgeBook {
       if (!record && !transfer.registered) {
         const address = this.data.addresses.find((item) => item.address === transfer.depositAddress);
         if (!address) return;
-        record = await client.register({ txid, vout, depositScript: address.depositScript, reclaimScript: address.reclaimScript });
+        const v2 = address.version === 'v2' && address.recipient ? { recipient: address.recipient, maxFee: address.maxFeeSats } : undefined;
+        record = await client.register({ txid, vout, depositScript: address.depositScript, reclaimScript: address.reclaimScript, v2 });
       }
       if (!record) return;
       const status = statusOfEmily(record);
@@ -432,7 +445,9 @@ export class BridgeBook {
             ? 'Rejected by signers. BTC can be reclaimed after about a week; see docs/RECOVERY.md.'
             : record.status === 'accepted'
               ? 'Minting sBTC.'
-              : 'Waiting for the BTC to confirm.';
+              : this.data.addresses.find((item) => item.address === transfer.depositAddress)?.version === 'v2'
+                ? 'Waiting for the BTC to confirm.'
+                : 'Sent to an old-format address the signers may not sweep. If it does not arrive, see docs/RECOVERY.md.';
       if (status !== transfer.status || message !== transfer.message || !transfer.registered || record.stacksTxid !== transfer.stacksTxid) {
         this.update(transfer.id, { status, message, registered: true, stacksTxid: record.stacksTxid || transfer.stacksTxid }, now);
       }

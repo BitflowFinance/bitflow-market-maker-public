@@ -2,10 +2,11 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync 
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
-import { BridgeClient, EmilyRecord, EthDeposit, btcToSats, reclaimKeyOf, withdrawFeeOf, xOnlyKey } from '../src/console/bridge';
+import { BridgeClient, EmilyRecord, EthDeposit, btcToSats, depositFeeOf, reclaimKeyOf, withdrawCostOf, withdrawFeeOf, xOnlyKey } from '../src/console/bridge';
 import { depositOfLogs } from '../src/console/usdcLive';
 import { ethAddressOf, ethRecipientOf, stacksRecipientOf, usdcToMicro } from '../src/usdcx';
 import { btcRecipientOf } from '../src/sbtc';
+import { SignerSet, recipientHexOf } from '../src/sbtcDeposit';
 import { demoBridge } from '../src/console/bridgeDemo';
 import { bookOf, humanReason, parseLogLine, validateSettings } from '../src/console/model';
 import { decimalToMicro } from '../src/console/money';
@@ -55,13 +56,16 @@ class MemHost implements ConsoleHost {
   }
 }
 
+const signerSet = (): SignerSet => ({ keys: [1, 2, 3].map(() => `02${reclaimKeyOf(createWallet().key)}`), threshold: 2 });
+
 const fakeBridge = () => {
   const state = {
-    signers: reclaimKeyOf(createWallet().key),
+    signers: signerSet(),
     utxos: new Map<string, Array<{ txid: string; vout: number; value: number; confirmed: boolean }>>(),
     emily: new Map<string, EmilyRecord>(),
     withdrawals: new Map<string, EmilyRecord>(),
     registered: [] as string[],
+    registeredV2: [] as Array<{ recipient: string; maxFee: number } | undefined>,
     rate: 2,
     ethReceipts: new Map<string, EthDeposit>(),
     mints: [] as Array<{ address: string; amount: number; txid: string }>,
@@ -69,11 +73,12 @@ const fakeBridge = () => {
     ethHead: 21_000_000,
   };
   const client: BridgeClient = {
-    signersKey: () => Promise.resolve(state.signers),
+    signerSet: () => Promise.resolve(state.signers),
     utxos: (address) => Promise.resolve(state.utxos.get(address) || []),
     register: (deposit) => {
       const key = `${deposit.txid}:${deposit.vout}`;
       state.registered.push(key);
+      state.registeredV2.push(deposit.v2);
       const record: EmilyRecord = { status: 'pending', message: '', btcTxid: null, stacksTxid: null, requestId: null };
       state.emily.set(key, record);
       return Promise.resolve(record);
@@ -304,12 +309,13 @@ describe('local console', () => {
     expect((await call('POST', '/api/bots/preview-sbtc/bridge-deposit')).status).toBe(409);
     const wallet = createWallet();
     await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
+    const firstSigners = bridge.state.signers;
     const first = await call('POST', '/api/bots/sbtc/bridge-deposit');
     expect(first.status).toBe(200);
     const view = first.body as { deposit: { address: string; minSats: number; feeSats: number }; stacksAddress: string };
     expect(view.deposit.address).toMatch(/^bc1p/);
     expect(view.deposit.minSats).toBe(10_000);
-    expect(view.deposit.feeSats).toBe(600);
+    expect(view.deposit.feeSats).toBe(1_650);
     expect(view.stacksAddress).toBe(wallet.address);
     const again = (await call('POST', '/api/bots/sbtc/bridge-deposit')).body as { deposit: { address: string } };
     expect(again.deposit.address).toBe(view.deposit.address);
@@ -318,11 +324,44 @@ describe('local console', () => {
     expect(JSON.parse(file).addresses[0].reclaimKey).toBe(reclaimKeyOf(wallet.key));
     expect(JSON.stringify(first.body)).not.toContain(wallet.key.slice(0, 64));
 
-    // A signers' key rotation retires the address: the view asks for a new one.
-    bridge.state.signers = reclaimKeyOf(createWallet().key);
+    // A signer rotation retires the address: the view asks for a new one.
+    bridge.state.signers = signerSet();
     expect(((await call('GET', '/api/bots/sbtc/bridge')).body as { deposit: unknown }).deposit).toBeNull();
     const rotated = (await call('POST', '/api/bots/sbtc/bridge-deposit')).body as { deposit: { address: string } };
     expect(rotated.deposit.address).not.toBe(view.deposit.address);
+
+    // Rotating back to the first set brings its address back, shown and watched again.
+    bridge.state.signers = firstSigners;
+    const back = (await call('POST', '/api/bots/sbtc/bridge-deposit')).body as { deposit: { address: string } };
+    expect(back.deposit.address).toBe(view.deposit.address);
+    const saved = JSON.parse(readFileSync(join(root, 'data', 'bridge.sbtc.json'), 'utf8')).addresses as Array<{ address: string }>;
+    expect(saved.map((item) => item.address)).toEqual([rotated.deposit.address, view.deposit.address]);
+  });
+
+  it('sizes bridge fees for a signers transaction serving one request', () => {
+    expect(withdrawFeeOf(2)).toBe(5_000);
+    expect(withdrawFeeOf(5)).toBe(8_250);
+    expect(withdrawCostOf(5)).toBe(4_125);
+    expect(depositFeeOf(5)).toBe(4_125);
+    expect(depositFeeOf(500)).toBe(80_000);
+  });
+
+  it('never shows a v1 address again, but still registers BTC sent to one', async () => {
+    const { call, root, store, bridge } = boot();
+    const wallet = createWallet();
+    await call('POST', '/api/bots', { profile: 'sbtc', wallet: 'import', signerKey: wallet.key });
+    const old = { address: 'bc1pold', depositScript: 'aa', reclaimScript: 'bb', signersKey: 'cc'.repeat(32), reclaimKey: 'dd', maxFeeSats: 80_000, lockBlocks: 950, createdAt: new Date().toISOString() };
+    writeFileSync(join(root, 'data', 'bridge.sbtc.json'), JSON.stringify({ addresses: [old], transfers: [] }));
+    const shown = async () => ((await call('GET', '/api/bots/sbtc/bridge')).body as { deposit: unknown }).deposit;
+    expect(await shown()).toBeNull();
+    bridge.client.signerSet = () => Promise.reject(new Error('offline'));
+    expect(await shown()).toBeNull();
+
+    const txid = 'ef'.repeat(32);
+    bridge.state.utxos.set('bc1pold', [{ txid, vout: 0, value: 50_000, confirmed: true }]);
+    await store.syncBridges(new Date());
+    expect(bridge.state.registered).toEqual([`${txid}:0`]);
+    expect(bridge.state.registeredV2).toEqual([undefined]);
   });
 
   it('finds BTC at the deposit address and registers it once', async () => {
@@ -338,6 +377,8 @@ describe('local console', () => {
     await store.syncBridges(new Date());
     await store.syncBridges(new Date());
     expect(bridge.state.registered).toEqual([`${txid}:1`]);
+    // The signers cannot read either from a v2 script.
+    expect(bridge.state.registeredV2).toEqual([{ recipient: recipientHexOf(wallet.address), maxFee: 80_000 }]);
     let transfers = ((await call('GET', '/api/bots/sbtc/bridge')).body as { transfers: Array<{ kind: string; asset: string; status: string; amount: number; stacksTxid: string | null }> }).transfers;
     expect(transfers).toHaveLength(1);
     expect(transfers[0]).toMatchObject({ kind: 'deposit', asset: 'btc', status: 'processing', amount: 250_000 });

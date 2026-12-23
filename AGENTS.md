@@ -116,6 +116,7 @@ logInfo('[tag] key="value"');
 - `src/payout.ts`     - Payout address / memo checks (no CONFIG, shared with the console)
 - `src/sbtc.ts`       - sBTC peg constants + Bitcoin address encoding (no CONFIG, shared)
 - `src/sbtcWithdraw.ts` - `--sbtc-withdraw`: one sBTC -> BTC withdrawal request
+- `src/sbtcDeposit.ts` - sBTC v2 deposit scripts and address (no CONFIG, shared)
 - `src/usdcx.ts`      - USDCx/xReserve constants + Ethereum/Stacks recipient encodings (no CONFIG, shared)
 - `src/usdcxWithdraw.ts` - `--usdcx-withdraw`: one `usdcx-v1.burn` to an Ethereum address
 - `src/console/`      - Local page helper (`npm run ui`): API, bot processes, env files, sBTC + USDCx bridge (`bridge.ts`, `usdcLive.ts`)

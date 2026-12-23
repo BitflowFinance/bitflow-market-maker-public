@@ -15,6 +15,7 @@ import {
   usdcToMicro,
 } from '../usdcx';
 import { DEMO_HELD_SATS, DEMO_HELD_USDC_MICRO, DEMO_STX, DemoBridge, demoHistory, demoWithdrawRun } from './bridgeDemo';
+import { SignerSet } from '../sbtcDeposit';
 import { BridgeBook, BridgeClient, BridgeTransfer, btcToSats, buildDeposit, depositFeeOf, reclaimKeyOf, withdrawCostOf, withdrawFeeOf } from './bridge';
 import {
   insideRoot,
@@ -972,13 +973,13 @@ export class ConsoleStore {
   async bridgeView(id: string): Promise<BridgeView> {
     const { profile, env } = this.requireBridgeBot(id);
     const book = this.bridgeBook(profile.id);
-    const [signersKey, rate, limits, usdcMin] = await Promise.all([
-      this.bridge.signersKey().catch(() => null),
+    const [signers, rate, limits, usdcMin] = await Promise.all([
+      this.bridge.signerSet().catch(() => null),
       this.bridge.feeRate().catch(() => null),
       this.bridge.limits().catch(() => null),
       this.bridge.usdc.minWithdraw().catch(() => MIN_WITHDRAW_MICRO),
     ]);
-    const deposit = signersKey ? book.current(signersKey) : book.latestAddress();
+    const deposit = signers ? book.current(signers) : book.latestAddress();
     const wallet = this.bridgeWallet(env.SIGNER_ADDRESS);
     const run = this.bridgeRuns.get(profile.id);
     let blocked: string | null = null;
@@ -1027,14 +1028,14 @@ export class ConsoleStore {
   async bridgeDeposit(id: string): Promise<BridgeView> {
     const { profile, env } = this.requireBridgeBot(id);
     const book = this.bridgeBook(profile.id);
-    let signersKey: string;
+    let signers: SignerSet;
     try {
-      signersKey = await this.bridge.signersKey();
+      signers = await this.bridge.signerSet();
     } catch (err) {
       throw new HttpError(502, 'bridge_unreachable', `Could not reach the sBTC signers (${(err as Error).message}). Try again in a minute.`);
     }
-    if (!book.current(signersKey)) {
-      book.addAddress(buildDeposit(env.SIGNER_ADDRESS, signersKey, reclaimKeyOf(env.SIGNER_KEY), new Date()));
+    if (!book.current(signers)) {
+      book.addAddress(buildDeposit(env.SIGNER_ADDRESS, signers, reclaimKeyOf(env.SIGNER_KEY), new Date()));
     }
     return this.bridgeView(id);
   }

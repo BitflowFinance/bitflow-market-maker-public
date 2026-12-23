@@ -9,7 +9,7 @@ import { MIN_STX_FOR_FEE, NeedsStx, OutBlocked, UsdcIn, UsdcOut, usdc } from './
 
 const coins = (sats: number): string => (sats / 1e8).toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
 const btc = (sats: number | null | undefined, unit = 'BTC'): string => (sats == null ? '—' : `${coins(sats)} ${unit}`);
-// Fees are a few hundred sats, which read better as sats than as 0.00000339 BTC.
+// Fees are a few thousand sats at most, which read better as sats than as 0.00003390 BTC.
 const satsText = (sats: number): string => `${sats.toLocaleString('en-US')} sats`;
 
 const open = (transfer: BridgeTransfer): boolean => transfer.status !== 'done' && transfer.status !== 'failed';
@@ -59,6 +59,7 @@ export function DepositPanel({ view, target }: { view: BridgeView; target?: Reac
     <div className="dep">
       {view.demo ? <p className="dep-warn">Demo address. Do not send real BTC to it.</p> : null}
       {!view.tradesSbtc ? <p className="dep-warn">This bot does not trade sBTC.</p> : null}
+      {deposit.feeSats != null && deposit.feeSats >= deposit.maxFeeSats ? <p className="dep-warn">Bitcoin fees are very high right now. A deposit may wait until they drop.</p> : null}
       <div className="field">
         <span className="field-l">From</span>
         <div className="dep-main">
@@ -78,7 +79,7 @@ export function DepositPanel({ view, target }: { view: BridgeView; target?: Reac
         </div>
         <div>
           <dt>Fee</dt>
-          <dd>{deposit.feeSats != null ? `~${satsText(deposit.feeSats)}` : '—'}</dd>
+          <dd title={`The signers take a share of the real Bitcoin fee from the sBTC, never more than ${satsText(deposit.maxFeeSats)}.`}>{deposit.feeSats != null ? `~${satsText(deposit.feeSats)}` : '—'}</dd>
         </div>
         <div>
           <dt>Arrives in</dt>
