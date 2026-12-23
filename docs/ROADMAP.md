@@ -26,4 +26,4 @@ Ideas we have agreed to build later. Not scheduled yet.
 
 BTC ↔ sBTC and USDC ↔ USDCx are on the Bridge page and the Fund step. Still to build:
 
-- Reclaiming a failed sBTC deposit from the page (`buildSbtcReclaimTx`, signed with the bot key).
+- Reclaiming a failed sBTC deposit from the page (`buildSbtcReclaimTxV2`, or `buildSbtcReclaimTx` for addresses made before v2; signed with the bot key).

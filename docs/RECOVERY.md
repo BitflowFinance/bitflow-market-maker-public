@@ -79,7 +79,10 @@ Each bot's key is `SIGNER_KEY` in its `.env.<bot>` file. Wallets the page create
 Transfers and the deposit address's scripts are in `data/bridge.<bot>.json`. Do not delete it while a transfer is open.
 
 - **BTC sent, nothing on the Bridge page:** the page only notices deposits while `npm run ui` is running. Start it; it keeps watching each deposit address for 30 days and registers the BTC with the signers when it finds it.
-- **Deposit failed:** the signers did not sweep it, so the BTC is still at the deposit address. After 950 Bitcoin blocks (about a week) it can be reclaimed with the bot's key, using the `reclaimScript` in the file (the `sbtc` package's `buildSbtcReclaimTx`). The page does not build this yet.
+- **Deposit failed, or stuck for days:** the signers did not sweep it, so the BTC is still at the deposit address. After 950 Bitcoin blocks (about a week) it can be reclaimed with the bot's key. The page does not build this yet. Find the address in the file:
+  - `"version": "v2"`: use its `depositScript` and `reclaimScript` with `buildSbtcReclaimTxV2` (`sbtc` 0.4.0 or later).
+  - No `version` (made before the December 2026 update): use `buildSbtcReclaimTx` with the bot's `SIGNER_ADDRESS` as the Stacks address and the entry's `signersKey`, `reclaimKey`, `maxFeeSats` and `lockBlocks`, exactly as they are in the file.
+- **Deposit address from before the December 2026 update:** do not send to it again. Addresses made after December 16, 2026 by the old version cannot be swept at all, and the signers plan to stop sweeping the old format in January 2027. Update, then make a new address on the Bridge page.
 - **Withdrawal failed after a Stacks tx:** check the transaction on the explorer before trying again. If it confirmed, the signers either send the BTC or return the sBTC to the bot wallet.
 - **USDC deposit stuck on Processing:** the page follows the Ethereum hash it was given. If you sped the transaction up in your wallet, the hash changed; the transfer still completes once the USDCx mint shows up, and is marked failed after 24 hours if nothing arrives. Check the hash on Etherscan.
 - **USDC deposit failed with "different Stacks address":** that transaction named another recipient, so the USDCx went there, not to this bot.
